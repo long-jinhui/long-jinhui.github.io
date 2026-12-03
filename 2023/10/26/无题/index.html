@@ -486,6 +486,7 @@
           
         </div>
       </details>
+      <button type="button" id="spotlight-nav" class="spotlight-nav" aria-haspopup="dialog" aria-label="搜索文章" hidden><span class="spotlight-icon" aria-hidden="true"></span></button>
       <!-- 暗色模式切换 -->
       <button id="theme-toggle" aria-label="切换暗色模式" title="切换暗色模式">
         <!-- 月亮图标（亮色模式显示） -->
@@ -562,6 +563,11 @@
           <a href="/" class="hover:text-black transition-colors">Dragon</a>
           <span class="mx-2">/</span>
           
+            
+              <a href="/categories/%E5%85%B6%E4%BB%96/" class="hover:text-black transition-colors">其他</a>
+            
+            <span class="mx-2">/</span>
+          
           <span>重启</span>
         </div>
 
@@ -608,7 +614,7 @@
 
         <div class="mt-12 flex justify-between text-sm reveal">
           
-            <a href="/2023/11/23/Git%20Birthday2023/" class="group max-w-[45%]">
+            <a href="/2023/11/23/GitBirthday/Git%20Birthday2023/" class="group max-w-[45%]">
               <span class="text-xs text-[#86868b] block mb-1">← 上一篇</span>
               <span class="text-[#1d1d1f] group-hover:text-[#86868b] transition-colors line-clamp-1">Git Birthday</span>
             </a>
@@ -630,7 +636,8 @@
 
   </main>
 
-  <footer class="bg-[#fbfbfd] pt-20 pb-10 border-t border-[#e8e8ed] px-6 text-[13px] text-[#86868b]">
+  
+<footer class="bg-[#fbfbfd] pt-20 pb-10 border-t border-[#e8e8ed] px-6 text-[13px] text-[#86868b]">
   <div class="max-w-5xl mx-auto">
     <div class="border-b border-[#d2d2d7] pb-10 mb-8 flex flex-col md:flex-row justify-between gap-10">
       <div>
@@ -654,6 +661,8 @@
     </div>
   </div>
 </footer>
+
+
 
 
   
@@ -687,6 +696,8 @@
         }
       });
 
+      if (!('IntersectionObserver' in window)) { revealEls.forEach(activate); return; }
+
       // 2) 视口外的元素用 IntersectionObserver 监听
       var observer = new IntersectionObserver(function(entries, obs) {
         entries.forEach(function(entry) {
@@ -708,7 +719,7 @@
       });
 
       // 3) 安全兜底：2 秒后强制显示所有仍未激活的元素
-      setTimeout(function() {
+      if (!document.body.classList.contains('home-design')) setTimeout(function() {
         document.querySelectorAll('.reveal:not(.active)').forEach(function(el) {
           el.classList.add('active');
         });
@@ -752,6 +763,42 @@
     })();
   </script>
   
+
+  <link rel="stylesheet" href="/css/spotlight.css">
+<dialog id="spotlight" aria-label="搜索文章" data-index="/search.json">
+  <div class="spotlight-header">
+    <span class="spotlight-icon" aria-hidden="true"></span>
+    <input id="spotlight-input" type="text" aria-label="搜索关键词" autocomplete="off" autofocus>
+    <button type="button" id="spotlight-close" class="spotlight-key" aria-label="关闭搜索">ESC</button>
+  </div>
+  <div id="spotlight-scope" hidden>
+    <div class="spotlight-segments" role="group" aria-label="搜索范围">
+      <button type="button" data-scope="article">当前文章</button><button type="button" data-scope="global">全站搜索</button>
+    </div>
+    <small><kbd class="spotlight-key">Tab</kbd> 切换范围</small>
+  </div>
+  <div id="spotlight-body">
+    <div id="spotlight-home">
+      <h2>快捷导航</h2>
+      <div class="spotlight-links"><a href="/archives/">全部文章</a><a href="/categories/">分类</a></div>
+      <h2>推荐关键词</h2>
+      <div id="spotlight-suggestions" class="spotlight-links"></div>
+      <h2>最近阅读</h2>
+      <ul id="spotlight-recent"></ul>
+    </div>
+    <p id="spotlight-status" role="status"></p>
+    <ul id="spotlight-results" aria-label="搜索结果"></ul>
+    <div id="spotlight-empty" hidden><strong>未找到匹配内容</strong><p>试试更短的关键词，或切换搜索范围。</p></div>
+  </div>
+  <footer class="spotlight-footer"><span><kbd class="spotlight-key">↑ ↓</kbd> 切换 <kbd class="spotlight-key">↵</kbd> 跳转并定位</span><span>Spotlight</span></footer>
+</dialog>
+<div id="spotlight-location" role="group" aria-label="搜索结果定位" hidden>
+  <span id="spotlight-position" aria-live="polite"></span>
+  <button type="button" data-step="-1" aria-label="上一处">↑</button>
+  <button type="button" data-step="1" aria-label="下一处">↓</button>
+  <button type="button" id="spotlight-clear" aria-label="清除高亮">×</button>
+</div>
+<script src="/js/spotlight.js" defer></script>
 
 </body>
 </html>

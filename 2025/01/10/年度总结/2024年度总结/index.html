@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2024年度总结 | Dragon</title>
+  <!-- 防闪烁：在任何 CSS/内容渲染前应用 dark 类 -->
+  <script>
+    (function() {
+      document.documentElement.classList.add('js');
+      var s = null;
+      try { s = localStorage.getItem('theme-preference'); } catch (e) {}
+      if (s === 'dark' || (!s && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {}
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  <style>
+    /* ══════════════════════════════════════
+        CSS 变量 — 亮色 / 暗色双主题
+       ══════════════════════════════════════ */
+    :root {
+      --c-bg:               #fbfbfd;
+      --c-bg-alt:           #ffffff;
+      --c-text:             #1d1d1f;
+      --c-text-secondary:   #86868b;
+      --c-border:           #e8e8ed;
+      --c-border-light:     rgba(0,0,0,0.06);
+      --c-code-bg:          #f5f5f7;
+      --c-table-header:     #f5f5f7;
+      --c-hover-row:        #fbfbfd;
+      --c-blockquote-border:#d2d2d7;
+      --c-link:             #0066cc;
+      --c-link-underline:   rgba(0,102,204,0.3);
+      --c-shadow-sm:        rgba(0,0,0,0.04);
+      --c-shadow-md:        rgba(0,0,0,0.08);
+      --c-nav-bg:           rgba(255,255,255,0.70);
+      --c-nav-text:         rgba(29,29,31,0.80);
+      --c-filter-active-bg: #e8e8ed;
+      --c-scrollbar-thumb:  #d2d2d7;
+      --c-scrollbar-track:  #fbfbfd;
+      --c-toc-link:         #86868b;
+      --c-toc-active:       #1d1d1f;
+      --c-toc-active-bg:    rgba(0,0,0,0.04);
+      --c-btn-bg:           #1d1d1f;
+      --c-btn-text:         #ffffff;
+      --c-pre-bg:           #1d1d1f;
+      --c-pre-text:         #f5f5f7;
+    }
+    .dark {
+      --c-bg:               #111113;
+      --c-bg-alt:           #1c1c1e;
+      --c-text:             #f5f5f7;
+      --c-text-secondary:   #98989d;
+      --c-border:           #3a3a3c;
+      --c-border-light:     rgba(255,255,255,0.08);
+      --c-code-bg:          #2c2c2e;
+      --c-table-header:     #2c2c2e;
+      --c-hover-row:        #232325;
+      --c-blockquote-border:#48484a;
+      --c-link:             #64a0ff;
+      --c-link-underline:   rgba(100,160,255,0.3);
+      --c-shadow-sm:        rgba(0,0,0,0.2);
+      --c-shadow-md:        rgba(0,0,0,0.4);
+      --c-nav-bg:           rgba(17,17,19,0.80);
+      --c-nav-text:         rgba(245,245,247,0.80);
+      --c-filter-active-bg: #3a3a3c;
+      --c-scrollbar-thumb:  #48484a;
+      --c-scrollbar-track:  #111113;
+      --c-toc-link:         #98989d;
+      --c-toc-active:       #f5f5f7;
+      --c-toc-active-bg:    rgba(255,255,255,0.06);
+      --c-btn-bg:           #f5f5f7;
+      --c-btn-text:         #1d1d1f;
+      --c-pre-bg:           #2c2c2e;
+      --c-pre-text:         #f5f5f7;
+    }
+
+    /* ═══════════ 基础 ═══════════ */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--c-bg);
+      color: var(--c-text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    ::-webkit-scrollbar { width: 12px; }
+    ::-webkit-scrollbar-track { background: var(--c-scrollbar-track); }
+    ::-webkit-scrollbar-thumb { background-color: var(--c-scrollbar-thumb); border-radius: 20px; border: 3px solid var(--c-scrollbar-track); }
+
+    /* ═══════════ 滚动动画 ═══════════ */
+    .js .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    noscript .reveal,
+    .reveal.force-visible { opacity: 1; transform: translateY(0); }
+
+    /* ═══════════ 卡片 ═══════════ */
+    .apple-card {
+      background-color: var(--c-bg-alt);
+      border-radius: 28px;
+      box-shadow: 0 4px 24px var(--c-shadow-sm);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+    }
+    .apple-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 32px var(--c-shadow-md);
+    }
+
+    /* ═══════════ 按钮 ═══════════ */
+    .btn-primary {
+      background-color: var(--c-btn-bg);
+      color: var(--c-btn-text);
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .btn-primary:hover { opacity: 0.8; transform: scale(1.05); }
+
+    /* ═══════════ 暗色模式切换按钮 ═══════════ */
+    #theme-toggle {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--c-text-secondary);
+      transition: color 0.2s, background 0.2s;
+      flex-shrink: 0;
+    }
+    #theme-toggle:hover { color: var(--c-text); background: var(--c-code-bg); }
+    #theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    #theme-toggle .icon-sun  { display: none; }
+    #theme-toggle .icon-moon { display: block; }
+    .dark #theme-toggle .icon-sun  { display: block; }
+    .dark #theme-toggle .icon-moon { display: none; }
+
+    /* ═══════════ 筛选按钮 ═══════════ */
+    .filter-btn {
+      color: var(--c-text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 6px 16px;
+      border-radius: 999px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .filter-btn.active { color: var(--c-text); background-color: var(--c-filter-active-bg); }
+
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 400px;
+    }
+
+    /* ══════════════════════════════════════
+        文章正文 — 完整暗色适配
+       ══════════════════════════════════════ */
+    .article-content {
+      font-size: 17px;
+      line-height: 1.85;
+      color: var(--c-text);
+    }
+    .article-content h2, .article-content h3, .article-content h4,
+    .article-content h5, .article-content h6 {
+      color: var(--c-text);
+    }
+    .article-content h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 3rem 0 1rem;
+      letter-spacing: -0.02em;
+    }
+    .article-content h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 2rem 0 0.75rem;
+    }
+    .article-content h4 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 1.8rem 0 0.6rem;
+    }
+    .article-content p { margin-bottom: 1.6rem; }
+    .article-content strong { font-weight: 600; color: var(--c-text); }
+    .article-content a {
+      color: var(--c-link);
+      text-decoration: none;
+      border-bottom: 1px solid var(--c-link-underline);
+      transition: border-color 0.2s;
+    }
+    .article-content a:hover { border-color: var(--c-link); }
+    .article-content :not(pre) > code {
+      background: var(--c-code-bg);
+      color: var(--c-text);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.88em;
+      font-family: "SF Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+    }
+    .article-content pre {
+      background: var(--c-pre-bg);
+      color: var(--c-pre-text);
+      padding: 1.5rem 1.75rem;
+      border-radius: 16px;
+      overflow-x: auto;
+      margin: 2rem 0;
+      font-size: 14px;
+      line-height: 1.7;
+      font-family: "SF Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+    }
+    .article-content pre code { background: transparent; padding: 0; font-size: inherit; color: inherit; }
+    .article-content blockquote {
+      border-left: 4px solid var(--c-blockquote-border);
+      padding: 0.5rem 0 0.5rem 1.5rem;
+      color: var(--c-text-secondary);
+      font-style: italic;
+      margin: 2rem 0;
+    }
+    .article-content ul, .article-content ol { margin: 1.2rem 0; padding-left: 1.5rem; }
+    .article-content li { margin-bottom: 0.5rem; }
+    .article-content ul li::marker { color: var(--c-text-secondary); }
+    .article-content img { max-width: 100%; border-radius: 16px; margin: 2rem 0; }
+    .article-content hr { border: none; border-top: 1px solid var(--c-border); margin: 3rem 0; }
+
+    /* ── 表格 ── */
+    .article-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .article-content thead {
+      border-bottom: 2px solid var(--c-text);
+    }
+    .article-content th {
+      text-align: left;
+      padding: 12px 16px;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--c-text);
+      background: var(--c-table-header);
+      white-space: nowrap;
+    }
+    .article-content td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--c-border);
+      vertical-align: top;
+      color: var(--c-text);
+    }
+    .article-content tbody tr:hover {
+      background: var(--c-hover-row);
+    }
+    .article-content tbody tr:last-child td {
+      border-bottom: 2px solid var(--c-text);
+    }
+    .article-content .table-wrapper {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 2rem 0;
+      border-radius: 12px;
+      border: 1px solid var(--c-border);
+    }
+    .article-content .table-wrapper table { margin: 0; min-width: 600px; }
+    .article-content .table-wrapper thead th { background: transparent; }
+    .article-content .table-wrapper tbody tr:last-child td { border-bottom: none; }
+
+    /* ═══════════ 其他 ═══════════ */
+    .author-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, #1d1d1f, #86868b);
+      color: #fff; font-weight: 700; font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .page-cover {
+      width: 100%; height: 35vh; overflow: hidden;
+      background-size: cover; background-position: center center;
+    }
+    .card-lg  { min-height: 500px; }
+    .card-md  { min-height: 380px; }
+    .card-sm  { min-height: 260px; }
+    #article-grid { grid-auto-flow: dense; }
+    @media (min-width: 768px) {
+      .card-lg { grid-column: span 2; }
+    }
+
+    /* ══════════════════════════════════════
+        大纲 (TOC) — 层级分明 + 暗色适配
+       ══════════════════════════════════════ */
+    .toc-nav { font-size: 13px; line-height: 1.6; }
+
+    /* 根列表 & 嵌套列表 */
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    /* 子列表缩进 — 体现层级 */
+    .toc-list .toc-list,
+    .toc-child {
+      padding-left: 16px;
+      margin: 2px 0 4px;
+      border-left: 1px solid var(--c-border);
+      margin-left: 6px;
+    }
+
+    .toc-item {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 5px 0 5px 14px;
+      color: var(--c-toc-link);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      margin-left: -1px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-radius: 0 6px 6px 0;
+    }
+    .toc-link:hover {
+      color: var(--c-toc-active);
+      border-left-color: var(--c-blockquote-border);
+    }
+
+    /* 当前激活章节 — 强突出 */
+    .toc-item.active > .toc-link {
+      color: var(--c-toc-active);
+      border-left-color: var(--c-toc-active);
+      font-weight: 600;
+      background: var(--c-toc-active-bg);
+    }
+
+    /* 层级字号递减 */
+    .toc-level-2 > .toc-link { font-weight: 500; font-size: 13px; }
+    .toc-level-3 > .toc-link { font-size: 12px; }
+    .toc-level-4 > .toc-link { font-size: 11px; }
+    .toc-level-5 > .toc-link { font-size: 11px; opacity: 0.8; }
+
+    /* 子级 TOC 内的缩进（当没有嵌套 ol 时） */
+    .toc-level-3 > .toc-link { padding-left: 24px; }
+    .toc-level-4 > .toc-link { padding-left: 34px; }
+    .toc-level-5 > .toc-link { padding-left: 44px; }
+
+    /* 移动端大纲 */
+    #toc-mobile { background: var(--c-bg-alt); border-color: var(--c-border); }
+    #toc-mobile summary::-webkit-details-marker { display: none; }
+    #toc-mobile summary::marker { display: none; content: ''; }
+    #toc-mobile summary { color: var(--c-text); }
+    #toc-mobile summary:hover { background: var(--c-code-bg); }
+    #toc-mobile .toc-nav { border-color: var(--c-border); }
+    #toc-mobile .toc-link { padding: 3px 0 3px 14px; }
+    #toc-mobile .toc-level-3 > .toc-link { padding-left: 24px; }
+    #toc-mobile .toc-level-4 > .toc-link { padding-left: 34px; }
+
+    /* 侧边栏大纲 */
+    #toc-sidebar .toc-nav {
+      max-height: calc(100vh - 160px);
+      overflow-y: auto;
+    }
+    #toc-sidebar .toc-nav::-webkit-scrollbar { width: 4px; }
+    #toc-sidebar .toc-nav::-webkit-scrollbar-thumb {
+      background: var(--c-scrollbar-thumb);
+      border-radius: 4px;
+    }
+
+    /* ══════════════════════════════════════
+       暗色模式下 Tailwind 硬编码颜色的覆盖
+       ══════════════════════════════════════ */
+    /* 导航栏 hover */
+    .dark nav a.hover\:text-black:hover { color: var(--c-text) !important; }
+
+    /* Hero / 首页文字 */
+    .dark .text-\[\#1d1d1f\] { color: var(--c-text) !important; }
+    .dark .text-\[\#1d1d1f\]\/70,
+    .dark .text-\[\#1d1d1f\]\/80,
+    .dark .text-\[\#1d1d1f\]\/90 { color: var(--c-text-secondary) !important; }
+    .dark .text-\[\#86868b\] { color: var(--c-text-secondary) !important; }
+    .dark .text-\[\#0066cc\] { color: var(--c-link) !important; }
+
+    /* 卡片 */
+    .dark .bg-white { background-color: var(--c-bg-alt) !important; }
+    .dark .bg-\[\#ffffff\] { background-color: var(--c-bg-alt) !important; }
+    .dark .bg-\[\#fbfbfd\] { background-color: var(--c-bg) !important; }
+    .dark .bg-\[\#f5f5f7\] { background-color: var(--c-code-bg) !important; }
+    .dark .bg-\[\#1d1d1f\].text-white,
+    .dark .bg-\[\#1d1d1f\] .text-white { background-color: var(--c-bg-alt) !important; }
+
+    /* 边框 */
+    .dark .border-\[\#e8e8ed\]\/50,
+    .dark .border-\[\#e8e8ed\] { border-color: var(--c-border) !important; }
+    .dark .border-\[\#f5f5f7\] { border-color: var(--c-border) !important; }
+    .dark .border-\[\#d2d2d7\] { border-color: var(--c-blockquote-border) !important; }
+    .dark .border-gray-100 { border-color: var(--c-border) !important; }
+
+    /* 阴影 */
+    .dark .shadow-sm { box-shadow: 0 1px 2px var(--c-shadow-sm) !important; }
+
+    /* 筛选按钮容器 */
+    .dark .bg-white.p-1.rounded-full.inline-flex.shadow-sm.border {
+      background-color: var(--c-bg-alt) !important;
+      border-color: var(--c-border) !important;
+    }
+
+    /* hover 文字色 */
+    .dark .hover\:text-black:hover { color: var(--c-text) !important; }
+    .dark .hover\:bg-\[\#e8e8ed\]:hover { background-color: var(--c-filter-active-bg) !important; }
+    .dark .hover\:text-\[\#1d1d1f\]:hover { color: var(--c-text) !important; }
+
+    /* text-white/70 等半透明文字（精选卡片用） */
+    .dark .text-white\/50 { color: var(--c-text-secondary) !important; }
+    .dark .text-white\/70 { color: var(--c-text) !important; opacity: 0.7; }
+    .dark .bg-white\/10 { background-color: rgba(255,255,255,0.08) !important; }
+
+    /* 页脚 */
+    .dark footer .text-\[\#1d1d1f\] { color: var(--c-text) !important; }
+    .dark footer .text-\[\#86868b\] { color: var(--c-text-secondary) !important; }
+    .dark footer .border-\[\#d2d2d7\] { border-color: var(--c-blockquote-border) !important; }
+    .dark footer .hover\:text-\[\#1d1d1f\]:hover { color: var(--c-text) !important; }
+
+    /* 大纲目录标题 */
+    .dark .text-\[\#86868b\].text-xs.font-semibold.uppercase.tracking-widest,
+    .dark #toc-sidebar h4 { color: var(--c-text-secondary) !important; }
+
+    /* goTop 按钮 */
+    .dark button[aria-label] {
+      background: var(--c-btn-bg) !important;
+      color: var(--c-btn-text) !important;
+      box-shadow: 0 4px 16px var(--c-shadow-md) !important;
+    }
+  </style>
+<meta name="generator" content="Hexo 5.2.0"></head>
+
+<body class="relative">
+
+  <nav class="fixed top-0 w-full z-50 backdrop-blur-lg border-b transition-colors duration-300" style="background:var(--c-nav-bg);border-color:var(--c-border);">
+  <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between text-xs tracking-wide font-medium" style="color:var(--c-nav-text);">
+    <a href="/" class="font-semibold text-lg hover:text-black transition-colors" style="color:var(--c-text);">&#63743; Node</a>
+    <div class="hidden md:flex space-x-10">
+      
+        <a href="/" class="hover:text-black transition-colors" style="color:var(--c-nav-text);">概览</a>
+      
+        <a href="/archives" class="hover:text-black transition-colors" style="color:var(--c-nav-text);">文章</a>
+      
+        <a href="/categories" class="hover:text-black transition-colors" style="color:var(--c-nav-text);">分类</a>
+      
+    </div>
+    <div class="flex items-center gap-2">
+      <details class="relative md:hidden">
+        <summary class="list-none w-9 h-9 flex items-center justify-center cursor-pointer rounded-full hover:bg-black/5" aria-label="打开导航菜单">☰</summary>
+        <div class="absolute right-0 top-11 min-w-32 p-2 rounded-xl border shadow-lg" style="background:var(--c-bg-alt);border-color:var(--c-border);">
+          
+            <a href="/" class="block px-3 py-2 rounded-lg hover:bg-black/5">概览</a>
+          
+            <a href="/archives" class="block px-3 py-2 rounded-lg hover:bg-black/5">文章</a>
+          
+            <a href="/categories" class="block px-3 py-2 rounded-lg hover:bg-black/5">分类</a>
+          
+        </div>
+      </details>
+      <button type="button" id="spotlight-nav" class="spotlight-nav" aria-haspopup="dialog" aria-label="搜索文章" hidden><span class="spotlight-icon" aria-hidden="true"></span></button>
+      <!-- 暗色模式切换 -->
+      <button id="theme-toggle" aria-label="切换暗色模式" title="切换暗色模式">
+        <!-- 月亮图标（亮色模式显示） -->
+        <svg class="icon-moon" viewBox="0 0 24 24">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <!-- 太阳图标（暗色模式显示） -->
+        <svg class="icon-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+      
+        <a href="/about" class="flex flex-col items-center gap-0.5 flex-shrink-0 group">
+          <img src="/images/avatar.png" class="w-7 h-7 rounded-full object-cover ring-2 ring-transparent group-hover:ring-[#d2d2d7] transition-all" alt="avatar">
+          <span class="text-[10px] text-[#86868b] group-hover:text-[#1d1d1f] transition-colors leading-none">Dragon</span>
+        </a>
+      
+    </div>
+  </div>
+</nav>
+
+
+  <!-- 暗色模式切换 -->
+  <script>
+  (function() {
+    var html = document.documentElement;
+    var toggle = document.getElementById('theme-toggle');
+    var KEY = 'theme-preference';
+    if (!toggle) return;
+
+    toggle.addEventListener('click', function() {
+      var isDark = html.classList.contains('dark');
+      if (isDark) {
+        html.classList.remove('dark');
+        try { localStorage.setItem(KEY, 'light'); } catch (e) {}
+      } else {
+        html.classList.add('dark');
+        try { localStorage.setItem(KEY, 'dark'); } catch (e) {}
+      }
+    });
+
+    // 系统主题变化时跟随（仅当用户未曾手动设置时）
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+        var saved = null;
+        try { saved = localStorage.getItem(KEY); } catch (e) {}
+        if (!saved) {
+          if (e.matches) html.classList.add('dark');
+          else html.classList.remove('dark');
+        }
+      });
+    }
+  })();
+  </script>
+
+  <main style="margin-top: 56px;">
+    
+
+<article class="pt-28 pb-20 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex gap-10 lg:gap-16">
+
+      <!-- ═══════════ 大纲侧边栏 ═══════════ -->
+      
+      <aside class="hidden xl:block w-56 flex-shrink-0" id="toc-sidebar">
+        <div class="sticky top-24">
+          <h4 class="text-xs font-semibold text-[#86868b] uppercase tracking-widest mb-4">目录</h4>
+          <nav class="toc-nav" id="toc-nav">
+            <ol class="toc-list"><li class="toc-item toc-level-2"><a class="toc-link" href="#序"><span class="toc-text">序</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#事件轴"><span class="toc-text">事件轴</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#短视频里的大学生活"><span class="toc-text">短视频里的大学生活</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#风口上的猪"><span class="toc-text">风口上的猪</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#美丽的小插曲"><span class="toc-text">美丽的小插曲</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#一次失败的合作"><span class="toc-text">一次失败的合作</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#学习搭子"><span class="toc-text">学习搭子</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-1＞2"><span class="toc-text">1+1＞2</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#及时止损"><span class="toc-text">及时止损</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#疯狂的自我内耗"><span class="toc-text">疯狂的自我内耗</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#7-24"><span class="toc-text">7.24</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Party-26-明天过后就死明白了"><span class="toc-text">Party 26 明天过后就死明白了</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#7-29"><span class="toc-text">7.29</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#8-10"><span class="toc-text">8.10</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#8-15"><span class="toc-text">8.15</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-6"><span class="toc-text">9.6</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-9"><span class="toc-text">9.9</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-10"><span class="toc-text">9.10</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-19"><span class="toc-text">9.19</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-20"><span class="toc-text">9.20</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-23"><span class="toc-text">9.23</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-25"><span class="toc-text">9.25</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-26"><span class="toc-text">9.26</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-28"><span class="toc-text">9.28</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-30"><span class="toc-text">9.30</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#10-8"><span class="toc-text">10.8</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#10-21"><span class="toc-text">10.21</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#10-26"><span class="toc-text">10.26</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#12-4"><span class="toc-text">12.4</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#12-11"><span class="toc-text">12.11</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#12-19"><span class="toc-text">12.19</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#最后的轻语"><span class="toc-text">最后的轻语</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#审判日"><span class="toc-text">审判日</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#超级英雄式的落地"><span class="toc-text">超级英雄式的落地</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#回望过去"><span class="toc-text">回望过去</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#展望未来"><span class="toc-text">展望未来</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#关于2025-flag时间"><span class="toc-text">关于2025(flag时间)</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#年度最佳"><span class="toc-text">年度最佳</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Introduce：新增模块，涵盖衣食住行，吃喝玩乐，生活学习等方面，挑选出今年最最最Top的，以物质形态存在于身边的东西。"><span class="toc-text">Introduce：新增模块，涵盖衣食住行，吃喝玩乐，生活学习等方面，挑选出今年最最最Top的，以物质形态存在于身边的东西。</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#推荐阅读"><span class="toc-text">推荐阅读</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Introduce：新增模块，推荐一些散文或者专业性书籍，未来需要变成独立模块"><span class="toc-text">Introduce：新增模块，推荐一些散文或者专业性书籍，未来需要变成独立模块.</span></a></li></ol></li></ol>
+          </nav>
+        </div>
+      </aside>
+      
+
+      <!-- ═══════════ 文章主体 ═══════════ -->
+      <div class="min-w-0 flex-1 max-w-3xl">
+
+        <div class="text-xs text-[#86868b] mb-8 tracking-wide reveal">
+          <a href="/" class="hover:text-black transition-colors">Dragon</a>
+          <span class="mx-2">/</span>
+          
+            
+              <a href="/categories/%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/" class="hover:text-black transition-colors">年度总结</a>
+            
+            <span class="mx-2">/</span>
+          
+          <span>2024年度总结</span>
+        </div>
+
+        <header class="mb-12 reveal">
+          <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-6 leading-tight">2024年度总结</h1>
+          <div class="flex flex-wrap items-center gap-4 text-sm text-[#86868b]">
+            
+              <span class="author-avatar">D</span>
+              <span class="font-medium text-[#1d1d1f]">Dragon</span>
+              <span>·</span>
+            
+            <time>2025年01月10日</time>
+            <span>·</span>
+            <span>14631 字</span>
+            <span>·</span>
+            <span>43 分钟阅读</span>
+          </div>
+        </header>
+
+        <!-- ═══════════ 移动端大纲（折叠） ═══════════ -->
+        
+        <details class="xl:hidden mb-8 bg-white rounded-2xl border border-[#e8e8ed] overflow-hidden reveal" id="toc-mobile">
+          <summary class="px-5 py-3 text-sm font-semibold text-[#1d1d1f] cursor-pointer select-none hover:bg-[#f5f5f7] transition-colors">
+            目录
+          </summary>
+          <nav class="toc-nav px-5 pb-4 pt-1 border-t border-[#e8e8ed]" id="toc-nav-mobile">
+            <ol class="toc-list"><li class="toc-item toc-level-2"><a class="toc-link" href="#序"><span class="toc-text">序</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#事件轴"><span class="toc-text">事件轴</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#短视频里的大学生活"><span class="toc-text">短视频里的大学生活</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#风口上的猪"><span class="toc-text">风口上的猪</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#美丽的小插曲"><span class="toc-text">美丽的小插曲</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#一次失败的合作"><span class="toc-text">一次失败的合作</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#学习搭子"><span class="toc-text">学习搭子</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-1＞2"><span class="toc-text">1+1＞2</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#及时止损"><span class="toc-text">及时止损</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#疯狂的自我内耗"><span class="toc-text">疯狂的自我内耗</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#7-24"><span class="toc-text">7.24</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Party-26-明天过后就死明白了"><span class="toc-text">Party 26 明天过后就死明白了</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#7-29"><span class="toc-text">7.29</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#8-10"><span class="toc-text">8.10</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#8-15"><span class="toc-text">8.15</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-6"><span class="toc-text">9.6</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-9"><span class="toc-text">9.9</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-10"><span class="toc-text">9.10</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-19"><span class="toc-text">9.19</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-20"><span class="toc-text">9.20</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-23"><span class="toc-text">9.23</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-25"><span class="toc-text">9.25</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-26"><span class="toc-text">9.26</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-28"><span class="toc-text">9.28</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-30"><span class="toc-text">9.30</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#10-8"><span class="toc-text">10.8</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#10-21"><span class="toc-text">10.21</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#10-26"><span class="toc-text">10.26</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#12-4"><span class="toc-text">12.4</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#12-11"><span class="toc-text">12.11</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#12-19"><span class="toc-text">12.19</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#最后的轻语"><span class="toc-text">最后的轻语</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#审判日"><span class="toc-text">审判日</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#超级英雄式的落地"><span class="toc-text">超级英雄式的落地</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#回望过去"><span class="toc-text">回望过去</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#展望未来"><span class="toc-text">展望未来</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#关于2025-flag时间"><span class="toc-text">关于2025(flag时间)</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#年度最佳"><span class="toc-text">年度最佳</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Introduce：新增模块，涵盖衣食住行，吃喝玩乐，生活学习等方面，挑选出今年最最最Top的，以物质形态存在于身边的东西。"><span class="toc-text">Introduce：新增模块，涵盖衣食住行，吃喝玩乐，生活学习等方面，挑选出今年最最最Top的，以物质形态存在于身边的东西。</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#推荐阅读"><span class="toc-text">推荐阅读</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Introduce：新增模块，推荐一些散文或者专业性书籍，未来需要变成独立模块"><span class="toc-text">Introduce：新增模块，推荐一些散文或者专业性书籍，未来需要变成独立模块.</span></a></li></ol></li></ol>
+          </nav>
+        </details>
+        
+
+        <div class="article-content reveal">
+          <h1 id="2024年度总结"><a href="#2024年度总结" class="headerlink" title="2024年度总结"></a>2024年度总结</h1><h2 id="序"><a href="#序" class="headerlink" title="序"></a>序</h2><p>现在是2024年十一月四号，一个奉行“活在当下”的利己主义者，想给今年按下快进键。</p>
+<p>现在是十二月三十号，我在书房坐着，两年前的这个时候我也坐在这个位置上进行插本的备考。对我来说，一年的结束是年度总结提交到git上面，随着控制台Hexo命令的提交，把过去的一年变成回忆，永远封存在虚拟世界中，我也开始现实里新的篇章。但今年的十一月我已经想要结束了。今年的年度词是什么呢？糟糕，失败，绝望，又或者其他什么。从结果来讲，2024是毫无意义的一年，我只做了一件事，我一事无成。这是我产生自我意识之后最最最浪费的一年。</p>
+<blockquote>
+<p>不同的过程会导致不同的结果 结果的好坏又会影响人对整件事的归纳</p>
+</blockquote>
+<p>我不懂如何以更加客观的角度去描述今年，但如果按照以前的写法，这篇东西除了抱怨和发泄情绪之外，将不会让人产生看第二遍的欲望。他妈的，两句话都要删删改改好多次，一想到今年发生的东西我的思绪就开始混乱，连字都打不明白了。老实讲，我根本不想回忆总结今年，我只想快点结束，这太痛苦了。</p>
+<p>最后两天我想把2024平稳的落地，但还有很多<strong>今年</strong>未完成的事情阴魂不散的跟着我，驾照，初稿，答应舍友一年多的旅游… 有自我的，有外界的，我不能像以前一样快刀斩乱麻解决他们然后在年度总结的结尾打上一个喜庆感叹号！<strong>明年</strong>呢似乎也并不太友好，结婚生子已经开始被强行塞入我的日程。作为家庭的一份子，权利我已经享受得差不多了，接下来到该履行责任的时候了。</p>
+<p>除了考研，今年貌似并没有什么值得记录的事件，由于影响较大 ，所以我把它作为一篇独立的文章。但这样的话今年似乎没有东西可写了。今年一整年都是基于考研这个计划去进行的，但计划失败了，把框架抽离之后，我将用剩下的一些残枝败叶来拼凑出总结的另一半。我现在思绪很混乱，很想关掉这个文档，就好像能关掉我这一年一样。要不今年就这样吧？</p>
+<hr>
+<h2 id="事件轴"><a href="#事件轴" class="headerlink" title="事件轴"></a>事件轴</h2><p>有失总有得，在结束糟糕的一年后，我还是在记忆里面发掘到了为数不多算得上“不错”的东西,他们多多少少给了我继续挨完这年提供了可有可无的动力。</p>
+<h3 id="短视频里的大学生活"><a href="#短视频里的大学生活" class="headerlink" title="短视频里的大学生活"></a>短视频里的大学生活</h3><p>英雄联盟，一款类dota的游戏，一款实际存活时间超过十年的电子游戏，一个不管在游戏史电竞史里都算得上程碑式的游戏，在我最后一年的大学生涯里面绽放出了别样的花朵，每天从自习室打卡后必须回宿舍来上几把大乱斗，以至于后期基本上都是随叫随到，我第一次体会到了宿舍五排是什么滋味，不能忘记的还有两间宿舍一起打cf爆破，真有意思。</p>
+<p>早八，小组作业，宿舍开黑，下课一起打包饭回宿舍，一起上台唱歌，一条短视频能在宿舍群转发六次，对着抖音的ai镜头猛拍，播放洗脑音乐……一群没出过社会的傻了吧唧的学生仔。这种美好的生活，我他妈怎么现在才过上？我以为短视频里面全都是段子和剧本，但大学生的生活也许就是这么无脑简单。</p>
+<p>感谢他们，陪我度过这最后的宁静的大学时光，我居然参加了娱乐型活动，挂了科，上台唱了《友谊之光》和《follow》，将批判和当众发言转化为商业项目，再次把傻逼这个标签贴在身上，这些是我在去广理工之前觉得不重要且决定放弃的东西，现在居然能回来。这样算下来，除了校园恋爱似乎没什么算的上遗憾的事情了(贝俐的含金量还在提高)。</p>
+<blockquote>
+<p>我们无法预知片刻的价值，直到它成为回忆。</p>
+</blockquote>
+<p>如果把插本比做二周目的话，那么每个人不同的社交方案是值得研究的一点，就结果来看，发展同一兴趣，互相交换曾经的朋友，暴露自己曾经的弱点，是大家推进关系的共用手段。这种下意识的方式能加速关系的进步，但同时求同存异产生的隔阂也被等比放大。如果将 <em>与他人的关系</em>  比作<strong>得</strong>，那么对应的 <em>自身的一些兴趣性格资源</em>  等可以看作是<strong>失</strong>。在这种时间环境条件下，你有没有或者愿不愿意将你的<strong>资源</strong>分享出来推进我们之间的关系呢？这个问题我想对于不同人来说有不同的答案。</p>
+<h4 id="风口上的猪"><a href="#风口上的猪" class="headerlink" title="风口上的猪"></a>风口上的猪</h4><p>但…..他们大专也是这个样子吗？这群人并不像纯血大学生一样无脑，尽管行为看上去有些怪异。我们聚在一起是因为插本，这是在中国为数不多逆天改命机会(为什么逆天你别管)。大疫三年加速了”计算机=高收入“这条等式飞入寻常百姓家的速度，直至今天，以软件工程为首的计算机相关专业依旧是本科专业志愿的第一名，是我我也会毫不犹豫的选择这个方向，在中国随大流总不会出问题。</p>
+<p>这样想也许就能解释为什么班里会有土木的，机电的，文科的，飞机维修(不是哥们这啥玩意????)，抱着对计算机专业的期待我们聚到了一起。得益于计算机的发展史，计算机相关技术的学习十分依赖自学–即基于开源的知识体系搭建属于自己的思维框架，这种思维框架会在后期逐渐完善被大众接受后又变成新的知识技术体系。但传统教育模式只能培养技术力，这种独一无二的技术力在AI出来以前是程序员高工资的主要原因。</p>
+<p>班里的一部分人是为了提升学历，一部分人是为了换方向，但追溯到底层，大部分其实是因为计算机毕业工资高，作为曾经的既得利益者我可以站出来现身说法。就像当初高考一样，面对四五百页的专业目录，你总以为你有得选，其实大家都殊途同归。这就照成了一种现象——班里不止一个人是梭哈计算机的。</p>
+<p>但选择大于努力不是说选择后就不用努力，做出选择后就开始摆烂的人在被社会毒打前还会遭受我的唾弃，只要你一天没摆脱计算机学生这个身份，即使家里再有钱权学历再高也摆脱不了<strong>废物</strong>这个标签。我身边没有冯诺依曼转世，我高中那时也跟所有人一样对着cmd命令两眼放光。我和师兄师姐老师们都是靠着夜以继日的学习，牺牲了某些东西，走了些不被周围人看好的路，收获众多冷眼嘲笑一步一步到这个位置，借用王道考研书的一句话。</p>
+<blockquote>
+<p>计算机是一个靠实力吃饭的专业，我们坚信一个写不出合格代码的计算机专业学生，即使考上了研究生，也只是给未来的失业判了个”缓期执行”</p>
+</blockquote>
+<p>社会上计算机底层的情况烂成什么鸟样已经不用过多赘述，对于另一些装不知道甚至真不知道的人用有勇无谋不足以概括，勇气可嘉将是他们在插本选择计算机这个决策上最体面的总结。需要强调的是处在青春期的他们做出这种选择不能算做错误。</p>
+<p>2023经验分享会上说的:”拿着计算机的身份去考公考编考研”回过头看有点倒果为因，但现在也已一语成谶了。</p>
+<p>现在是大数据的时代，计算机的时代，每年都有数不清的毕业生从学校走出，每天都有新的技术框架迭代。扩大到整个市场，资本依也旧看好计算机这块蛋糕，ai，大模型，大数据…..。不管是社会还是体制，在淘汰旧岗位的同时也多出了很多新的萝卜坑，体制内限制大数据的岗位数量相较于其他也独占鳌头，甚至有了<em>国家数据局</em>这个单位。这个行业或许是在螺旋着上升，如何找到合适自己的定位是身份从学生到从业人员转换的第一课。</p>
+<p><strong>大家都在风口上，你是什么猪？</strong></p>
+<hr>
+<h3 id="美丽的小插曲"><a href="#美丽的小插曲" class="headerlink" title="美丽的小插曲"></a>美丽的小插曲</h3><p>仅以此段，记录暑假碰到的各位。</p>
+<p>暑假选择了留校，分配了新的宿舍，认识了三个新的兄弟，男生宿舍的彻夜长谈原来如此之美妙，来到这里的每个人都有故事，我们彼此交换，从考研聊到结婚生子，从马克思谈到SpaceX。我们五个人有着五个不同的世界观和价值观，君子和而不同，你不能把五条独狼长期关在同一个地方，如果原生舍友是他们的话也许会摩擦出很多火花，但是两个月的时间对于一个刚组建的团体来说才刚进入暧昧期。我们度过了简短却又精致的七八月，在准备开学搬完宿舍后我们去KTV唱到凌晨2点，然后打了四小时麻将，回到各自宿舍后睡了一觉，睡醒后一切都回到刚刚放假那时，就好像我们从来没有凝聚在一起过。无论如何感谢他们陪我度过艰难的七八月份，希望大家都有光明的未来。</p>
+<p>对了还有伟耀，伟耀是个普通人，伟大的普通人，我不知道该把关于他的描述放在哪一段，尽管我们一起战斗完了全过程。</p>
+<hr>
+<h3 id="一次失败的合作"><a href="#一次失败的合作" class="headerlink" title="一次失败的合作"></a>一次失败的合作</h3><p>这段可有得扯了，两个人，一个身体原因提前下场，另一个在队友跑路后不知道在玩什么。我不喜欢合作，首先，身边所有人和物对我来说可信度都不高，包括自身。但业务能力最高的恰恰就是自身，随之而来的是这几年越来越特立独行，多疑，行为粗暴，带点凶残——这很好，这些品性是我之前缺失的，我曾在团队里面吃过大亏。第二，目前所开展过的合作关系(按照他们的定义)的基础在于，一个人必须拥有对另一个人发号施令的权力，例如学校和公司的层级关系，没有人会说”我和老师合作完成了这次实训”。换一句话说，我所追求的合作关系是人和人之间一种十分珍贵且难得的关系。我相信你，无条件的相信，无条件的支持,同样的，你也会像我支持你一样支持我。</p>
+<p>这种关系我只在和肖某上台比赛的时候构建过一次，他提供技术支持，我负责让场下的评委闭嘴，他不敢上台讲话，我对他用的技术一窍不通，但这并不影响他在台上演示的同时我把功能点吹得天花乱坠，我们没等到下个组走上台就溜去饭堂吃猪脚饭了，我们将奖状扔进垃圾桶，我们把奖品挂到咸鱼一个人分了六十大洋，我们干翻了除了内定冠军外的所有人。我不会去想他万一演示的时候代码错误会怎么样，他也没想过我当着百来号人的面突然吞吞吐吐卡词的样子。</p>
+<p>也许是我惧怕备考，也许是我产生了别样的情绪，我主动发起了人生中第一次组队邀请。</p>
+<h4 id="学习搭子"><a href="#学习搭子" class="headerlink" title="学习搭子"></a>学习搭子</h4><p>她管这叫“搭子”，我能找到较为全面的定义为：一种新型的垂直社交关系，浅于朋友，重于同事，主打一个垂直细分领域的精准陪伴。我第一次系统性的接触这个概念是在上学期的课前五分钟，这种先进的社交概念的确超出了我的理解范围，尽管我大专尝试过。学习搭子，游戏搭子，吃饭搭子….. 意思是陪某个人做特定的事情会有更好的效果吗？你√√××三波兵线进塔跟打野搭子越上单被反杀两个导致十五分钟没到有个7/0二塔都带破的青钢影公屏扣：人如机？，对局结束后你拍拍他的肩膀说：“我先跟我的饭搭子去吃饭了 回来再玩 你去找你的情绪搭子吧，他肯定会安慰你的”，”快看这是我的新搭子，他玩打野，绝食流，很会抓人”……但如果我打完游戏后跟你吃饭，那么你就变成了游戏吃饭搭子，或者抽象成：生活搭子。能这样抽象自己身边的人，给每个人一个准确的定位，这种能力是我一直想学却学不来的。</p>
+<p>我这几年平均15-20天就会认识上一个新的”朋友”,就拿球队来说，我跟他们唯一的话题就是足球，我们唯一会聚在一起的地方就是绿茵场，这很符合搭子最原始的定义。但是我不会跟别人说他们是我的”足球搭子”，我们是一个团队，我们是兄弟，你传接球不好，今天我们就练习长传，你体力跟不上我们就陪你冲20圈，不知道场上在干嘛我们就一帧一帧看回放，被蚊子咬到睡不着兄弟们就都起来陪你喝酒，我们也不会怪你为什么他妈的点球没射进去，我们不会因为你被别人花式过了好多次就把你换成别的队的一个技术牛逼的大佬。你可以的，我们可以的。</p>
+<p>这个概念我明明这么讨厌但却这么熟悉，这他妈是面向对象高度解耦啊！低耦合啊啊啊！！！搭子–一种符合面向对象设计模式的人际关系模型。人际关系还能这样玩？！！！！</p>
+<p>有些人习惯于抱团，有些人习惯独狼，行为没有对错之分，爱跟谁干啥就干啥。但若是变成”xx搭子”，事情就变得有意思了，xx的重要性是排在第一位的。<strong>排除其他因素，在游戏搭子和专业陪玩不是同一个人的情况下人们会怎么选？</strong>答案毫不犹豫的指向二十一世纪最伟大的概念”情绪价值”，这玩意可不是几篇论文能论清楚的。总而言之我能理解也接受这种称呼的存在，但还是大为震撼，他们甚至能把约炮自我合理化为床搭子。要强调的是，我没有在抠字眼，我只是试图捋清这里面的关系。</p>
+<p>如果真能做到这样也算是知行合一了，但现实情况往往更加的复杂，<a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/55dc9PM8QRNUvLvN3zdlvw">饭搭子在合适的时候能一起去旅游，健身搭子也可以一起去看看电影</a>。套用拜登公式：你不能只在吃饭的时候才叫他饭搭子。</p>
+<p>每个时代的年轻人都不想被定义，所以<strong>搭子</strong>下阶段逐渐发展成不想被定义的准确定位(我们年轻人有着比较灵活的底线)，soul给这种状态起了一个甜甜的名字：<a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/WC24UKytMcdOehOU7bcmJA">溏心蛋社交</a>——<em>全熟,或者不熟,都不是最好的状态。人与人之间的最佳社交距离或许就像是一颗半熟的溏心蛋。</em></p>
+<p>开始的开始只是一起学习，去图书馆，到四月份开始互发学习日志，交流学习方法，我第一次见有人能一天背700+个单词(如果她数据没有作假)，那时我一天背20个就已经想把书烧掉了，好在最后也把我拉到每日能200+</p>
+<p>从游戏搭子抽象为生活搭子再由此过渡到朋友兄弟恋人等传统亲密关系，两种关系的的边界随着相处时间的延长变得越来越模糊。</p>
+<p>我们的关系也逐渐升级，开始在每日任务打卡中穿插少量日常，同样的一些去年她犯过的错开始复现到我身上，我开始意识到有些不对劲，且那时的我并没有意识到这种相处模式将会加快我”结束研究”的速度。</p>
+<h4 id="1-1＞2"><a href="#1-1＞2" class="headerlink" title="1+1＞2"></a>1+1＞2</h4><p>上半年因为主客观种种原因，我们仅仅只是学习打卡，互相监督。一直到了暑七八月份假留校，我们迎来了合作关系的最高潮，除了日常打卡报备，我们开始分享资源，互相尝试对方的学习方法去不断迭代更改适合自己的学习节奏，在对方顶不住或者迷失的时候在后面推上一把。她教会了我很多关于应试教育的应付方式，学习技巧，我这几年多地摸爬滚打的经验也能将她跳脱的思维尽量捋至平顺。</p>
+<h4 id="及时止损"><a href="#及时止损" class="headerlink" title="及时止损"></a>及时止损</h4><p>我其实更愿意相信她只是单纯的为了不赴约把身体和情绪搞到一种不能出门却又没有重大影响的情况(这种自损八百伤敌为零的应付社交的方法我见识过一次后就把他变成了我的被动技能，沿用至今)，而不是真的如同我当天看到听到的那样，双目无神，精神状态处于一个十分危险的边缘。这并不是胡思乱想，上一个有类似情况的人差点死我面前——冬夜里一个人在架空层下面用哭到哽咽的声音向电话那头的亲人乞求着什么，随时准备踏出那一步，我只能束手无策地蹲坐在旁边。</p>
+<p>作为合作关系中的一员，我不能接受的情况除了临阵脱逃就只有减员了，加上当时由于学校的影响我也在放弃和坚持中反复横跳，我知道是时候结束了。接下来通过询问找到了其中一个重要的影响因素，一些历史遗留问题短期内是不能解决的，我尝试先转移注意力，并且打算等身心恢复正常后再解决具体问题。感谢当代医学和奶头乐，她注意力转移的速度超过我的想象。有了方向后并不需要过多的干预，她悟性比我高很多，很多事情只是点一下便可明白，反观我如果要弄清某件事则需要切身实地地去经历一遍。她学习能力也十分的强劲，重蹈覆辙未来也许可以从她的词典里面删除了。</p>
+<p>这种在我看来也许有效的引导方式哪哪都好但却最需要时间。我怕我会产生其他情绪，我怕我陷进去，一个不小心就对未来产生无法预计的后果，我还没准备好，我得想个办法抽身了(纯主观情绪)。在离开之前，我得选一个合适的办法解决“依赖注入”这个问题，尽管老是强调”不要在意别人的看法”，但外界的赞美夸奖和崇拜欣赏一直是重拾自我路上的一剂猛药。</p>
+<p>在人际交往中，利用他人的困境作为拉近关系的筹码，是一种十分之肤浅且拙劣的策略。没有人在快要溺死的时候在意飘过来的是朽木还是金丝楠，只要它能浮起来。关于感情，朽木总是处理的很粗糙，这次也不例外，我选择了最犯贱的手段”表白”来草率地结束这段基于共同目标的合作，搞砸了一段在我看来十分完美的朋友关系，强制将身份恢复到”初中同学“，就好像我没有来过。</p>
+<p>我不是悲观主义者，但考研考到最后就是Solo，所有道路走到尽头都只剩一个人。考研只是一个契机，我需要在她身上去验证某些东西，关于成长，关于自我，关于一切。很长一段时间她都是我研究这个世界的重要对象之一，做过什么事情，照成什么后果，我碰到了该如何解决……她对我的影响远比想象中的深刻。对比起她，”重头戏”考研都已经不再重要。</p>
+<p>一开始，我碰到的问题都能在她身上找到解决的办法，到后面我也开始能看到部分将要发生的问题，再到后面我能找到一些决策后面隐藏的问题，再到现在大多数问题我能做出收益最大的决策，然后再将这些决策的反馈共享。<strong>她的过去是我的现状，我的现状是她的未来</strong>，我们一直在迭代。但在考研这件事上，明明对面已经经历过一次，明明已经暴露出这么多问题，我居然一点教训都没有汲取到，完全的重蹈覆辙，错得连一点创新性都没有。</p>
+<p>对她的关注源于一次小小的交易，从那时我便开始分析和总结。我找到了一直被忽视的问题，她能恢复状态，开启人生下一步，这种双赢的结果在我看来是最好的，尽管考研大家都完犊子了。纵使结局不如意，相逢已是上上签。我十分之希望她能看到这一段，也许能一起喝个茶(七年都够刘邦一统天下了)。</p>
+<blockquote>
+<p>What happens in Vegas stays in Vegas.</p>
+</blockquote>
+<hr>
+<h3 id="疯狂的自我内耗"><a href="#疯狂的自我内耗" class="headerlink" title="疯狂的自我内耗"></a>疯狂的自我内耗</h3><p>这个状态从七月底就已经开始，靠着队友得到一丝缓解，随后在十一十二月到达顶峰。这几个月里面我不停地调整，不停地做决策，不停地喷垃圾话，试图改变什么。但情绪像块风干牛肉一样，你不会想一股脑塞嘴里然后大快朵颐，它干涩，看着很塞牙，而你刚做完根管。你只能一条一条的撕咬下来，在口腔里用舌头不停把它调整到合适的位置进行咀嚼。下颌骨早已疲惫不堪，但却仍在不断地挑战着极限,每一天,每一次的咬合都充满了艰难与苦涩，仿佛是在无尽的黑暗中寻找那一丝胜利的曙光，但胜利似乎总是遥不可及。</p>
+<p>石排镇的冬天太阳很好，自习室窗外能看到下沙湿地公园，去年冬天我在那边拍过很多照片。我无数次的望着外面的风景,冬日的暖阳努力穿透窗帘的缝隙洒在我的试卷上，生态园的小木棉随着微风摆动，我仿佛能听到它们的声音，随着目光从校外到未建好的图书馆的转移，人工湖水面波光粼粼的倒影反射到冰冷的玻璃上，那窝不知道什么品种的黑色野鸭在芦苇丛中进进出出，我刚到那时它们似乎还没有孩子。</p>
+<p>广科哪哪都好唯一不足的一点是它是间学校，我能不能出去走走，就…..单纯晒晒太阳也行，……算我求你了。我经常这样向那根本不存在于现实的典狱长祈求，但无一例外的全部被拒绝。</p>
+<p>我所见的一切都充满着希望，我感受到的却是无尽的痛苦，这份被仿佛被世界遗弃般的孤独和绝望,如同利刃般穿透了我所有的伪装，直抵心底。</p>
+<p>具体如下,我尽量剔除一些不良用语,不会对内容进行删改。</p>
+<ul>
+<li><h4 id="7-24"><a href="#7-24" class="headerlink" title="7.24"></a>7.24</h4><p>放了半天假 广州太热了 还没人在家 我回家发现赤楠还吊着口气 立马决定带着他跟我一起走 尽管我毫无办法 只能打算眼睁睁看着他死 但是在车上碰到南下打工的农民朋友给我支招：剪枝 这是唯一活下去的办法 我照做了 剪完发现切面还是绿的 长呼了一口气 希望他跟我一样能活过这个夏天 以上。</p>
+</li>
+<li><h4 id="Party-26-明天过后就死明白了"><a href="#Party-26-明天过后就死明白了" class="headerlink" title="Party 26 明天过后就死明白了"></a>Party 26 明天过后就死明白了</h4><p>情况比想象中的严峻 政治英语居然不是当下最麻烦的科目 这下真的<strong>该死了</strong></p>
+<h5 id="英语"><a href="#英语" class="headerlink" title="英语"></a>英语</h5><p><strong>下阶段：照旧 不要落下！！</strong></p>
+<h5 id="政治"><a href="#政治" class="headerlink" title="政治"></a>政治</h5><p>看起来需要减少或保持投入时间</p>
+<p><strong>下阶段：照旧 不要落下！！</strong></p>
+<h5 id="高数"><a href="#高数" class="headerlink" title="高数"></a>高数</h5><p>我不知道你前半年和这半个月在磨蹭什么 ***的废物 一张09的卷居然一道题也写不出来</p>
+<p><strong>下阶段：先把东西全部学完 八月结束前重做试卷</strong></p>
+<h5 id="408"><a href="#408" class="headerlink" title="408"></a>408</h5><p>没什么好说的</p>
+<p><strong>下阶段：继续学 八月结束前重做试卷</strong></p>
+<h5 id="总结：你妈-进度成这样完全是咎由自取-排除掉学校的因素-明明够时间的，下阶段先把全部没学完的学了-然后再上真题-然后查漏补缺-就这样-今天下班"><a href="#总结：你妈-进度成这样完全是咎由自取-排除掉学校的因素-明明够时间的，下阶段先把全部没学完的学了-然后再上真题-然后查漏补缺-就这样-今天下班" class="headerlink" title="总结：你妈**** 进度成这样完全是咎由自取  排除掉学校的因素 明明够时间的，下阶段先把全部没学完的学了 然后再上真题 然后查漏补缺  就这样  今天下班"></a>总结：你妈**** 进度成这样完全是咎由自取  排除掉学校的因素 明明够时间的，下阶段先把全部没学完的学了 然后再上真题 然后查漏补缺  就这样  今天下班</h5></li>
+<li><h4 id="7-29"><a href="#7-29" class="headerlink" title="7.29"></a>7.29</h4><p>我本以为情况会好转 但并不。我睡到十一点起床 恕我直言这是我这几个月睡得最舒服的一次 然后吃饭 单词 完形 拉格朗日 哈曼夫树。</p>
+<p>那群初中高中违规补课的要走了 把教室的桌椅弄回原来的样子 仿佛他们未曾来过 九月份新生不会在意这个教室所留下的痕迹 他们也不会再回到这个地方 今晚在教室弄了大食会 唱歌 这让我想起了多年前我也经历过这些 只是不在暑假 不管怎样明天过后终于可以安稳下来 但也意味着接下来的整个八月 我都将一个人度过 。鉴于我对这学校的了解 九月份直到考试 我都难以聚集精力 我必须在八月份完成学习任务 从而给开学的我只留下些重复且机械的背诵和刷题安排 </p>
+<p>老实说 我现在有点累 不是睡眠不足 也不是缺少什么励志鸡汤。如果人有精力栏的话 我的应该已经空了 二十六号用力过猛 尽管摸底结果让我清楚明白了接下来的安排。不是说年轻是无敌的吗 我在尝试 撑住 加油</p>
+</li>
+<li><h4 id="8-10"><a href="#8-10" class="headerlink" title="8.10"></a>8.10</h4><p>不知为何 今年七夕朋友圈格外热闹 可能是同龄人刚出社会还带着所剩无几的朝气 可能是疫情过后所有人和事都在尝试回到正轨 </p>
+<p><strong>一切都变了 却好像也没有变 人与人的间隔 却只担心手机有没有电</strong></p>
+<p>但是我还在这间教室里面自习 但我更愿意称之为赎罪 继续 快到头了</p>
+</li>
+<li><h4 id="8-15"><a href="#8-15" class="headerlink" title="8.15"></a>8.15</h4><p>打野日记</p>
+<p>今天又搬家了 我记不清已经搬了几次家了 这个打着教育的名号敛财 这个集团是真的有一手 无数个夏令营来了又走 时间和精力都所剩无几了</p>
+<p>在这种鬼地方备考 我二十多岁该有的冲劲和精神力都在被无限的消耗 一点一点直至耗尽 </p>
+</li>
+<li><h4 id="9-6"><a href="#9-6" class="headerlink" title="9.6"></a>9.6</h4><p>做心理评测题目被问到：</p>
+<p><a target="_blank" rel="noopener" href="https://imgse.com/i/pEPCjVU"><img src="https://s21.ax1x.com/2025/01/10/pEPCjVU.png" alt="pEPCjVU.png" style="zoom:33%;" /></a></p>
+<p>将结果发群后 师妹对于现在的我的情况发出了尖锐的爆鸣 </p>
+<p><a target="_blank" rel="noopener" href="https://imgse.com/i/pEPCx54"><img src="https://s21.ax1x.com/2025/01/10/pEPCx54.png" alt="pEPCx54.png" style="zoom: 50%;" /></a></p>
+<p>我也知道再填下去 学校就该找我谈话了 我现在的情况真有这么差劲了吗 哈哈 他妈了个逼的 我知道为什么那些长辈会说“这孩子读书读傻了” 救命 这不是纯内耗吗 我感觉我体内有什么东西在被这学校消耗 并且这种东西十分之珍贵且用完就没有了</p>
+<p>这他妈就是正统应试教育大学吗 消磨意志 毫无创新 毫无希望 这样的学校我骂他不能培养出优秀学生已经是在夸他了 而是根本不知道是否能用<strong>人</strong>来称呼这些生物 不管是上课的还是听课的。简直就是训练奴隶  心理到生理的全方位摧残 直到变成一个合格的社会主义接班人 建立这些学校的目的是用来维稳的吗 我现在已经不再奢求什么考研毕业上岸 我得想办法照顾好那为数不多的自信心 自尊心 以人类的身份苟延残喘直到离开这个鬼地方 我想回去上班 我经历过社会的毒打 再回来学校 随之而来的不是什么降维打击 这里根本不是学校 这到底是个什么地方 我根本顶不住啊！</p>
+<p>今年年度总结的基调会是绝望吗 我不知道 活下去</p>
+</li>
+<li><h4 id="9-9"><a href="#9-9" class="headerlink" title="9.9"></a>9.9</h4><p>有些东西 单独放着的时候是垃圾 但一拿出来跟其他东西作比较 就显得很美好了 </p>
+<p>人也是一样 觉得自己太差劲的时候不妨看看周围 从中哪怕能找到点慰藉 也未尝不是一件好事</p>
+<p>现在是下午十五点零一分 我正在机房上第二节课 老师在上班 学生在玩手机 各顾各的 校园网也连接不上 </p>
+<p>这应该就是所谓的“垃圾时间” 毫无作用 毫无目的 只能扣字吐槽一下当下的情形 <strong>吃喝不愁 没有未来</strong></p>
+</li>
+<li><h4 id="9-10"><a href="#9-10" class="headerlink" title="9.10"></a>9.10</h4><p>我有个点子 这个点子就是想办法搞一个出路 结合当下的 结合时代的 适合自己的 <strong>出路</strong></p>
+<p>插本的人 特别是应届插本生：介于社畜和学生之间的某种…..东西?  (放心我不会类比成”畜生” 这种梗太烂了) 这群人既没有纯种本科生的天真 也没有社畜那么成熟老练。这导致两极分化十分严重 有目标的更加拼命，无目标或者说明确无目标的更加摆烂(这何尝不是一种努力呢) 浑浑噩噩无法用在这批人身上</p>
+<p>这群玩意里面有一类最无法言喻的：又穷又没钱的学生 高考因为不够钱去不了民办本科 在专科三年后对自身未来又充满不切实际的美好幻想 上本科就好了 上研究生就好了 博士就好了 工作就好了 体制内就好了…… 这种努力表面上看是我命由我不由天的努力奋斗 实质上是梭哈在了国家和社会的未来 在赌这个国家明天会不会变得更好 真正做到了“有国才有家 有家才有我”</p>
+</li>
+<li><h4 id="9-19"><a href="#9-19" class="headerlink" title="9.19"></a>9.19</h4><p>今天分到考研教室了 在六楼 风景很好 但还是提不起兴致 外面阳光正好 我却要在这么一个地方发霉 沤烂。 我为数不多的青春不该消耗在这种地方 不该拿去交换什么什么前途未来。在身体机能巅峰 对世界认知却不完善的二十岁 不应该只有对未来的抱怨，我对这个世界一无所知 想不明白为什么在这种阳光灿烂的日子里我却对着键盘屏幕发牢骚</p>
+<p>青春就是奋斗—我奋你妈个头  二十多岁不该是这个样子的 二十多岁是什么样子的？</p>
+</li>
+<li><h4 id="9-20"><a href="#9-20" class="headerlink" title="9.20"></a>9.20</h4><p>刷着段子 看着各大师范财经大学里面吐槽女多男少的帖子感叹 还是专业选错了啊</p>
+</li>
+<li><h4 id="9-23"><a href="#9-23" class="headerlink" title="9.23"></a>9.23</h4><p>天气变冷了 看着自习室里面两个人用一张桌子的 朴素到一书一笔一电脑的 屁股没坐热就走的 傻了吧唧的本科仔 不禁的 想起我在校园里也不再年轻</p>
+</li>
+<li><h4 id="9-25"><a href="#9-25" class="headerlink" title="9.25"></a>9.25</h4><p>我甚至找了篇<a target="_blank" rel="noopener" href="https://www.nature.com/articles/d41586-024-02956-8?utm_medium=organic_social&utm_source=wechat&utm_campaign=CONR_NAJRN_ATT1_AP_CNCM_002EB_weeklybrf">学术论文</a>来解释我不想学的原因</p>
+</li>
+<li><h4 id="9-26"><a href="#9-26" class="headerlink" title="9.26"></a>9.26</h4><p>热补丁：数一放弃概率 主系点高数 副系点线代(这就是我的上岸概率！！！！)</p>
+</li>
+<li><h4 id="9-28"><a href="#9-28" class="headerlink" title="9.28"></a>9.28</h4><p>前两天 教室锁门了 面对300人的自习室我意识了某个该死的事实：我们注定是这个学校进步路上的地板砖，无人理解，无人在意。</p>
+</li>
+<li><h4 id="9-30"><a href="#9-30" class="headerlink" title="9.30"></a>9.30</h4><p>有那么一瞬间 想掀桌子走人了 读大专给了自己一次掀桌子走人的机会 一直没舍得用 </p>
+<p><strong>难办 我靠那就别办了</strong></p>
+<p>突然意识到 我大专能带动身边的人去做一些事 不是功成名就后带来的 是因为我大专敢掀桌 现在顾虑多怂了</p>
+<hr>
+<p>刚刚看了一眼去年大数据专业的优秀毕设，恭喜广科，把民办高校的遮羞布又扯下一块。我开始只是担心这样一坨不算学术也不如垃圾的狗屎一样的东西会比较艰难的通过毫无意义的初审二审等等环节 结果你告诉我这是去年大数据专业唯二的优秀论文。他妈的这里的毕业生活该被学历歧视，活该找不到工作。</p>
+<p>我在交钱陪他们玩过家家</p>
+</li>
+<li><h4 id="10-8"><a href="#10-8" class="headerlink" title="10.8"></a>10.8</h4><p>不同的过程会导致不同的结果 结果的好坏又会影响人对整件事的判断，我不懂如何以更加客观的角度去复述某件事</p>
+</li>
+<li><h4 id="10-21"><a href="#10-21" class="headerlink" title="10.21"></a>10.21</h4><p>过于解构自身未必是一件好事 还幻想着去解构他人  一定要把东西拿到明面 刨析得干干净净 你就高兴了吗 傻逼。大是大非面前你摆什么数据</p>
+</li>
+<li><h4 id="10-26"><a href="#10-26" class="headerlink" title="10.26"></a>10.26</h4><p>跟兄弟们在一起 感觉这个世界糟糕透了的同时 却也充满希望 </p>
+<p>我感觉到 全部都回来了</p>
+</li>
+<li><h4 id="12-4"><a href="#12-4" class="headerlink" title="12.4"></a>12.4</h4><p>校道上是艺术设计学院的大四生在拍毕业照，架空层是大一的懵仔上课跳健美操，我提着一杯2shot美式穿梭在两拨人中，漫无目的的往自习室走去。<strong>我年纪不算大，但是在这个学校，我已经是老人了</strong>.</p>
+</li>
+<li><h4 id="12-11"><a href="#12-11" class="headerlink" title="12.11"></a>12.11</h4><p>你居然敢抗旨，这种计划好的东西你为什么不遵守，十八岁前的状态已经被永远禁止出现了！！！！！你已经狂到敢违背自己了吗？不过多赘述了，等清算吧。</p>
+<p>基于你这四个月的所作所为，教会在最后的二十天里宣布对你实施惩罚。<strong>不给你总结，不给你纠错，不给反思，剥夺你祈祷和思考自我的所有权利。</strong>我们要确保这种感觉再次深入你的骨髓，直到死亡。</p>
+<p>这种折磨的感觉是你应得的，小龙！</p>
+</li>
+<li><h4 id="12-19"><a href="#12-19" class="headerlink" title="12.19"></a>12.19</h4><p>还有两天 到头了</p>
+</li>
+</ul>
+<h4 id="最后的轻语"><a href="#最后的轻语" class="headerlink" title="最后的轻语"></a>最后的轻语</h4><p>就算穷尽我拙略文墨，添加再多的辞藻修饰都体现不出我到底有多么厌恶“小组作业”这种畸形的合作关系，必须说明的一点是，这种合作是妥协的产物，这块土地搞不了小班制导师制，所以，对面不蹬鼻子上脸的话，我也能服从命令。但有人跟我说了这么一些话。</p>
+<blockquote>
+<p>我们是一个小组来的<br>记得留任务给我<br>要不然我会不好意思的</p>
+</blockquote>
+<p>Holy shit!第一次听到这种无理取闹的要求的我心都要融化了，尽管我一早就完成了全部任务。</p>
+<h3 id="审判日"><a href="#审判日" class="headerlink" title="审判日"></a>审判日</h3><p>三小时可以干什么？吃顿饭，读本书，看部老电影…… 或者坐在考场上望着空白答题卡发呆。那两天并不是什么”生命中最难受的日子”，死刑犯精神压力最大的时候是从判刑到上刑场的这段时间。与其说是过来考试倒不如说是二日游，穿梭在东莞理工学院四处观摩，在三个饭堂间寻找美食的我并没有感受到什么考试压力(他们饭堂旁边的地上有杜*斯的润滑剂!!!)，他们图书馆好大，他们饭堂能打边炉哎，还能锯牛扒，学校绿化好好，这是独立研究室吗，每个学院的楼都独立的哎，社区化管理吗，也有校中村和走地鸡，好多运动设施，考来这也许不错，公办就是不一样啊，还是高考没努力…… 拿出资料看两眼，寄存东西，进去考试，取东西吃饭，这个流程重复四次之后，我便离开了东莞理工学院。</p>
+<p>在返程的公交车上我透过车窗望着红色的车流发呆。不同于插本后，我现在得头疼未来了。在车厢后座发呆的我还是回忆不起插本后那种“解放”的感觉——那天暴雨中两个人躲在电动车雨衣下大喊“某所谓某所谓！”的心境已经成了我人生中的“不可复制”。这个结束了，那个又开始了，我累了，这次是真的累了。已经没有任何情绪了，回去面对舍友甚至不用故意装成”司马脸”，魂被抽走后本身就已经生人勿近。回到学校后打算去收拾自习室东西，毕竟忙起来就不会想这么多事情了(错误的方式压抑情绪，别学！！！),出门的时候碰到了同样考公的兄弟，我们经常一起酗酒到凌晨，但第二天八九点依旧能在自习室见到彼此。就在他问我怎么样的时候，我终于顶不住了，带着哭腔抱着他说：兄弟，我烷基八氮了。他拍拍我背哽咽道：没事，我考公也….. 明年一起加油！</p>
+<p>对过去的遗憾，对现状的不甘，对未来的恐惧和迷茫，对自身的怀疑全部聚集在一起。这他妈的二十二岁，太晚又没那么晚，我该死得没什么能拿得出手的故事，又觉得没关系我还可以有很多故事。无数情绪不管正面负面在这刻都被无限放大，我想这就是属于我的审判吧。</p>
+<h3 id="超级英雄式的落地"><a href="#超级英雄式的落地" class="headerlink" title="超级英雄式的落地"></a>超级英雄式的落地</h3><p>十二月三十一日，我睡醒后去了中山纪念堂，沙面，并且在关门五分钟后到达了华南植物园门口，那时刚刚六点出头，是三号线最挤的时间。我坐在石墩上吹着冷风望着地铁站对面的打桩机，思绪随着钻头抽搐着升起，到达高点后却又瞬间重重地打落在地上。我不知道为什么会落到今时今日这种下场。这不是随心所欲，这种毫无规划导致的情况之前是绝对不会发生的。在植物园门口天桥上望着车流的我意识到，这一年的种种情况让我不再相信自己了，我不敢再去计划，只是无脑执行。</p>
+<hr>
+<p>到底是我帮助了他们还是他们救了我？感谢小马，我曾经撒下的种子现在已经变成树苗，在我最最最迷茫的时候给我带来了希望。年初我曾经为了他们几个的未来彻夜难眠，感觉是我毁掉了几个人的未来。但上天眷顾了他们，女生都上岸了，马哥继任了我的岗位，他们都稳定下来了。一月四号他做绿皮从深圳来广州看我(怎么感觉像来探望孤寡老人)，我用电瓶车带他参观了这座我学习生活了二十余年的城市，向他介绍着我有关这座城市的一切。曾经那个凭一己之力带起了他们，复活了整个安卓的师兄(特么的又春秋笔法)，原来有着那样一段过往，面对着模糊的未来，经历着这样的现状。</p>
+<p>在万邦逛到一半的时候，我突发奇想：师兄带你去广州玩吧。说走就走，我们迅速的搭上了去往体育西的地铁，我们去了正佳三件套，在六运小区兜兜转转，在花城广场感叹大城市的流光溢彩，望着小蛮腰发呆，结束打卡后去北京路吃了晚餐，随后漫步在沙面岛上。</p>
+<p>沙面岛是第二次鸦片战争时的英法租界，有着很多以新巴洛克式、仿哥特式、券廊式、新古典式等为主的建筑，全中国第一家五星级酒店白天鹅也坐落于此。当然现在已经变成一个旅游景点，每天都有很多游客络绎不绝的前来。不同于上海那边的大肆宣传，<a target="_blank" rel="noopener" href="https://baike.baidu.com/item/%E4%BA%94%E5%8D%85%E8%BF%90%E5%8A%A8/291952">五卅运动</a>让广州对待沙面的态度一直很中肯，那块灰色大理石上用黑漆镌刻着的<strong>“毋忘此日</strong>一直在警醒着路过的每一个人。</p>
+<p>这两年过来已经很少看到有猫猫在树荫下晒太阳了，但这群神秘的小精灵在凌晨的沙面似乎十分活跃。不停在我们座位旁的花丛来回的穿梭，偷听着我和马哥的计划，对于这看不到路的未来，它们会想到什么好点子吗？</p>
+<p>周日回到酒店已经凌晨了，我们眼睛一闭一睁便到了第二天中午，我们去了陶陶居喝早茶(除了烧卖和价钱都很棒啊!)，沿着珠江边骑单车。由我介绍着路上的一切，除了程序员，师兄还是个很好的导游。在石室圣心打卡后我们便分手，我看了时间，点了点头，坐上了去植物园的地铁，这次肯定不会迟到了。</p>
+<p>昨日之日不可留，今日之日多烦忧。挫折和苦难给了我一个响亮的耳光，但我借着力，从2024的舞台上一跃而下，一个帅气的转身后，身体随着重力坠到地面，左手往后伸张，左膝九十度弯曲，右手右膝支撑于地面。</p>
+<blockquote>
+<p>I can do this all day!</p>
+</blockquote>
+<h2 id="回望过去"><a href="#回望过去" class="headerlink" title="回望过去"></a>回望过去</h2><p>今年的总结是以事件为单位的，时间依旧主导着一切，但却不再像以往般清晰明了。不得不说应试教育和考研还真是牛逼 啊，给老子干出<strong>钢铁侠三—找自己</strong>了，至于找没找到，找得如何，那得看25年了。现代中国小孩的成人礼应该放在大学毕 业的二十二岁，在大学毕业后面对的是另一套评价体系，你不能再去捣鼓在学校引以为豪的小玩意来收获别人赞许的眼光，有意思不能当饭吃，当现实和理想冲突的时候，哪种选择是最好的？还记得你第一次打算考研的样子吗？那时刚从广理工毕业，本科录取通知书刚下来，还有一份好的实习，你那时所纠结的点是选这个美好的未来还是另一个更加美好的未来，未来他妈的一片光明。</p>
+<p>我是个程序员，二十一岁实习在上海就有了自己的办公室，偶尔客串一下设计院的领导。但是看看本科院校的章程，你不仅要应付学校家庭还要应付自身，这次怎么赢？<strong>往前走，别回头。</strong>这样搞死定了。<strong>开玩笑，我只会死路上，不会回头。</strong></p>
+<p>现在好了，死了吧？本科，专科，民办，公办，对现在的你来说影响很大吗？还会影响到现在的你吗？逢人就说不要被成绩影响，不要做成绩的奴隶，但其实被牵扯最严重的就是你自己。</p>
+<p>扯东扯西最后还是扯回了高考身上，五年过去了,你还在提。不可否认的是它确实改变了你的人生轨迹，你在这件事上得到的好处可以说比身边绝大多数人都多，坏处的话，无论有多坏，是否预见，五年足够你从零开始构建相应的对策。过了这么久依旧只是抱怨应试教育，唯分数论之类的东西未免有点太过老套，来点新意好吗？</p>
+<hr>
+<p>今年过得的确不算太过顺心，这是没好的一年，从未有过一年的心路历程如此波折，但感谢自己感谢科技，我依旧愿意且有能力把这些全数记录下来，靠着充沛的感情和匮乏的词汇量苦苦支撑着码到这，希望能给看到的人提供一些帮助去度过艰难岁月。曾经的我把<strong>身体</strong>看作是重中之重，跑步，踢球，熬夜看书。在理工的三年开始慢慢催生出<strong>思维</strong>去辅助走下的每一步，这个阶段我真正应该做点什么，为什么做，怎么去做。在备考这段时间跟自己反复拉扯，恐惧，惊喜，感动，迷茫等等，逐渐意识到了<strong>情绪</strong>并不能凭借“多做少想”去压抑和克服。</p>
+<p>在今年的回忆之旅中我慢慢发现，这三个玩意并不是相互独立的，它们似乎有着一些联系。每一个都很重要，但却都不为主导，我尝试去深究，但却不停陷入极端。他们之间应该存在着某种平衡，这种平衡貌似可以让我更好的去调用自身和周边的资源，达到我的种种目的。这种平衡无形，无相，但充满能量，正如已故伟大武术家李小龙先生说的：要像水一样。寻找，探究，调用这种平衡将会是我接下来很长一段时间要做的重要事情之一。</p>
+<h2 id="展望未来"><a href="#展望未来" class="headerlink" title="展望未来"></a><strong>展望未来</strong></h2><blockquote>
+<p>公司需要你这种创新</p>
+<p>老总对你评价很高</p>
+<p>你弄了一下，俱乐部还是出来了一些人</p>
+<p>你那么聪明，等你好消息</p>
+<p>有这种工作你为什么还要回来？</p>
+<p>小飞还在讲述你的光辉过往</p>
+<p>对你的技术老师是不操心的</p>
+<p>不读研你搞这些没有用</p>
+<p>老师 你带出他这么优秀的学生一定很开心吧</p>
+<p>别听我的课了，好好备考</p>
+<p>我们宿舍以后混得最好的就是你了</p>
+<p>你肯定会成为一个大老板，我看人很准的</p>
+<p>这次我们是真的结束了，但你才准备开始啊</p>
+<p>苟富贵勿相忘</p>
+<p>… …</p>
+</blockquote>
+<p>这些是我这几年收集到的一些“寄语”，就当他们全是真心的吧。外界对我的期望远比自身的期望还要大，我配得上这些期望吗？我不知道。我一开始的计划不过是插本，找对口工作和把下一届带好。走着走着一些莫须有的头衔挂了上来，我不知道它们给了我怎样的激励作用。喊着“我不会辜负你们的期望”有点不着边际，“Heavy is the head who wears the crown”则太过沉重。<strong>在低谷期时，这些是奖励，它们述说着你辉煌的曾经，在骄傲自负的时候，又变成了约束，见证着你现在的衰败</strong>。</p>
+<p>也许我的故事应该终结在上海，这样也许就不会有后面的平淡，挫折和郁郁不得志，这些都是大团圆结局的后话。如果把它们看作是消磨，那就是每天生活的真实写照，但如果把它们看作是历练，那就是下一个故事的开篇。</p>
+<p>我确实到达过所谓的顶峰，带过队，拿过奖，找过好工作，我的照片年初才挂上理工的光荣榜。但那时还太年轻，无法去参透所谓胜利背后的东西，所以接下来的成功，我必将好好品尝每一分喜悦。</p>
+<h2 id="关于2025-flag时间"><a href="#关于2025-flag时间" class="headerlink" title="关于2025(flag时间)"></a>关于2025(flag时间)</h2><p>(这环节还在啊？写呗</p>
+<ul>
+<li><input disabled="" type="checkbox"> 健身</li>
+<li><input disabled="" type="checkbox"> 驾照</li>
+<li><input disabled="" type="checkbox"> 恢复精神状态</li>
+<li><input disabled="" type="checkbox"> 找个好工作</li>
+<li><input disabled="" type="checkbox"> 研究生</li>
+<li><input disabled="" type="checkbox"> 好好活着</li>
+<li><input disabled="" type="checkbox"> 活着</li>
+</ul>
+<h2 id="年度最佳"><a href="#年度最佳" class="headerlink" title="年度最佳"></a>年度最佳</h2><h3 id="Introduce：新增模块，涵盖衣食住行，吃喝玩乐，生活学习等方面，挑选出今年最最最Top的，以物质形态存在于身边的东西。"><a href="#Introduce：新增模块，涵盖衣食住行，吃喝玩乐，生活学习等方面，挑选出今年最最最Top的，以物质形态存在于身边的东西。" class="headerlink" title="Introduce：新增模块，涵盖衣食住行，吃喝玩乐，生活学习等方面，挑选出今年最最最Top的，以物质形态存在于身边的东西。"></a>Introduce：新增模块，涵盖衣食住行，吃喝玩乐，生活学习等方面，挑选出今年最最最Top的，以物质形态存在于身边的东西。</h3><p>电影最棒：<a target="_blank" rel="noopener" href="https://baike.baidu.com/item/%E9%97%BB%E9%A6%99%E8%AF%86%E5%A5%B3%E4%BA%BA/6354?fr=ge_ala">Scent of a Woman</a>–1992，Universal Pictures</p>
+<p>电影最烂：云边有个小卖部–张嘉佳</p>
+<p>最好喝：<del>A bottle of water.(伦敦腔)</del><strong>别 特么 搞抽象了！</strong></p>
+<p>最难喝：枫丹红酒美式–Luckin coffee</p>
+<h2 id="推荐阅读"><a href="#推荐阅读" class="headerlink" title="推荐阅读"></a>推荐阅读</h2><h3 id="Introduce：新增模块，推荐一些散文或者专业性书籍，未来需要变成独立模块"><a href="#Introduce：新增模块，推荐一些散文或者专业性书籍，未来需要变成独立模块" class="headerlink" title="Introduce：新增模块，推荐一些散文或者专业性书籍，未来需要变成独立模块."></a>Introduce：新增模块，推荐一些散文或者专业性书籍，未来需要变成独立模块.</h3><p><a target="_blank" rel="noopener" href="https://weibo.com/ttarticle/p/show?id=2309404537953979334777">少年来到海边</a>–SN.huanfeng S10全球总决赛亚军.<br>“简单、安静地度过了19年人生，唐焕烽的未来像他憧憬的大海一样，仍然具备许多未知的可能。”</p>
+<p><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1E6zHYYEEm/#reply248157482145">【圆电台】S14后的一些思考，LPL全华班总差一步的原因到底是什么？提高职业素养与行业专业性迫在眉睫</a>–关于游戏，电竞外的底层逻辑，嚼得不算太碎，但很值得一看。</p>
+<p><a target="_blank" rel="noopener" href="https://wild-flame.github.io/blog/page/4/">Let Your Dream Lead Your Life.</a> –为方便你找到人生目标提供一个新的方法。</p>
+
+        </div>
+
+        
+        <div class="apple-card mt-12 p-6 flex items-center gap-4 reveal">
+          <span class="author-avatar" style="width:48px;height:48px;font-size:20px;">D</span>
+          <div>
+            <p class="font-semibold text-[#1d1d1f] text-sm">Dragon</p>
+            <p class="text-xs text-[#86868b] mt-0.5">专注底层架构与前端工程化。写代码，也写思考。</p>
+          </div>
+        </div>
+        
+
+        <div class="mt-12 flex justify-between text-sm reveal">
+          
+            <a href="/2025/01/17/%E8%80%83%E7%A0%94/" class="group max-w-[45%]">
+              <span class="text-xs text-[#86868b] block mb-1">← 上一篇</span>
+              <span class="text-[#1d1d1f] group-hover:text-[#86868b] transition-colors line-clamp-1">考研</span>
+            </a>
+          
+          
+            <a href="/2024/12/05/%E6%AF%95%E4%B8%9A%E9%9A%8F%E7%AC%94/" class="group max-w-[45%] text-right">
+              <span class="text-xs text-[#86868b] block mb-1">下一篇 →</span>
+              <span class="text-[#1d1d1f] group-hover:text-[#86868b] transition-colors line-clamp-1">毕业照</span>
+            </a>
+          
+        </div>
+
+      </div>
+    </div>
+  </div>
+</article>
+
+
+<!-- TOC 滚动监听 + 平滑滚动 -->
+<script>
+(function() {
+  var tocLinks = document.querySelectorAll('#toc-nav .toc-link, #toc-nav-mobile .toc-link');
+  if (!tocLinks.length) return;
+
+  // 收集所有文章标题元素
+  var headings = [];
+  tocLinks.forEach(function(link) {
+    var href = link.getAttribute('href');
+    if (!href || href.charAt(0) !== '#') return;
+    var id = href.substring(1);
+    var el = document.getElementById(id);
+    if (el) {
+      headings.push({ id: id, el: el, links: [] });
+    }
+  });
+
+  // 为每个 heading 关联对应的 TOC 链接
+  tocLinks.forEach(function(link) {
+    var href = link.getAttribute('href');
+    if (!href || href.charAt(0) !== '#') return;
+    var id = href.substring(1);
+    headings.forEach(function(h) {
+      if (h.id === id) h.links.push(link);
+    });
+  });
+
+  if (!headings.length) return;
+
+  // 滚动高亮
+  var activeId = null;
+  function onScroll() {
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var windowHeight = window.innerHeight;
+    var found = null;
+
+    for (var i = headings.length - 1; i >= 0; i--) {
+      var rect = headings[i].el.getBoundingClientRect();
+      // 标题顶部在视口上方 100px 以内则视为当前章节
+      if (rect.top <= 120) {
+        found = headings[i];
+        break;
+      }
+    }
+    if (!found && headings.length) found = headings[0];
+
+    if (found && found.id !== activeId) {
+      activeId = found.id;
+      // 移除所有 active
+      document.querySelectorAll('.toc-item.active').forEach(function(el) {
+        el.classList.remove('active');
+      });
+      // 高亮当前
+      found.links.forEach(function(link) {
+        var item = link.closest('.toc-item');
+        if (item) item.classList.add('active');
+      });
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll(); // 初始调用
+
+  // 点击平滑滚动
+  tocLinks.forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      var href = link.getAttribute('href');
+      if (!href || href.charAt(0) !== '#') return;
+      var target = document.getElementById(href.substring(1));
+      if (target) {
+        // 关闭移动端大纲
+        var details = document.getElementById('toc-mobile');
+        if (details) details.removeAttribute('open');
+        var top = target.getBoundingClientRect().top + window.scrollY - 100;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    });
+  });
+})();
+</script>
+
+
+  </main>
+
+  
+<footer class="bg-[#fbfbfd] pt-20 pb-10 border-t border-[#e8e8ed] px-6 text-[13px] text-[#86868b]">
+  <div class="max-w-5xl mx-auto">
+    <div class="border-b border-[#d2d2d7] pb-10 mb-8 flex flex-col md:flex-row justify-between gap-10">
+      <div>
+        <h4 class="font-semibold text-[#1d1d1f] mb-4 text-sm tracking-wide">资源与订阅</h4>
+        <ul class="space-y-3">
+          
+            <li><a href="https://github.com" target="_blank" class="hover:text-[#1d1d1f] transition-colors">GitHub</a></li>
+          
+          
+          
+        </ul>
+      </div>
+      <div class="text-left md:text-right flex flex-col justify-end">
+        <p class="mb-2 font-medium text-[#1d1d1f]">Stay hungry. Stay foolish.</p>
+        <p>Designed in California style. Handcrafted with Code.</p>
+      </div>
+    </div>
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+      <p>Copyright &copy; 2026 Dragon. 保留所有权利</p>
+      <p>由 <a target="_blank" rel="noopener" href="https://hexo.io" class="hover:text-[#1d1d1f] transition-colors">Hexo</a> & <a target="_blank" rel="noopener" href="https://github.com" class="hover:text-[#1d1d1f] transition-colors">dragon-minimal</a></p>
+    </div>
+  </div>
+</footer>
+
+
+
+
+  
+<script>
+  (function() {
+    var threshold = 0.15;
+
+    function isInViewport(el) {
+      var rect = el.getBoundingClientRect();
+      var windowHeight = window.innerHeight || document.documentElement.clientHeight;
+      // 元素的 visible 高度
+      var visibleHeight = Math.max(0, Math.min(rect.bottom, windowHeight) - Math.max(rect.top, 0));
+      var elementHeight = rect.height || 1;
+      return (visibleHeight / elementHeight) >= threshold;
+    }
+
+    function activate(el) {
+      if (!el.classList.contains('active')) {
+        el.classList.add('active');
+      }
+    }
+
+    function init() {
+      var revealEls = document.querySelectorAll('.reveal');
+      if (!revealEls.length) return;
+
+      // 1) 立即激活已在视口内的元素
+      revealEls.forEach(function(el) {
+        if (isInViewport(el)) {
+          activate(el);
+        }
+      });
+
+      if (!('IntersectionObserver' in window)) { revealEls.forEach(activate); return; }
+
+      // 2) 视口外的元素用 IntersectionObserver 监听
+      var observer = new IntersectionObserver(function(entries, obs) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            activate(entry.target);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {
+        root: null,
+        rootMargin: '0px',
+        threshold: threshold
+      });
+
+      revealEls.forEach(function(el) {
+        if (!el.classList.contains('active')) {
+          observer.observe(el);
+        }
+      });
+
+      // 3) 安全兜底：2 秒后强制显示所有仍未激活的元素
+      if (!document.body.classList.contains('home-design')) setTimeout(function() {
+        document.querySelectorAll('.reveal:not(.active)').forEach(function(el) {
+          el.classList.add('active');
+        });
+      }, 2000);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+
+
+
+  <noscript>
+    <style>
+      .reveal { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
+
+  
+  <script>
+    (function() {
+      var btn = document.createElement('button');
+      btn.innerHTML = '&#8593;';
+      btn.setAttribute('aria-label', '返回顶部');
+      btn.style.cssText = 'position:fixed;bottom:32px;right:32px;z-index:50;width:44px;height:44px;border-radius:50%;background:#1d1d1f;color:#fff;font-size:20px;cursor:pointer;border:none;box-shadow:0 4px 16px rgba(0,0,0,0.12);opacity:0;transition:opacity 0.3s;pointer-events:none;';
+      document.body.appendChild(btn);
+      window.addEventListener('scroll', function() {
+        btn.style.opacity = window.scrollY > 400 ? '1' : '0';
+        btn.style.pointerEvents = window.scrollY > 400 ? 'auto' : 'none';
+      });
+      btn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      btn.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') btn.blur();
+      });
+    })();
+  </script>
+  
+
+  <link rel="stylesheet" href="/css/spotlight.css">
+<dialog id="spotlight" aria-label="搜索文章" data-index="/search.json">
+  <div class="spotlight-header">
+    <span class="spotlight-icon" aria-hidden="true"></span>
+    <input id="spotlight-input" type="text" aria-label="搜索关键词" autocomplete="off" autofocus>
+    <button type="button" id="spotlight-close" class="spotlight-key" aria-label="关闭搜索">ESC</button>
+  </div>
+  <div id="spotlight-scope" hidden>
+    <div class="spotlight-segments" role="group" aria-label="搜索范围">
+      <button type="button" data-scope="article">当前文章</button><button type="button" data-scope="global">全站搜索</button>
+    </div>
+    <small><kbd class="spotlight-key">Tab</kbd> 切换范围</small>
+  </div>
+  <div id="spotlight-body">
+    <div id="spotlight-home">
+      <h2>快捷导航</h2>
+      <div class="spotlight-links"><a href="/archives/">全部文章</a><a href="/categories/">分类</a></div>
+      <h2>推荐关键词</h2>
+      <div id="spotlight-suggestions" class="spotlight-links"></div>
+      <h2>最近阅读</h2>
+      <ul id="spotlight-recent"></ul>
+    </div>
+    <p id="spotlight-status" role="status"></p>
+    <ul id="spotlight-results" aria-label="搜索结果"></ul>
+    <div id="spotlight-empty" hidden><strong>未找到匹配内容</strong><p>试试更短的关键词，或切换搜索范围。</p></div>
+  </div>
+  <footer class="spotlight-footer"><span><kbd class="spotlight-key">↑ ↓</kbd> 切换 <kbd class="spotlight-key">↵</kbd> 跳转并定位</span><span>Spotlight</span></footer>
+</dialog>
+<div id="spotlight-location" role="group" aria-label="搜索结果定位" hidden>
+  <span id="spotlight-position" aria-live="polite"></span>
+  <button type="button" data-step="-1" aria-label="上一处">↑</button>
+  <button type="button" data-step="1" aria-label="下一处">↓</button>
+  <button type="button" id="spotlight-clear" aria-label="清除高亮">×</button>
+</div>
+<script src="/js/spotlight.js" defer></script>
+
+</body>
+</html>

@@ -486,6 +486,7 @@
           
         </div>
       </details>
+      <button type="button" id="spotlight-nav" class="spotlight-nav" aria-haspopup="dialog" aria-label="搜索文章" hidden><span class="spotlight-icon" aria-hidden="true"></span></button>
       <!-- 暗色模式切换 -->
       <button id="theme-toggle" aria-label="切换暗色模式" title="切换暗色模式">
         <!-- 月亮图标（亮色模式显示） -->
@@ -551,32 +552,43 @@
 <section class="pt-32 pb-20 px-6">
   <div class="max-w-4xl mx-auto">
     <div class="text-center mb-16">
-      <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">分类: Git_Birthday</h1>
+      <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">Git_Birthday</h1>
       <p class="text-[#86868b] text-lg">2 篇文章</p>
     </div>
 
     <div class="space-y-8">
       
-      <article class="apple-card p-8 reveal">
-        <h2 class="text-xl md:text-2xl font-bold mb-3 leading-tight tracking-tight"><a href="/2026/11/23/Git%20Birthday2026/" class="hover:text-[#0066cc] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded">Git Birthday2026</a></h2>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed mb-4">Git Birthday2026序又是一年GBD，有很多很多想说的，关于工作啊，职场人际关系啊balabala……包括这是第一次毫无预热的去写这篇专题或者什么文章，我也在忍住尽量不把开头写得像年总，毕竟说好的技术博客嘛！那废话不多说，开始吧！！！
-AI​    谁都没有想到谁都没有想到，被我们寄予厚...</p>
-        <div class="flex items-center gap-4 text-sm text-[#86868b]">
-          <time>2026年11月23日</time>
-          <span>·</span>
-          <span>11 分钟阅读</span>
-        </div>
+      
+      <article class="apple-card reveal">
+        <a class="category-article-row" href="/2026/11/23/GitBirthday/Git%20Birthday2026/">
+          <span class="category-article-number" aria-hidden="true">01.</span>
+          <div class="category-article-text">
+            <h2>Git Birthday2026</h2>
+            
+          </div>
+          <span class="category-article-name">Git_Birthday</span>
+          <time class="category-article-meta" datetime="2026-11-23">
+            <span>NOV</span>
+            <span>2026</span>
+          </time>
+          <span class="category-article-arrow" aria-hidden="true">↗</span>
+        </a>
       </article>
       
-      <article class="apple-card p-8 reveal">
-        <h2 class="text-xl md:text-2xl font-bold mb-3 leading-tight tracking-tight"><a href="/2025/12/14/Git%20Birthday%20for2025/" class="hover:text-[#0066cc] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded">Git Birthday 2025</a></h2>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed mb-4">前序很明显，今天不是十一月二十号，我本来想拖个几天的，那时貌似刚得到一些实质性的成果，然后加上我觉得那时还没到时间去庆祝，后面觉得也许还有个大的…… Whatever，现在我躺在海南博鳌民宿的床上，稍微转头就能看到大海，敲打键盘，写下今年收尾工作的第一篇Report(1/3…or4or5)。
-正文让...</p>
-        <div class="flex items-center gap-4 text-sm text-[#86868b]">
-          <time>2025年12月14日</time>
-          <span>·</span>
-          <span>5 分钟阅读</span>
-        </div>
+      <article class="apple-card reveal">
+        <a class="category-article-row" href="/2025/12/14/GitBirthday/Git%20Birthday%20for2025/">
+          <span class="category-article-number" aria-hidden="true">02.</span>
+          <div class="category-article-text">
+            <h2>Git Birthday 2025</h2>
+            
+          </div>
+          <span class="category-article-name">Git_Birthday</span>
+          <time class="category-article-meta" datetime="2025-12-14">
+            <span>DEC</span>
+            <span>2025</span>
+          </time>
+          <span class="category-article-arrow" aria-hidden="true">↗</span>
+        </a>
       </article>
       
     </div>
@@ -586,9 +598,28 @@ AI​    谁都没有想到谁都没有想到，被我们寄予厚...</p>
   </div>
 </section>
 
+<style>
+.category-article-row{display:grid;grid-template-columns:3.5ch minmax(0,1fr) minmax(0,10rem) max-content 1.2em;align-items:center;gap:clamp(12px,3vw,38px);padding:32px;border-radius:inherit;color:var(--c-text);text-decoration:none}
+.category-article-row:focus-visible{outline:2px solid var(--c-link);outline-offset:4px}
+.category-article-number,.category-article-name,.category-article-meta,.category-article-arrow,.category-article-text p{color:var(--c-text-secondary);font-size:14px}
+.category-article-text h2{font-size:clamp(22px,3vw,34px);line-height:1.2;font-weight:700;letter-spacing:-.035em;overflow-wrap:anywhere}
+.category-article-text p{margin-top:7px;line-height:1.5;overflow-wrap:anywhere}
+.category-article-name{overflow-wrap:anywhere}
+.category-article-meta{display:grid;gap:3px;letter-spacing:.18em;font-variant-numeric:tabular-nums}
+.category-article-arrow{text-align:right}
+.category-article-row:hover h2,.category-article-row:hover .category-article-arrow{color:var(--c-link)}
+@media(max-width:720px){
+  .category-article-row{grid-template-columns:3ch minmax(0,1fr) 1em;gap:7px 12px;padding:22px}
+  .category-article-number,.category-article-arrow{grid-row:1;align-self:start}
+  .category-article-arrow{grid-column:3}
+  .category-article-name,.category-article-meta{grid-column:2}
+}
+</style>
+
   </main>
 
-  <footer class="bg-[#fbfbfd] pt-20 pb-10 border-t border-[#e8e8ed] px-6 text-[13px] text-[#86868b]">
+  
+<footer class="bg-[#fbfbfd] pt-20 pb-10 border-t border-[#e8e8ed] px-6 text-[13px] text-[#86868b]">
   <div class="max-w-5xl mx-auto">
     <div class="border-b border-[#d2d2d7] pb-10 mb-8 flex flex-col md:flex-row justify-between gap-10">
       <div>
@@ -612,6 +643,8 @@ AI​    谁都没有想到谁都没有想到，被我们寄予厚...</p>
     </div>
   </div>
 </footer>
+
+
 
 
   
@@ -645,6 +678,8 @@ AI​    谁都没有想到谁都没有想到，被我们寄予厚...</p>
         }
       });
 
+      if (!('IntersectionObserver' in window)) { revealEls.forEach(activate); return; }
+
       // 2) 视口外的元素用 IntersectionObserver 监听
       var observer = new IntersectionObserver(function(entries, obs) {
         entries.forEach(function(entry) {
@@ -666,7 +701,7 @@ AI​    谁都没有想到谁都没有想到，被我们寄予厚...</p>
       });
 
       // 3) 安全兜底：2 秒后强制显示所有仍未激活的元素
-      setTimeout(function() {
+      if (!document.body.classList.contains('home-design')) setTimeout(function() {
         document.querySelectorAll('.reveal:not(.active)').forEach(function(el) {
           el.classList.add('active');
         });
@@ -710,6 +745,42 @@ AI​    谁都没有想到谁都没有想到，被我们寄予厚...</p>
     })();
   </script>
   
+
+  <link rel="stylesheet" href="/css/spotlight.css">
+<dialog id="spotlight" aria-label="搜索文章" data-index="/search.json">
+  <div class="spotlight-header">
+    <span class="spotlight-icon" aria-hidden="true"></span>
+    <input id="spotlight-input" type="text" aria-label="搜索关键词" autocomplete="off" autofocus>
+    <button type="button" id="spotlight-close" class="spotlight-key" aria-label="关闭搜索">ESC</button>
+  </div>
+  <div id="spotlight-scope" hidden>
+    <div class="spotlight-segments" role="group" aria-label="搜索范围">
+      <button type="button" data-scope="article">当前文章</button><button type="button" data-scope="global">全站搜索</button>
+    </div>
+    <small><kbd class="spotlight-key">Tab</kbd> 切换范围</small>
+  </div>
+  <div id="spotlight-body">
+    <div id="spotlight-home">
+      <h2>快捷导航</h2>
+      <div class="spotlight-links"><a href="/archives/">全部文章</a><a href="/categories/">分类</a></div>
+      <h2>推荐关键词</h2>
+      <div id="spotlight-suggestions" class="spotlight-links"></div>
+      <h2>最近阅读</h2>
+      <ul id="spotlight-recent"></ul>
+    </div>
+    <p id="spotlight-status" role="status"></p>
+    <ul id="spotlight-results" aria-label="搜索结果"></ul>
+    <div id="spotlight-empty" hidden><strong>未找到匹配内容</strong><p>试试更短的关键词，或切换搜索范围。</p></div>
+  </div>
+  <footer class="spotlight-footer"><span><kbd class="spotlight-key">↑ ↓</kbd> 切换 <kbd class="spotlight-key">↵</kbd> 跳转并定位</span><span>Spotlight</span></footer>
+</dialog>
+<div id="spotlight-location" role="group" aria-label="搜索结果定位" hidden>
+  <span id="spotlight-position" aria-live="polite"></span>
+  <button type="button" data-step="-1" aria-label="上一处">↑</button>
+  <button type="button" data-step="1" aria-label="下一处">↓</button>
+  <button type="button" id="spotlight-clear" aria-label="清除高亮">×</button>
+</div>
+<script src="/js/spotlight.js" defer></script>
 
 </body>
 </html>

@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>酒店日 | Dragon</title>
+  <!-- 防闪烁：在任何 CSS/内容渲染前应用 dark 类 -->
+  <script>
+    (function() {
+      document.documentElement.classList.add('js');
+      var s = null;
+      try { s = localStorage.getItem('theme-preference'); } catch (e) {}
+      if (s === 'dark' || (!s && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {}
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  <style>
+    /* ══════════════════════════════════════
+        CSS 变量 — 亮色 / 暗色双主题
+       ══════════════════════════════════════ */
+    :root {
+      --c-bg:               #fbfbfd;
+      --c-bg-alt:           #ffffff;
+      --c-text:             #1d1d1f;
+      --c-text-secondary:   #86868b;
+      --c-border:           #e8e8ed;
+      --c-border-light:     rgba(0,0,0,0.06);
+      --c-code-bg:          #f5f5f7;
+      --c-table-header:     #f5f5f7;
+      --c-hover-row:        #fbfbfd;
+      --c-blockquote-border:#d2d2d7;
+      --c-link:             #0066cc;
+      --c-link-underline:   rgba(0,102,204,0.3);
+      --c-shadow-sm:        rgba(0,0,0,0.04);
+      --c-shadow-md:        rgba(0,0,0,0.08);
+      --c-nav-bg:           rgba(255,255,255,0.70);
+      --c-nav-text:         rgba(29,29,31,0.80);
+      --c-filter-active-bg: #e8e8ed;
+      --c-scrollbar-thumb:  #d2d2d7;
+      --c-scrollbar-track:  #fbfbfd;
+      --c-toc-link:         #86868b;
+      --c-toc-active:       #1d1d1f;
+      --c-toc-active-bg:    rgba(0,0,0,0.04);
+      --c-btn-bg:           #1d1d1f;
+      --c-btn-text:         #ffffff;
+      --c-pre-bg:           #1d1d1f;
+      --c-pre-text:         #f5f5f7;
+    }
+    .dark {
+      --c-bg:               #111113;
+      --c-bg-alt:           #1c1c1e;
+      --c-text:             #f5f5f7;
+      --c-text-secondary:   #98989d;
+      --c-border:           #3a3a3c;
+      --c-border-light:     rgba(255,255,255,0.08);
+      --c-code-bg:          #2c2c2e;
+      --c-table-header:     #2c2c2e;
+      --c-hover-row:        #232325;
+      --c-blockquote-border:#48484a;
+      --c-link:             #64a0ff;
+      --c-link-underline:   rgba(100,160,255,0.3);
+      --c-shadow-sm:        rgba(0,0,0,0.2);
+      --c-shadow-md:        rgba(0,0,0,0.4);
+      --c-nav-bg:           rgba(17,17,19,0.80);
+      --c-nav-text:         rgba(245,245,247,0.80);
+      --c-filter-active-bg: #3a3a3c;
+      --c-scrollbar-thumb:  #48484a;
+      --c-scrollbar-track:  #111113;
+      --c-toc-link:         #98989d;
+      --c-toc-active:       #f5f5f7;
+      --c-toc-active-bg:    rgba(255,255,255,0.06);
+      --c-btn-bg:           #f5f5f7;
+      --c-btn-text:         #1d1d1f;
+      --c-pre-bg:           #2c2c2e;
+      --c-pre-text:         #f5f5f7;
+    }
+
+    /* ═══════════ 基础 ═══════════ */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--c-bg);
+      color: var(--c-text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    ::-webkit-scrollbar { width: 12px; }
+    ::-webkit-scrollbar-track { background: var(--c-scrollbar-track); }
+    ::-webkit-scrollbar-thumb { background-color: var(--c-scrollbar-thumb); border-radius: 20px; border: 3px solid var(--c-scrollbar-track); }
+
+    /* ═══════════ 滚动动画 ═══════════ */
+    .js .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    noscript .reveal,
+    .reveal.force-visible { opacity: 1; transform: translateY(0); }
+
+    /* ═══════════ 卡片 ═══════════ */
+    .apple-card {
+      background-color: var(--c-bg-alt);
+      border-radius: 28px;
+      box-shadow: 0 4px 24px var(--c-shadow-sm);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+    }
+    .apple-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 32px var(--c-shadow-md);
+    }
+
+    /* ═══════════ 按钮 ═══════════ */
+    .btn-primary {
+      background-color: var(--c-btn-bg);
+      color: var(--c-btn-text);
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .btn-primary:hover { opacity: 0.8; transform: scale(1.05); }
+
+    /* ═══════════ 暗色模式切换按钮 ═══════════ */
+    #theme-toggle {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--c-text-secondary);
+      transition: color 0.2s, background 0.2s;
+      flex-shrink: 0;
+    }
+    #theme-toggle:hover { color: var(--c-text); background: var(--c-code-bg); }
+    #theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    #theme-toggle .icon-sun  { display: none; }
+    #theme-toggle .icon-moon { display: block; }
+    .dark #theme-toggle .icon-sun  { display: block; }
+    .dark #theme-toggle .icon-moon { display: none; }
+
+    /* ═══════════ 筛选按钮 ═══════════ */
+    .filter-btn {
+      color: var(--c-text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 6px 16px;
+      border-radius: 999px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .filter-btn.active { color: var(--c-text); background-color: var(--c-filter-active-bg); }
+
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 400px;
+    }
+
+    /* ══════════════════════════════════════
+        文章正文 — 完整暗色适配
+       ══════════════════════════════════════ */
+    .article-content {
+      font-size: 17px;
+      line-height: 1.85;
+      color: var(--c-text);
+    }
+    .article-content h2, .article-content h3, .article-content h4,
+    .article-content h5, .article-content h6 {
+      color: var(--c-text);
+    }
+    .article-content h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 3rem 0 1rem;
+      letter-spacing: -0.02em;
+    }
+    .article-content h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 2rem 0 0.75rem;
+    }
+    .article-content h4 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 1.8rem 0 0.6rem;
+    }
+    .article-content p { margin-bottom: 1.6rem; }
+    .article-content strong { font-weight: 600; color: var(--c-text); }
+    .article-content a {
+      color: var(--c-link);
+      text-decoration: none;
+      border-bottom: 1px solid var(--c-link-underline);
+      transition: border-color 0.2s;
+    }
+    .article-content a:hover { border-color: var(--c-link); }
+    .article-content :not(pre) > code {
+      background: var(--c-code-bg);
+      color: var(--c-text);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.88em;
+      font-family: "SF Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+    }
+    .article-content pre {
+      background: var(--c-pre-bg);
+      color: var(--c-pre-text);
+      padding: 1.5rem 1.75rem;
+      border-radius: 16px;
+      overflow-x: auto;
+      margin: 2rem 0;
+      font-size: 14px;
+      line-height: 1.7;
+      font-family: "SF Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+    }
+    .article-content pre code { background: transparent; padding: 0; font-size: inherit; color: inherit; }
+    .article-content blockquote {
+      border-left: 4px solid var(--c-blockquote-border);
+      padding: 0.5rem 0 0.5rem 1.5rem;
+      color: var(--c-text-secondary);
+      font-style: italic;
+      margin: 2rem 0;
+    }
+    .article-content ul, .article-content ol { margin: 1.2rem 0; padding-left: 1.5rem; }
+    .article-content li { margin-bottom: 0.5rem; }
+    .article-content ul li::marker { color: var(--c-text-secondary); }
+    .article-content img { max-width: 100%; border-radius: 16px; margin: 2rem 0; }
+    .article-content hr { border: none; border-top: 1px solid var(--c-border); margin: 3rem 0; }
+
+    /* ── 表格 ── */
+    .article-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .article-content thead {
+      border-bottom: 2px solid var(--c-text);
+    }
+    .article-content th {
+      text-align: left;
+      padding: 12px 16px;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--c-text);
+      background: var(--c-table-header);
+      white-space: nowrap;
+    }
+    .article-content td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--c-border);
+      vertical-align: top;
+      color: var(--c-text);
+    }
+    .article-content tbody tr:hover {
+      background: var(--c-hover-row);
+    }
+    .article-content tbody tr:last-child td {
+      border-bottom: 2px solid var(--c-text);
+    }
+    .article-content .table-wrapper {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 2rem 0;
+      border-radius: 12px;
+      border: 1px solid var(--c-border);
+    }
+    .article-content .table-wrapper table { margin: 0; min-width: 600px; }
+    .article-content .table-wrapper thead th { background: transparent; }
+    .article-content .table-wrapper tbody tr:last-child td { border-bottom: none; }
+
+    /* ═══════════ 其他 ═══════════ */
+    .author-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, #1d1d1f, #86868b);
+      color: #fff; font-weight: 700; font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .page-cover {
+      width: 100%; height: 35vh; overflow: hidden;
+      background-size: cover; background-position: center center;
+    }
+    .card-lg  { min-height: 500px; }
+    .card-md  { min-height: 380px; }
+    .card-sm  { min-height: 260px; }
+    #article-grid { grid-auto-flow: dense; }
+    @media (min-width: 768px) {
+      .card-lg { grid-column: span 2; }
+    }
+
+    /* ══════════════════════════════════════
+        大纲 (TOC) — 层级分明 + 暗色适配
+       ══════════════════════════════════════ */
+    .toc-nav { font-size: 13px; line-height: 1.6; }
+
+    /* 根列表 & 嵌套列表 */
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    /* 子列表缩进 — 体现层级 */
+    .toc-list .toc-list,
+    .toc-child {
+      padding-left: 16px;
+      margin: 2px 0 4px;
+      border-left: 1px solid var(--c-border);
+      margin-left: 6px;
+    }
+
+    .toc-item {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 5px 0 5px 14px;
+      color: var(--c-toc-link);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      margin-left: -1px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-radius: 0 6px 6px 0;
+    }
+    .toc-link:hover {
+      color: var(--c-toc-active);
+      border-left-color: var(--c-blockquote-border);
+    }
+
+    /* 当前激活章节 — 强突出 */
+    .toc-item.active > .toc-link {
+      color: var(--c-toc-active);
+      border-left-color: var(--c-toc-active);
+      font-weight: 600;
+      background: var(--c-toc-active-bg);
+    }
+
+    /* 层级字号递减 */
+    .toc-level-2 > .toc-link { font-weight: 500; font-size: 13px; }
+    .toc-level-3 > .toc-link { font-size: 12px; }
+    .toc-level-4 > .toc-link { font-size: 11px; }
+    .toc-level-5 > .toc-link { font-size: 11px; opacity: 0.8; }
+
+    /* 子级 TOC 内的缩进（当没有嵌套 ol 时） */
+    .toc-level-3 > .toc-link { padding-left: 24px; }
+    .toc-level-4 > .toc-link { padding-left: 34px; }
+    .toc-level-5 > .toc-link { padding-left: 44px; }
+
+    /* 移动端大纲 */
+    #toc-mobile { background: var(--c-bg-alt); border-color: var(--c-border); }
+    #toc-mobile summary::-webkit-details-marker { display: none; }
+    #toc-mobile summary::marker { display: none; content: ''; }
+    #toc-mobile summary { color: var(--c-text); }
+    #toc-mobile summary:hover { background: var(--c-code-bg); }
+    #toc-mobile .toc-nav { border-color: var(--c-border); }
+    #toc-mobile .toc-link { padding: 3px 0 3px 14px; }
+    #toc-mobile .toc-level-3 > .toc-link { padding-left: 24px; }
+    #toc-mobile .toc-level-4 > .toc-link { padding-left: 34px; }
+
+    /* 侧边栏大纲 */
+    #toc-sidebar .toc-nav {
+      max-height: calc(100vh - 160px);
+      overflow-y: auto;
+    }
+    #toc-sidebar .toc-nav::-webkit-scrollbar { width: 4px; }
+    #toc-sidebar .toc-nav::-webkit-scrollbar-thumb {
+      background: var(--c-scrollbar-thumb);
+      border-radius: 4px;
+    }
+
+    /* ══════════════════════════════════════
+       暗色模式下 Tailwind 硬编码颜色的覆盖
+       ══════════════════════════════════════ */
+    /* 导航栏 hover */
+    .dark nav a.hover\:text-black:hover { color: var(--c-text) !important; }
+
+    /* Hero / 首页文字 */
+    .dark .text-\[\#1d1d1f\] { color: var(--c-text) !important; }
+    .dark .text-\[\#1d1d1f\]\/70,
+    .dark .text-\[\#1d1d1f\]\/80,
+    .dark .text-\[\#1d1d1f\]\/90 { color: var(--c-text-secondary) !important; }
+    .dark .text-\[\#86868b\] { color: var(--c-text-secondary) !important; }
+    .dark .text-\[\#0066cc\] { color: var(--c-link) !important; }
+
+    /* 卡片 */
+    .dark .bg-white { background-color: var(--c-bg-alt) !important; }
+    .dark .bg-\[\#ffffff\] { background-color: var(--c-bg-alt) !important; }
+    .dark .bg-\[\#fbfbfd\] { background-color: var(--c-bg) !important; }
+    .dark .bg-\[\#f5f5f7\] { background-color: var(--c-code-bg) !important; }
+    .dark .bg-\[\#1d1d1f\].text-white,
+    .dark .bg-\[\#1d1d1f\] .text-white { background-color: var(--c-bg-alt) !important; }
+
+    /* 边框 */
+    .dark .border-\[\#e8e8ed\]\/50,
+    .dark .border-\[\#e8e8ed\] { border-color: var(--c-border) !important; }
+    .dark .border-\[\#f5f5f7\] { border-color: var(--c-border) !important; }
+    .dark .border-\[\#d2d2d7\] { border-color: var(--c-blockquote-border) !important; }
+    .dark .border-gray-100 { border-color: var(--c-border) !important; }
+
+    /* 阴影 */
+    .dark .shadow-sm { box-shadow: 0 1px 2px var(--c-shadow-sm) !important; }
+
+    /* 筛选按钮容器 */
+    .dark .bg-white.p-1.rounded-full.inline-flex.shadow-sm.border {
+      background-color: var(--c-bg-alt) !important;
+      border-color: var(--c-border) !important;
+    }
+
+    /* hover 文字色 */
+    .dark .hover\:text-black:hover { color: var(--c-text) !important; }
+    .dark .hover\:bg-\[\#e8e8ed\]:hover { background-color: var(--c-filter-active-bg) !important; }
+    .dark .hover\:text-\[\#1d1d1f\]:hover { color: var(--c-text) !important; }
+
+    /* text-white/70 等半透明文字（精选卡片用） */
+    .dark .text-white\/50 { color: var(--c-text-secondary) !important; }
+    .dark .text-white\/70 { color: var(--c-text) !important; opacity: 0.7; }
+    .dark .bg-white\/10 { background-color: rgba(255,255,255,0.08) !important; }
+
+    /* 页脚 */
+    .dark footer .text-\[\#1d1d1f\] { color: var(--c-text) !important; }
+    .dark footer .text-\[\#86868b\] { color: var(--c-text-secondary) !important; }
+    .dark footer .border-\[\#d2d2d7\] { border-color: var(--c-blockquote-border) !important; }
+    .dark footer .hover\:text-\[\#1d1d1f\]:hover { color: var(--c-text) !important; }
+
+    /* 大纲目录标题 */
+    .dark .text-\[\#86868b\].text-xs.font-semibold.uppercase.tracking-widest,
+    .dark #toc-sidebar h4 { color: var(--c-text-secondary) !important; }
+
+    /* goTop 按钮 */
+    .dark button[aria-label] {
+      background: var(--c-btn-bg) !important;
+      color: var(--c-btn-text) !important;
+      box-shadow: 0 4px 16px var(--c-shadow-md) !important;
+    }
+  </style>
+<meta name="generator" content="Hexo 5.2.0"></head>
+
+<body class="relative">
+
+  <nav class="fixed top-0 w-full z-50 backdrop-blur-lg border-b transition-colors duration-300" style="background:var(--c-nav-bg);border-color:var(--c-border);">
+  <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between text-xs tracking-wide font-medium" style="color:var(--c-nav-text);">
+    <a href="/" class="font-semibold text-lg hover:text-black transition-colors" style="color:var(--c-text);">&#63743; Node</a>
+    <div class="hidden md:flex space-x-10">
+      
+        <a href="/" class="hover:text-black transition-colors" style="color:var(--c-nav-text);">概览</a>
+      
+        <a href="/archives" class="hover:text-black transition-colors" style="color:var(--c-nav-text);">文章</a>
+      
+        <a href="/categories" class="hover:text-black transition-colors" style="color:var(--c-nav-text);">分类</a>
+      
+    </div>
+    <div class="flex items-center gap-2">
+      <details class="relative md:hidden">
+        <summary class="list-none w-9 h-9 flex items-center justify-center cursor-pointer rounded-full hover:bg-black/5" aria-label="打开导航菜单">☰</summary>
+        <div class="absolute right-0 top-11 min-w-32 p-2 rounded-xl border shadow-lg" style="background:var(--c-bg-alt);border-color:var(--c-border);">
+          
+            <a href="/" class="block px-3 py-2 rounded-lg hover:bg-black/5">概览</a>
+          
+            <a href="/archives" class="block px-3 py-2 rounded-lg hover:bg-black/5">文章</a>
+          
+            <a href="/categories" class="block px-3 py-2 rounded-lg hover:bg-black/5">分类</a>
+          
+        </div>
+      </details>
+      <button type="button" id="spotlight-nav" class="spotlight-nav" aria-haspopup="dialog" aria-label="搜索文章" hidden><span class="spotlight-icon" aria-hidden="true"></span></button>
+      <!-- 暗色模式切换 -->
+      <button id="theme-toggle" aria-label="切换暗色模式" title="切换暗色模式">
+        <!-- 月亮图标（亮色模式显示） -->
+        <svg class="icon-moon" viewBox="0 0 24 24">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <!-- 太阳图标（暗色模式显示） -->
+        <svg class="icon-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+      
+        <a href="/about" class="flex flex-col items-center gap-0.5 flex-shrink-0 group">
+          <img src="/images/avatar.png" class="w-7 h-7 rounded-full object-cover ring-2 ring-transparent group-hover:ring-[#d2d2d7] transition-all" alt="avatar">
+          <span class="text-[10px] text-[#86868b] group-hover:text-[#1d1d1f] transition-colors leading-none">Dragon</span>
+        </a>
+      
+    </div>
+  </div>
+</nav>
+
+
+  <!-- 暗色模式切换 -->
+  <script>
+  (function() {
+    var html = document.documentElement;
+    var toggle = document.getElementById('theme-toggle');
+    var KEY = 'theme-preference';
+    if (!toggle) return;
+
+    toggle.addEventListener('click', function() {
+      var isDark = html.classList.contains('dark');
+      if (isDark) {
+        html.classList.remove('dark');
+        try { localStorage.setItem(KEY, 'light'); } catch (e) {}
+      } else {
+        html.classList.add('dark');
+        try { localStorage.setItem(KEY, 'dark'); } catch (e) {}
+      }
+    });
+
+    // 系统主题变化时跟随（仅当用户未曾手动设置时）
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+        var saved = null;
+        try { saved = localStorage.getItem(KEY); } catch (e) {}
+        if (!saved) {
+          if (e.matches) html.classList.add('dark');
+          else html.classList.remove('dark');
+        }
+      });
+    }
+  })();
+  </script>
+
+  <main style="margin-top: 56px;">
+    
+
+<article class="pt-28 pb-20 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex gap-10 lg:gap-16">
+
+      <!-- ═══════════ 大纲侧边栏 ═══════════ -->
+      
+      <aside class="hidden xl:block w-56 flex-shrink-0" id="toc-sidebar">
+        <div class="sticky top-24">
+          <h4 class="text-xs font-semibold text-[#86868b] uppercase tracking-widest mb-4">目录</h4>
+          <nav class="toc-nav" id="toc-nav">
+            <ol class="toc-list"><li class="toc-item toc-level-2"><a class="toc-link" href="#宗座牧函"><span class="toc-text">宗座牧函</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#以自动手谕形式颁布"><span class="toc-text">以自动手谕形式颁布</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#由最高教宗颁布"><span class="toc-text">由最高教宗颁布</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#dragons"><span class="toc-text">DRAGONS</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#dies-quietis-et-hospitii"><span class="toc-text">DIES QUIETIS ET HOSPITII</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#安宁与款待之日"><span class="toc-text">安宁与款待之日</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#关于设立酒店日及确立其世代纪念传统"><span class="toc-text">关于设立酒店日及确立其世代纪念传统</span></a></li></ol></li></ol>
+          </nav>
+        </div>
+      </aside>
+      
+
+      <!-- ═══════════ 文章主体 ═══════════ -->
+      <div class="min-w-0 flex-1 max-w-3xl">
+
+        <div class="text-xs text-[#86868b] mb-8 tracking-wide reveal">
+          <a href="/" class="hover:text-black transition-colors">Dragon</a>
+          <span class="mx-2">/</span>
+          
+            
+              <a href="/categories/Motu-Proprio/" class="hover:text-black transition-colors">Motu Proprio</a>
+            
+            <span class="mx-2">/</span>
+          
+          <span>酒店日</span>
+        </div>
+
+        <header class="mb-12 reveal">
+          <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-6 leading-tight">酒店日</h1>
+          <div class="flex flex-wrap items-center gap-4 text-sm text-[#86868b]">
+            
+              <span class="author-avatar">D</span>
+              <span class="font-medium text-[#1d1d1f]">Dragon</span>
+              <span>·</span>
+            
+            <time>2026年12月02日</time>
+            <span>·</span>
+            <span>2880 字</span>
+            <span>·</span>
+            <span>9 分钟阅读</span>
+          </div>
+        </header>
+
+        <!-- ═══════════ 移动端大纲（折叠） ═══════════ -->
+        
+        <details class="xl:hidden mb-8 bg-white rounded-2xl border border-[#e8e8ed] overflow-hidden reveal" id="toc-mobile">
+          <summary class="px-5 py-3 text-sm font-semibold text-[#1d1d1f] cursor-pointer select-none hover:bg-[#f5f5f7] transition-colors">
+            目录
+          </summary>
+          <nav class="toc-nav px-5 pb-4 pt-1 border-t border-[#e8e8ed]" id="toc-nav-mobile">
+            <ol class="toc-list"><li class="toc-item toc-level-2"><a class="toc-link" href="#宗座牧函"><span class="toc-text">宗座牧函</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#以自动手谕形式颁布"><span class="toc-text">以自动手谕形式颁布</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#由最高教宗颁布"><span class="toc-text">由最高教宗颁布</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#dragons"><span class="toc-text">DRAGONS</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#dies-quietis-et-hospitii"><span class="toc-text">DIES QUIETIS ET HOSPITII</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#安宁与款待之日"><span class="toc-text">安宁与款待之日</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#关于设立酒店日及确立其世代纪念传统"><span class="toc-text">关于设立酒店日及确立其世代纪念传统</span></a></li></ol></li></ol>
+          </nav>
+        </details>
+        
+
+        <div class="article-content reveal">
+          <div align="center">
+<h2>宗座牧函</h2>
+<p><strong>APOSTOLIC LETTER</strong></p>
+<h2>以自动手谕形式颁布</h2>
+<p><em>ISSUED "MOTU PROPRIO"</em></p>
+<h2>由最高教宗颁布</h2>
+<p><strong>BY THE SUPREME PONTIFF</strong></p>
+<h2>DRAGONS</h2>
+<br><br>
+<h1>《酒店日》</h1>
+<br><br>
+<h2><strong>DIES QUIETIS ET HOSPITII</strong></h2>
+<h3><strong>安宁与款待之日</strong></h3>
+<p><em>Day of Rest and Hospitality</em></p>
+<h3>关于设立酒店日及确立其世代纪念传统</h3>
+</div>
+
+<hr>
+<p><strong>1.</strong></p>
+<p>​    时间流转，世代更迭，凡人之生命终有尽时，然历史不应因岁月而湮没，意志不应因时间而消散。有些时刻，因其所承载的经历、抉择与信念，而超越寻常岁月，成为生命历程中不可替代的印记。</p>
+<p>​    凡值得铭记之事，不应仅存于个人记忆之中；凡经审慎确立之信念，亦不应止于一时之感念。吾深信，历史之意义不仅在于曾经发生，更在于其所留下的精神能够跨越时间，延续于未来。</p>
+<p><strong>2.</strong></p>
+<p>​    鉴于公元<strong>二零二六年十一月三十</strong>日至<strong>十二月一日</strong>，于<strong>广东省东莞市樟木头镇</strong>高级酒店内睡足十小时，此事对于吾之生命历程及个人历史具有不可替代之意义。</p>
+<p>​    公元二零二六年十一月三十日前夜，吾因误租账号，与友人鏖战翡翠段位约四十分钟，期间分别以山羊（1/8/20）、武器（2/10/5）及流浪（4/7/11）之战绩，历经数番苦战，终得胜局。此番来之不易的胜利，使吾一时信心大增，遂萌生通宵奋战之念。</p>
+<p>​    然此后更换账号，战局骤变，接连于金属段位、海克斯及斗魂之中折戟沉沙，屡战屡败。直至北京时间十二月一日凌晨五时，吾方抵达厂区宿舍，得以稍作休憩。计及午休，彼时实际睡眠时间总计仅约三小时，身心俱已疲惫不堪。</p>
+<p>​    更有甚者，宿舍环境难以提供安宁之休憩条件，室友鼾声不绝，严重损害吾之睡眠质量，几近使人无法安寝，实有损身心之安宁。鉴于此，吾深知若继续留宿于此，恐难获得应有之休息，遂决定于当日下班并用过晚膳之后，另择附近酒店驻留，以求一夜安宁。</p>
+<p>​    当晚，沐浴既毕，吾安卧于酒店柔软洁白之大床，观赏珠江台所播之电视剧。彼时，窗外喧嚣渐远，身心疲惫亦随之消散。久违的宁静与平和悄然而至，不仅身体得以休憩，仿佛连吾之灵魂，亦从长期的劳顿与拘束之中获得了真正的安宁。</p>
+<p>​    正是在这一刻，吾首次深切体会到，原来休息可以如此美好，安宁亦可以如此珍贵。</p>
+<p>​    彼处似有一种难以言喻之魔力，能够使吾暂时远离厂区日常所承受之疲惫与痛苦，仿佛将长期积累于身心之中的沉重负担尽数消解。亦正是在这片刻的宁静之中，吾得以暂时脱离日常劳顿与外界纷扰，重新审视人之所以为人的意义。</p>
+<p>​    自此，吾开始重新思索个人与社会、乃至国家之间的关系，对个体之存在、生活之意义及人生之价值，有了较以往更为深刻且明确的认识。经过此番思考，吾由此确立了两项应当铭记并持守之人生信条：</p>
+<blockquote>
+<p><strong>人不是必须去经历痛苦的。</strong></p>
+</blockquote>
+<blockquote>
+<p><strong>人是有权利不去创造任何价值的。</strong></p>
+</blockquote>
+<p>​    此日之所以值得铭记，不仅因为它曾经发生，更因为它所确立的意义，已成为吾个人历史中不可割裂的一部分。</p>
+<p><strong>3.</strong></p>
+<p>​    岁月可以改变境遇，却不能否定既已发生之历史；时间可以使记忆渐远，却不能使一项经过审慎确立的意志失去其存在的意义。</p>
+<p>​    吾认为，此日不应仅作为寻常历法中的一个日期，亦不应仅作为个人过往的一段记忆。它应当获得明确、独立且持久的纪念地位，使其历史缘起、精神内涵及设立宗旨得到完整保存。</p>
+<p>​    吾不愿此日仅存于今日之记忆，更不愿其意义随着生命的终结而归于沉寂。</p>
+<p><strong>4.</strong></p>
+<p>​    基于上述历史缘起及其深远意义，吾经审慎考量，依据<strong>自身之自由意志</strong>，决定正式确立此项纪念传统。</p>
+<p>​    兹宣布：自本牧函颁布之日起，每年公历<strong>十一月三十日</strong>，正式定为<strong>【酒店日】</strong>。</p>
+<p>​    此日列入永久纪念之日历，作为铭记上述历史事件、重申其精神及延续其传统之固定纪念日，并向一切认同其理念之人开放。</p>
+<p>​    此项决定乃吾自主作出之正式宣告，不以他人之认可作为其设立依据，亦不因外部境遇之变化而失其原有意义。</p>
+<p><strong>5.</strong></p>
+<p>本纪念日之设立，旨在铭记其所源起之历史，保存其所确立之意义，并使后世能够知悉此日之由来。</p>
+<p>​    每逢此日，应择选设施完善、环境适宜且服务品质良好之酒店（HOTEL），作为纪念活动期间之主要驻留及休憩场所。其选择与安排，应遵循以下标准：</p>
+<p>​    酒店原则上应达到三星级或以上标准，并具备完善之现代化设施。客房应配置全屋智能系统，能够通过智能中枢统一控制空调、窗帘、电视等设备；应配备中央空调、具有加热功能之智能马桶盖，以及支持哔哩哔哩、腾讯视频等主流流媒体平台投屏之电视设备。床铺应为宽度不低于二米之大床，床垫软硬适中，不得过软。客房窗帘应具备充分遮光能力，闭合后应使室内达到近乎全黑之状态。卫生设施应具备完善之消毒措施，提供之牙刷、沐浴用品等一次性用品应保证良好品质；淋浴设施应具备充足水压，卫生间须实行干湿分离，地面不得存在明显积水或水渍。</p>
+<p>​    酒店应设有自助餐厅，早餐原则上须提供自助形式，供餐类别不得少于三种。应具备麦当劳外卖配送之可达条件，以保障纪念期间之餐饮选择。若酒店位于风景名胜区或自然景观优越之地段，客房应优先选择具备观景条件及独立阳台之房型；若位于城市区域，则可根据实际环境及住宿条件酌情安排。</p>
+<p>​    关于外卖餐饮标准，其品质及份量以麦当劳麦辣鸡腿堡为基础参照。每人每餐之餐饮标准不得低于人民币伍拾元整（¥50），以优惠券抵扣后的实际人均消费金额为准。</p>
+<p>​    上述条件旨在保障纪念期间之住宿品质、餐饮标准及整体环境，使纪念活动得以在舒适、整洁、安宁且有序之环境中举行。具体安排可根据所在地之实际条件作适当调整，但不得无故降低既定标准，亦不得违背本纪念日所确立之基本宗旨。</p>
+<p>​    纪念之意义不在仪式之繁简，而在于历史之不忘、意志之延续及初心之不移。此日不仅属于过去，亦属于现在与未来；它既是对既往历史的郑重确认，亦是向未来世代所作之庄严托付。</p>
+<p><strong>6.</strong></p>
+<p>吾今将此项纪念传统郑重托付于后世。</p>
+<p>​    此项纪念不设身份之藩篱，不以血缘、种族、性别、国籍或社会地位为限，亦不以参与者与吾之关系亲疏作为准入之条件。无论其为吾之亲属、朋友、同学、同事、师长，抑或曾与吾存有分歧、嫌隙乃至对立之人，凡认同本纪念日所承载之理念与精神，并愿遵循其设立宗旨者，皆有权参与此项纪念活动，共同延续此一传统。</p>
+<p>​    凡参与或愿意承继此项纪念传统者，皆应知悉其设立之缘由，理解其所承载之精神，并尊重其既定之纪念宗旨。应妥善保存本牧函及相关历史文献，使后世不仅知晓此日之存在，更能够理解其为何设立、因何而生，以及其所代表的真正意义。</p>
+<p>​    世代虽有更替，历史不可割裂；生命虽有终点，传承不应因此中断。此项纪念传统不专属于某一血缘、团体或身份，而属于一切认同其理念并愿意参与其中之人。愿后世以今日之文书为凭，以既往之历史为鉴，使此项纪念传统跨越身份与世代，历久而不衰。</p>
+<p><strong>7.</strong></p>
+<p>本牧函自正式颁布之日起生效。其所确立之纪念日及纪念传统，不因吾之离世、时间之推移或世代之更替而当然终止。</p>
+<p>​    任何修订、补充或废止，均须另行形成明确之正式文书，载明其缘由、决定及生效日期，并与本牧函一并保存，以确保历史记录之完整及制度变更之有据可循。</p>
+<p>​    凡此所立，皆应有其历史依据；凡此所改，亦应有其明确缘由。</p>
+<p><strong>8.</strong></p>
+<p>吾今以此牧函，正式确立<strong>【酒店日】</strong>及其世代纪念传统。</p>
+<p>​    愿此日成为历史之印记，成为后世追溯本源之凭证，亦成为跨越岁月、延续世代之永久纪念。</p>
+<p>​    今日之决定，不为一时之感念；今日之所立，不为一代之私忆。吾以自身之意志确立此日，以正式文书保存此事，并将其所承载的历史与精神托付于未来。</p>
+<p>​    纵使岁月更迭，世事变迁，愿后世仍能知晓此日之由来，铭记其所承载之意义，不忘其设立之初衷。</p>
+<p><strong>凡此所立，愿其历久而不衰；凡此所铭，愿其世代而不绝。</strong></p>
+<p>颁于广东省东莞市樟木头镇。</p>
+<p>公元二零二六年十二月一日。</p>
+<hr>
+<div align="center">
+<p><strong>DRAGONS</strong></p>
+<p><em>SUMMUS PONTIFEX</em></p>
+<p><em>愿每一位参与此纪念者，皆得安寝，身心得宁。</em></p>
+<p><em>愿此日之休憩，使劳顿得以舒缓，使心神复归宁静，并以安稳之身心迎向新的明日。</em></p>
+</div>
+        </div>
+
+        
+        <div class="apple-card mt-12 p-6 flex items-center gap-4 reveal">
+          <span class="author-avatar" style="width:48px;height:48px;font-size:20px;">D</span>
+          <div>
+            <p class="font-semibold text-[#1d1d1f] text-sm">Dragon</p>
+            <p class="text-xs text-[#86868b] mt-0.5">专注底层架构与前端工程化。写代码，也写思考。</p>
+          </div>
+        </div>
+        
+
+        <div class="mt-12 flex justify-between text-sm reveal">
+          
+            <span></span>
+          
+          
+            <a href="/2026/12/01/%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/2026%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/" class="group max-w-[45%] text-right">
+              <span class="text-xs text-[#86868b] block mb-1">下一篇 →</span>
+              <span class="text-[#1d1d1f] group-hover:text-[#86868b] transition-colors line-clamp-1">2026年度总结</span>
+            </a>
+          
+        </div>
+
+      </div>
+    </div>
+  </div>
+</article>
+
+
+<!-- TOC 滚动监听 + 平滑滚动 -->
+<script>
+(function() {
+  var tocLinks = document.querySelectorAll('#toc-nav .toc-link, #toc-nav-mobile .toc-link');
+  if (!tocLinks.length) return;
+
+  // 收集所有文章标题元素
+  var headings = [];
+  tocLinks.forEach(function(link) {
+    var href = link.getAttribute('href');
+    if (!href || href.charAt(0) !== '#') return;
+    var id = href.substring(1);
+    var el = document.getElementById(id);
+    if (el) {
+      headings.push({ id: id, el: el, links: [] });
+    }
+  });
+
+  // 为每个 heading 关联对应的 TOC 链接
+  tocLinks.forEach(function(link) {
+    var href = link.getAttribute('href');
+    if (!href || href.charAt(0) !== '#') return;
+    var id = href.substring(1);
+    headings.forEach(function(h) {
+      if (h.id === id) h.links.push(link);
+    });
+  });
+
+  if (!headings.length) return;
+
+  // 滚动高亮
+  var activeId = null;
+  function onScroll() {
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var windowHeight = window.innerHeight;
+    var found = null;
+
+    for (var i = headings.length - 1; i >= 0; i--) {
+      var rect = headings[i].el.getBoundingClientRect();
+      // 标题顶部在视口上方 100px 以内则视为当前章节
+      if (rect.top <= 120) {
+        found = headings[i];
+        break;
+      }
+    }
+    if (!found && headings.length) found = headings[0];
+
+    if (found && found.id !== activeId) {
+      activeId = found.id;
+      // 移除所有 active
+      document.querySelectorAll('.toc-item.active').forEach(function(el) {
+        el.classList.remove('active');
+      });
+      // 高亮当前
+      found.links.forEach(function(link) {
+        var item = link.closest('.toc-item');
+        if (item) item.classList.add('active');
+      });
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll(); // 初始调用
+
+  // 点击平滑滚动
+  tocLinks.forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      var href = link.getAttribute('href');
+      if (!href || href.charAt(0) !== '#') return;
+      var target = document.getElementById(href.substring(1));
+      if (target) {
+        // 关闭移动端大纲
+        var details = document.getElementById('toc-mobile');
+        if (details) details.removeAttribute('open');
+        var top = target.getBoundingClientRect().top + window.scrollY - 100;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    });
+  });
+})();
+</script>
+
+
+  </main>
+
+  
+<footer class="bg-[#fbfbfd] pt-20 pb-10 border-t border-[#e8e8ed] px-6 text-[13px] text-[#86868b]">
+  <div class="max-w-5xl mx-auto">
+    <div class="border-b border-[#d2d2d7] pb-10 mb-8 flex flex-col md:flex-row justify-between gap-10">
+      <div>
+        <h4 class="font-semibold text-[#1d1d1f] mb-4 text-sm tracking-wide">资源与订阅</h4>
+        <ul class="space-y-3">
+          
+            <li><a href="https://github.com" target="_blank" class="hover:text-[#1d1d1f] transition-colors">GitHub</a></li>
+          
+          
+          
+        </ul>
+      </div>
+      <div class="text-left md:text-right flex flex-col justify-end">
+        <p class="mb-2 font-medium text-[#1d1d1f]">Stay hungry. Stay foolish.</p>
+        <p>Designed in California style. Handcrafted with Code.</p>
+      </div>
+    </div>
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+      <p>Copyright &copy; 2026 Dragon. 保留所有权利</p>
+      <p>由 <a target="_blank" rel="noopener" href="https://hexo.io" class="hover:text-[#1d1d1f] transition-colors">Hexo</a> & <a target="_blank" rel="noopener" href="https://github.com" class="hover:text-[#1d1d1f] transition-colors">dragon-minimal</a></p>
+    </div>
+  </div>
+</footer>
+
+
+
+
+  
+<script>
+  (function() {
+    var threshold = 0.15;
+
+    function isInViewport(el) {
+      var rect = el.getBoundingClientRect();
+      var windowHeight = window.innerHeight || document.documentElement.clientHeight;
+      // 元素的 visible 高度
+      var visibleHeight = Math.max(0, Math.min(rect.bottom, windowHeight) - Math.max(rect.top, 0));
+      var elementHeight = rect.height || 1;
+      return (visibleHeight / elementHeight) >= threshold;
+    }
+
+    function activate(el) {
+      if (!el.classList.contains('active')) {
+        el.classList.add('active');
+      }
+    }
+
+    function init() {
+      var revealEls = document.querySelectorAll('.reveal');
+      if (!revealEls.length) return;
+
+      // 1) 立即激活已在视口内的元素
+      revealEls.forEach(function(el) {
+        if (isInViewport(el)) {
+          activate(el);
+        }
+      });
+
+      if (!('IntersectionObserver' in window)) { revealEls.forEach(activate); return; }
+
+      // 2) 视口外的元素用 IntersectionObserver 监听
+      var observer = new IntersectionObserver(function(entries, obs) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            activate(entry.target);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {
+        root: null,
+        rootMargin: '0px',
+        threshold: threshold
+      });
+
+      revealEls.forEach(function(el) {
+        if (!el.classList.contains('active')) {
+          observer.observe(el);
+        }
+      });
+
+      // 3) 安全兜底：2 秒后强制显示所有仍未激活的元素
+      if (!document.body.classList.contains('home-design')) setTimeout(function() {
+        document.querySelectorAll('.reveal:not(.active)').forEach(function(el) {
+          el.classList.add('active');
+        });
+      }, 2000);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+
+
+
+  <noscript>
+    <style>
+      .reveal { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
+
+  
+  <script>
+    (function() {
+      var btn = document.createElement('button');
+      btn.innerHTML = '&#8593;';
+      btn.setAttribute('aria-label', '返回顶部');
+      btn.style.cssText = 'position:fixed;bottom:32px;right:32px;z-index:50;width:44px;height:44px;border-radius:50%;background:#1d1d1f;color:#fff;font-size:20px;cursor:pointer;border:none;box-shadow:0 4px 16px rgba(0,0,0,0.12);opacity:0;transition:opacity 0.3s;pointer-events:none;';
+      document.body.appendChild(btn);
+      window.addEventListener('scroll', function() {
+        btn.style.opacity = window.scrollY > 400 ? '1' : '0';
+        btn.style.pointerEvents = window.scrollY > 400 ? 'auto' : 'none';
+      });
+      btn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      btn.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') btn.blur();
+      });
+    })();
+  </script>
+  
+
+  <link rel="stylesheet" href="/css/spotlight.css">
+<dialog id="spotlight" aria-label="搜索文章" data-index="/search.json">
+  <div class="spotlight-header">
+    <span class="spotlight-icon" aria-hidden="true"></span>
+    <input id="spotlight-input" type="text" aria-label="搜索关键词" autocomplete="off" autofocus>
+    <button type="button" id="spotlight-close" class="spotlight-key" aria-label="关闭搜索">ESC</button>
+  </div>
+  <div id="spotlight-scope" hidden>
+    <div class="spotlight-segments" role="group" aria-label="搜索范围">
+      <button type="button" data-scope="article">当前文章</button><button type="button" data-scope="global">全站搜索</button>
+    </div>
+    <small><kbd class="spotlight-key">Tab</kbd> 切换范围</small>
+  </div>
+  <div id="spotlight-body">
+    <div id="spotlight-home">
+      <h2>快捷导航</h2>
+      <div class="spotlight-links"><a href="/archives/">全部文章</a><a href="/categories/">分类</a></div>
+      <h2>推荐关键词</h2>
+      <div id="spotlight-suggestions" class="spotlight-links"></div>
+      <h2>最近阅读</h2>
+      <ul id="spotlight-recent"></ul>
+    </div>
+    <p id="spotlight-status" role="status"></p>
+    <ul id="spotlight-results" aria-label="搜索结果"></ul>
+    <div id="spotlight-empty" hidden><strong>未找到匹配内容</strong><p>试试更短的关键词，或切换搜索范围。</p></div>
+  </div>
+  <footer class="spotlight-footer"><span><kbd class="spotlight-key">↑ ↓</kbd> 切换 <kbd class="spotlight-key">↵</kbd> 跳转并定位</span><span>Spotlight</span></footer>
+</dialog>
+<div id="spotlight-location" role="group" aria-label="搜索结果定位" hidden>
+  <span id="spotlight-position" aria-live="polite"></span>
+  <button type="button" data-step="-1" aria-label="上一处">↑</button>
+  <button type="button" data-step="1" aria-label="下一处">↓</button>
+  <button type="button" id="spotlight-clear" aria-label="清除高亮">×</button>
+</div>
+<script src="/js/spotlight.js" defer></script>
+
+</body>
+</html>

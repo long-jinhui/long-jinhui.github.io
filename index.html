@@ -459,7 +459,7 @@
   </style>
 <meta name="generator" content="Hexo 5.2.0"></head>
 
-<body class="relative">
+<body class="relative home-design">
 
   <nav class="fixed top-0 w-full z-50 backdrop-blur-lg border-b transition-colors duration-300" style="background:var(--c-nav-bg);border-color:var(--c-border);">
   <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between text-xs tracking-wide font-medium" style="color:var(--c-nav-text);">
@@ -486,6 +486,7 @@
           
         </div>
       </details>
+      <button type="button" id="spotlight-nav" class="spotlight-nav" aria-haspopup="dialog" aria-label="搜索文章" hidden><span class="spotlight-icon" aria-hidden="true"></span></button>
       <!-- 暗色模式切换 -->
       <button id="theme-toggle" aria-label="切换暗色模式" title="切换暗色模式">
         <!-- 月亮图标（亮色模式显示） -->
@@ -546,1206 +547,209 @@
   </script>
 
   <main style="margin-top: 56px;">
-    <!-- Hero -->
-<header id="hero" class="pt-32 md:pt-48 pb-32 px-6 text-center reveal">
-  <h2 class="text-[#86868b] font-semibold tracking-widest text-xs uppercase mb-4">全新个人主页 · Pro</h2>
-  <h1 class="text-6xl md:text-8xl font-bold tracking-tighter text-[#1d1d1f] mb-6 leading-tight">
-    写你所想。<br>尽显锋芒。
+    <link rel="stylesheet" href="/css/home.css">
+<!-- Hero -->
+<header id="hero" class="home-hero">
+  <div class="home-hero-inner">
+  <h2 class="home-eyebrow">全新个人主页 · Pro</h2>
+  <h1 class="home-hero-title">
+    写你所想<span class="home-punct">。</span><br>尽显锋芒<span class="home-punct">。</span>
   </h1>
-  <p class="text-xl md:text-2xl text-[#86868b] font-medium max-w-2xl mx-auto mb-12 leading-relaxed">
+  <p class="home-hero-description">
     强悍的技术内核，极简的视觉表达。在这里记录代码、架构思考与数字生活。
   </p>
-  <div class="flex flex-col sm:flex-row justify-center items-center gap-6">
-    <a href="#articles" class="btn-primary">开始阅读</a>
-    <a href="#stats" class="text-[#0066cc] font-medium text-[17px] flex items-center hover:underline group">
-      查看数据报告 <span class="ml-1 text-xl group-hover:translate-x-1 transition-transform">&#8250;</span>
-    </a>
+  <button type="button" class="spotlight-entry" id="spotlight-entry" aria-haspopup="dialog"><span class="spotlight-icon" aria-hidden="true"></span> 搜索文章 <kbd>Ctrl / ⌘ K</kbd></button>
   </div>
+  <a class="home-scroll" href="#articles" aria-label="向下浏览">SCROLL</a>
 </header>
 
-<!-- 文章网格 -->
-<section id="articles" class="py-24 px-6 max-w-6xl mx-auto border-t border-[#e8e8ed]/50">
-  <div class="text-center mb-16 reveal">
-    <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-8">最新洞察。一览无余。</h2>
+<style>
+.nd-wrap{--nd-line:#dcdce1;--nd-panel:#f5f5f7;--nd-muted:#616169;max-width:1152px;margin:auto;padding:42px 24px 72px;color:#1d1d1f;scroll-margin-top:68px}
+.dark .nd-wrap{--nd-line:#38383b;--nd-panel:#1c1c1e;--nd-muted:#a4a4ad;color:#f5f5f7}
+.nd-heading,.nd-foot{display:flex;align-items:center;justify-content:space-between;gap:16px}.nd-heading{margin-bottom:22px}.nd-heading h2{font-size:clamp(25px,4vw,42px);font-weight:700;letter-spacing:-.045em}.nd-heading a{white-space:nowrap;color:var(--nd-muted);font-size:14px}
+.nd-stories{display:grid;grid-template-columns:1.4fr 1fr;border-radius:24px;gap:1px;background:var(--nd-line)}.nd-story{position:relative;display:grid;overflow:hidden;isolation:isolate;background:var(--nd-panel)}.nd-story-inner{display:flex;flex-direction:column;justify-content:center;padding:20px 24px}.nd-lead .nd-story-inner{padding:30px 32px}.nd-side{display:grid;gap:1px}.nd-story h3{font-size:24px;font-weight:700;line-height:1.2;margin:6px 0;letter-spacing:-.035em}.nd-lead h3{font-size:clamp(34px,5vw,59px);margin:10px 0}.nd-story p,.nd-meta,.nd-foot{color:var(--nd-muted);font-size:13px}.nd-story p{font-size:15px}.nd-meta b{font-weight:600}.nd-foot{margin-top:10px}.nd-foot span{font-size:17px}.nd-lead .nd-foot{margin-top:19px}
+@media(max-width:680px){.nd-wrap{padding:30px 18px 48px}.nd-heading{gap:8px}.nd-stories{grid-template-columns:1fr}.nd-lead .nd-story-inner{padding:23px 21px}.nd-story:not(.nd-lead) .nd-story-inner{padding:14px 21px}}
 
-    <div class="flex flex-wrap justify-center gap-2 mb-12 bg-white p-1 rounded-full inline-flex shadow-sm border border-gray-100" id="filter-container">
-      <button class="filter-btn" data-filter="featured">精选</button>
+.nd-wrap{--nd-line:#b8b8c0;--nd-panel:#ececf0;--nd-muted:#46464e}
+.nd-stories{overflow:visible;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+.nd-lead{border-radius:23px 0 0 23px;background:#fff}
+.nd-second{border-radius:0 23px 0 0}
+.nd-latest{border-radius:0 0 23px 0}
+.nd-meta b{color:inherit}
+.dark .nd-stories{box-shadow:none}
+.dark .nd-lead{background:#242426}
+@media(max-width:680px){
+  .nd-lead{border-radius:23px 23px 0 0}
+  .nd-second{border-radius:0}
+  .nd-latest{border-radius:0 0 23px 23px}
+}
+.nd-story{transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s ease,background-color .4s ease}
+
+.nd-heading a:hover{text-decoration:underline;text-underline-offset:4px}
+.nd-foot span{transition:transform .18s ease}
+.nd-story:hover .nd-foot span{transform:translate(2px,-2px)}
+.nd-wrap a:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+@media(prefers-reduced-motion:reduce){.nd-foot span{transition:none}}
+
+.nd-single{grid-template-columns:1fr}
+.nd-single .nd-lead{border-radius:23px}
+.nd-second:only-child{height:100%;border-bottom-right-radius:23px}
+
+.nd-meta a{display:inline-block;padding:2px 6px;border-radius:5px}
+.nd-meta a:hover,.nd-meta a:focus-visible{color:#fff;background:#35353d}
+.dark .nd-meta a:hover,.dark .nd-meta a:focus-visible{color:#18181b;background:#ececf0}
+.nd-story:hover,.nd-story:focus-within{background:#e3e3e9}
+.dark .nd-story:hover,.dark .nd-story:focus-within{background:#2b2b2f}
+.nd-story:hover,.nd-story:focus-within{z-index:3;transform:scale(1.02);box-shadow:0 12px 32px var(--c-shadow-md)}
+</style>
+
+<style>
+.nd-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.nd-actions button{padding:4px 11px;border:1px solid var(--nd-line);border-radius:999px;color:var(--nd-muted);font-size:14px}
+.nd-actions button[aria-pressed="true"]{background:var(--nd-panel);color:inherit}
+.nd-heading{flex-wrap:wrap}
+.nd-story-link{position:absolute;inset:0;z-index:1}
+.nd-story-inner{z-index:2;pointer-events:none}
+.nd-story-inner .nd-meta a{pointer-events:auto}
+.nd-meta a{position:relative;z-index:2;text-decoration:underline;text-underline-offset:3px}
+.nd-wrap [hidden]{display:none}
+</style>
+
+
+<section id="articles" class="nd-wrap reveal">
+  <header class="nd-heading">
+    <div><p class="home-eyebrow">SELECTED WRITINGS</p><h2>最新洞察。一览无余。</h2></div>
+    <div class="nd-actions">
+      <button type="button" id="nd-featured-toggle" aria-controls="nd-default nd-featured" aria-pressed="false" hidden>精选</button>
+      <a href="/archives/">全部文章 <span aria-hidden="true">↗</span></a>
     </div>
-  </div>
-
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="article-grid">
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      bg-[#1d1d1f] text-white"
-      id="post-0"
-      data-category=""
-      data-categories=""
-      data-sticky="true">
-      <a href="/2023/07/12/5.30/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：实习随笔">
-      <div>
-        <span class="text-white/50 text-xs font-semibold uppercase tracking-widest">
-          ★ 精选
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">实习随笔</h3>
-        <p class="text-white/70 text-[15px] leading-relaxed">实习随笔题记——班不可一日不上 鱼不可一日不摸 
-噫嘘唏 危呼累哉 上班之难  难于上青天。朝九及晚六 下班何茫然 吾才十几二十岁 不能游乐赏人间。魔都郊区住板房 返工滴滴不要钱。屎山代码看到死，然后前端后端相勾连，前有Angular 琐碎之代码 后有boot版本老旧之无力回天。自己写的不维护 实习进来怨破天。也曾想重构 版本冲突愁一天。扪参历井仰胁息，以手抚膺坐长叹
-问君北漂何时还 机票两千不可...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-white/50 text-xs font-medium">07月12日</span>
-        <span class="bg-white/10 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-1"
-      data-category="Motu Proprio"
-      data-categories="Motu Proprio"
-      data-sticky="false">
-      <a href="/2026/12/02/%E9%85%92%E5%BA%97%E6%97%A5/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：酒店日">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          Motu Proprio
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">酒店日</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">
-宗座牧函
-APOSTOLIC LETTER
-以自动手谕形式颁布
-ISSUED &#34;MOTU PROPRIO&#34;
-由最高教宗颁布
-BY THE SUPREME PONTIFF
-DRAGONS
-《酒店日》
-...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">12月02日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-2"
-      data-category="年度总结"
-      data-categories="年度总结"
-      data-sticky="false">
-      <a href="/2026/12/01/2026%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：2026年度总结">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          年度总结
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">2026年度总结</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">一年能发生很多事 我今天才突然发现 我过得最为潇洒的23年跟我写了两篇反思的24年是前后脚发生的
-...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">12月01日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-3"
-      data-category="Git_Birthday"
-      data-categories="Git_Birthday"
-      data-sticky="false">
-      <a href="/2026/11/23/Git%20Birthday2026/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：Git Birthday2026">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          Git_Birthday
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">Git Birthday2026</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">Git Birthday2026序又是一年GBD，有很多很多想说的，关于工作啊，职场人际关系啊balabala……包括这是第一次毫无预热的去写这篇专题或者什么文章，我也在忍住尽量不把开头写得像年总，毕...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">11月23日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-4"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2026/11/02/%E6%91%B8%E9%B1%BC%E6%97%A5%E8%AE%B0-%E6%B5%B7%E6%82%9F%E7%AF%87/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：摸鱼日记-海悟篇">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">摸鱼日记-海悟篇</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">摸鱼日记-海悟篇序我不记得什么时候，或者喝了哪碗鸡汤后说过：”程序员的梦想就是进大厂”，但当我看到苏哥坐在那个平平无奇的工位上时，我就知道要完蛋了。
-
-正文​    这篇摸鱼日记是写在上班之前的。工作...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">11月02日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-5"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2026/04/11/%E6%91%B8%E9%B1%BC%E6%97%A5%E8%AE%B02.0/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：摸鱼日记2.0">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">摸鱼日记2.0</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">摸鱼日记2.0序.丧钟为谁而鸣​    三载归来，尘满衣冠。欲语先哽，落笔如剜。 昔在西曹，键作马鞍。今栖东市，舌耕为餐。满堂童子，目似鱼攒。我吐珠玉，彼观泥丸。 注水文牍，汗牛充栏。名曰课业，实乃欺...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">04月11日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-6"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2026/04/05/%E6%9D%AD%E5%B7%9E%E6%B8%B8%E8%AE%B0/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：杭州游记">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">杭州游记</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">杭州游记(2合1)序​    好了，所有单位注意，工作暂停，内耗暂停，全世界暂停，人在广州(东莞工位)，刚下飞机(昨天下午)，现在开始写我们的第一篇旅行游记！是的第一篇，23年的上海篇烂尾烂到现在还躺...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">04月05日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-7"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2026/03/20/%E6%88%91%E4%BB%AC%E4%B8%80%E5%BF%83%E5%8F%AA%E6%83%B3%E7%9D%80%E8%83%9C%E5%88%A9/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：我们一心只想着胜利">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">我们一心只想着胜利</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">
-这里鸟儿不唱 树林也成废墟只有我们肩并着肩 牢牢扎根此地硝烟笼罩着祖国山河 看城市燃烧成瓦砾此刻我们一心只想着胜利以一当十，任何代价在所不惜以一当十，任何代价在所不惜！
-前面炮声如霹雳 但它虚弱无力...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">03月20日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-8"
-      data-category="年度总结"
-      data-categories="年度总结"
-      data-sticky="false">
-      <a href="/2025/12/31/2025%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：2025年度总结">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          年度总结
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">2025年度总结</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">2025年度总结序二零二六一月二号4：00PM，我在清远某家咖啡馆里面，人很多，这不是《年总》常在编辑地点，现在也不是第一次编写时间，这甚至不是第一台编辑设备。
-如何总结今年？是每年这时候都要面对的问...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">12月31日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-9"
-      data-category="Git_Birthday"
-      data-categories="Git_Birthday"
-      data-sticky="false">
-      <a href="/2025/12/14/Git%20Birthday%20for2025/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：Git Birthday 2025">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          Git_Birthday
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">Git Birthday 2025</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">前序很明显，今天不是十一月二十号，我本来想拖个几天的，那时貌似刚得到一些实质性的成果，然后加上我觉得那时还没到时间去庆祝，后面觉得也许还有个大的…… Whatever，现在我躺在海南博鳌民宿的床上，稍...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">12月14日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-10"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2025/06/25/2025%E6%AF%95%E4%B8%9A/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：毕业快乐">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">毕业快乐</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">毕业快乐！Part.2绪写点什么好呢？第二次了毕业了，没什么情绪，也不写成流水账，总归得记录点什么。这次毕业其实蛮多话题讲的，甚至考虑要不要把标题改成：年中总结，毕竟现在六月底了。毕业嘛，自然少不了对...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">06月25日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-11"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2025/05/10/5.1/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：五一随笔">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">五一随笔</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">五一随笔绪论
-“Sometimes I have thought it would be an excellent rule to live each day as if we should die ...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">05月10日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-12"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2025/01/18/hello-world/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：Hello World">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">Hello World</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any pro...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">01月18日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-13"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2025/01/17/%E8%80%83%E7%A0%94/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：考研">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">考研</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">考研序这个项目在今年所占比重过大，实施过程对自我成长照成了十分恶劣的影响，若不去深究原因，可能会对未来产生无法预测的后果。情绪稳定下来后，我将这次任务的结果定性为失败，由于这次任务所暴露出来多个严重问...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">01月17日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-14"
-      data-category="年度总结"
-      data-categories="年度总结"
-      data-sticky="false">
-      <a href="/2025/01/10/2024%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：2024年度总结">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          年度总结
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">2024年度总结</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">2024年度总结序现在是2024年十一月四号，一个奉行“活在当下”的利己主义者，想给今年按下快进键。
-现在是十二月三十号，我在书房坐着，两年前的这个时候我也坐在这个位置上进行插本的备考。对我来说，一年...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">01月10日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-15"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2024/12/05/%E6%AF%95%E4%B8%9A%E9%9A%8F%E7%AC%94/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：毕业照">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">毕业照</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">
-人们无法同时拥有青春和对青春的感受。那是我们回不去的青春。往前看，别回头。心脏突然少跳了一下，正好补上了初次相见的心动。(少不了的爱情元素)欲买桂花同载酒，终不似，少年游。(来点名言名句)夏天还会来...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">12月05日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-16"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2024/11/23/Git%20Birthday%20for%202024/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：Git birthday for 2024">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">Git birthday for 2024</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">又是一年，掰指头数数现在已经是第四年的结尾了，这是我往个人日历里面插入的第一个纪念日，用来纪念我入行的那天。
-Git birthday，笑死，现在在程序猿这条路上渐行渐远了。
-建立博客的初衷是想分享技...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">11月23日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-17"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2024/04/26/%E7%94%9F%E6%97%A5%E5%BF%AB%E4%B9%90/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：生日快乐">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">生日快乐</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">生日快乐​        晃晃悠悠居然过了一年了 被琐事缠身 代码和吐槽都少了很多 我现在过的很憋屈 这种精神折磨我从未受到过 我宁愿现在飞去上海吃上一整年的生煎和本帮菜 甚至脏话我都不再愿意再去讲 ...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">04月26日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-18"
-      data-category="年度总结"
-      data-categories="年度总结"
-      data-sticky="false">
-      <a href="/2023/12/12/2023%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：2023年度总结">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          年度总结
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">2023年度总结</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">年度总结序
-​                    十年胜负无算，今朝仍在朝堂。 看尽风云变幻，旧敌已然还乡。 新科又有高中，待我看他斤两。 满座皆是偏才，无人接我衣裳。
-
-这段话摘自抗吧某吧友于F...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">12月12日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-19"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2023/11/23/Git%20Birthday2023/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：Git Birthday">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">Git Birthday</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">生日快乐！
-​    今天是git生日 不知不觉过了三年了 现在我也爬到了本科的阶段 实习之后 编辑代码的时间明显下降了很多 开始变成如何构思了  加上转入这个大数据专业 就越来越理解：不管pytho...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">11月23日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-20"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2023/10/26/%E6%97%A0%E9%A2%98/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：重启">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">重启</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">重启
-如图所示 我于2023年十月24号拿到了这张全日制本科学生证 
-虽然发证的时候我还在校园里乱逛 拍点我所认为的认为的人文风光
-中午吃饭的时候拿着这张证看了蛮久 跟朋友们调侃数据库老师教的啥也不是...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">10月26日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-21"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2023/09/06/%E4%B8%8A%E6%B5%B7%E6%B8%B8%E8%AE%B0/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：上海游记">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">上海游记</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">上海游记仅以此篇 纪念我四个月的上海生活时光
-黄浦浪花千尘雪  东方明珠百度春​    早在四月份听说了要去上海的时候 我就开始了对这边的幻想 从我接触我文化作品来判断 上海仅仅是一个繁华的带点特殊文...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">09月06日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-22"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2023/07/18/7.18/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：摸鱼日记">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">摸鱼日记</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">摸鱼日记
-​    7.18 晴 因为网络问题 我们又去到了板房隔壁的办公楼上班 我们分到了一间办公室 两张大桌子靠着落地窗 阳光很大 我们不得不把窗帘全部降下来 上海的夏天比广州好不了多少 从窗外远...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">07月18日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-23"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2023/07/16/%E4%BA%BA%E7%94%9F%E9%87%8D%E5%90%AF%E8%AE%A1%E5%88%92/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：人生重启计划">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">人生重启计划</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">人生重启计划二零二三年 七月十六日 早上十点 我收到了插本的全日制本科录取通知书
- 一晚没睡 接到邮政电话的那之后 我打开相机开始记录这一次意义特殊的快递签收 我小跑下楼 开门 按照要求填上姓名身份证...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">07月16日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-24"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2023/07/01/%E6%AF%95%E4%B8%9A/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：毕业">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">毕业</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">毕业咯！
-说实话 年纪大了泪点低 
-我在好好的跟他们做最后的告别 给这三年画上一个完美的句号
-我爱我的团员 我爱我的社团 我爱小飞哥 我爱学委和我的舍友 你们可能看不见或者没机会见到我 因为舍不得离开...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">07月01日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-25"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2023/04/06/4.26/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：四月二十六">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">四月二十六</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">t
-今天是我的二十一岁生日 昨天拿了一个深圳的offer 虽然是老师推荐 但是在今年这个计算机行业水深火热毕业只能选真功夫必胜客的年代 我还算不错了
- 工作那边 可能跟团去上海做项目 这算是我送给自己...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">04月06日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-26"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2023/01/03/McDonald&#39;s/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：M记风云">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">M记风云</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">由麦当劳涨价引发的小思考​    年过三天 麦当劳一加一也涨价了 趁着涨价前 我最后一次点了双吉加香芋派 ，但令我觉得不安的是 其他所有东西都涨价了 是所有，我以为是年前的溢价 但老妈说并不是 只是单...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">01月03日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-27"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2023/01/02/%E6%97%A5%E8%AE%B0/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：日记">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">日记</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">12月20号在家睡觉
-12月21号睡觉
-12月22号睡觉
-12月23号睡觉
-12月24号睡觉
-12月25号睡觉
-……1月1号金辉啊金辉 你怎么堕落成这个样子！  你忘了你的计划了吗 子曰：“吾日三省吾...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">01月02日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-28"
-      data-category="年度总结"
-      data-categories="年度总结"
-      data-sticky="false">
-      <a href="/2022/12/26/2022%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：2022年度总结">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          年度总结
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">2022年度总结</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">2022年度总结序又又又又又又是一年的年度总结 今年过的怎么说呢 安逸(摆烂)   但是但是但是！也是干了很多正事滴！(你最好是)至于为什么提前写这玩意 绝对不是因为我无聊 并且有很多事情没做索性全部...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">12月26日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-29"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2022/11/28/%E4%BA%8C%E8%BD%AE/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：二轮复习">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">二轮复习</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">二十六号 1+X证书的考试已经结束 考试已经凉了 但是得知消息说十二月十号提前放假的时候 我也意识到我的大专生活将迎来尾声 说对同学舍友没有感情是假的 尽管有些时候他们真的该骂。我知道除了喜酒以后没有...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">11月28日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-30"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2022/11/23/Git%20Birthday/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：Git Birthday">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">Git Birthday</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed"> 今天是Git Birthday 
-​    两年前的今天我注册git账号并且正式开始了我的代码生涯 周六我要进行前端的某个不知名小证书的考试赶上世界杯 阿根廷爆冷 九点到凌晨三点没进一个球 远离赌球...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">11月23日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-31"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2022/11/18/4.26%20AM/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：4.26 AM">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">4.26 AM</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed"> 如果我50岁之前挂了 跟大专这班人绝对脱不了关系。
-​    我一直以为在我国这样的宣传力度下 黄赌毒所带来的后果在年轻人中间已经耳熟能详了 但在赌这个方面 仿佛有一种奇特的吸引力去吸引着他们 我以...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">11月18日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-32"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2022/11/15/11/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：十一月十三日">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">十一月十三日</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">本该于标题所示时间完成的事情拖到了现在  在这个没课的午后 记录下一些快要被遗忘的事情
-
-今天是十一月十三日 广东的天气 越来越让人捉摸不透了 今天吴锐伟从外面回来了 看得出他去培训后还是比较向往校园...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">11月15日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-33"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2022/10/31/%E4%B8%80%E8%BD%AE%E5%A4%8D%E4%B9%A0/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：一轮复习">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">一轮复习</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">​     凌晨四点零五分​     今天是十月的最后一天 距离一轮复习时间结束还有30天 按照原计划今天也是高数一轮的最后一天 不过我提前七天完成了 我打算提前进入二轮复习 把C语言数据结构揉杂在二...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">10月31日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-34"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2022/09/20/Cyberpunk%20Edgerunners/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：Cyberpunk Edgerunners">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">Cyberpunk Edgerunners</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">Cyberpunk Edgerunners​    这是我看完后后劲最大的一部动画 不过我更愿意称之为作品 我也没有想到一部游戏的衍生动画能做到如此程度 有过完整游戏流程的我深深的把自己代入到这个赛博...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">09月20日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-35"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2022/04/23/Voice%20of%20April/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：Voice of April">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">Voice of April</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">Voice of Apri这是一个简单的下午 我身边的一切都正常 舍友在打麻将 我在摸鱼 等待着三天后的二十岁生日 
-一切都是那么他妈的岁月静好 把视野放大到全球 国际事件对我来说就像电影一样过程无论...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">04月23日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-36"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2022/03/25/%E6%9C%89%E6%84%9F%E8%80%8C%E5%8F%91/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：随手">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">随手</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">随手这只是一些突然之间想要写出来的东西
-​    广东的回南天一如既往的来了 人啊 树啊 猫啊都’湿焦焦的’ 四周的一切也随之变得慵懒起来 
-​    因为疫情原因 我被困在了离家不到200km的地方...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">03月25日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-37"
-      data-category="年度总结"
-      data-categories="年度总结"
-      data-sticky="false">
-      <a href="/2022/01/17/2021%E5%AD%A6%E6%9C%9F%E6%80%BB%E7%BB%93/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：2021年度总结">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          年度总结
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">2021年度总结</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">2021年度总结现在是2022年一月十四日下午一点四十六分 21年的一切也终于尘埃落定 我也终于有时间去完成一些去年未完成的任务 
-现在，让思绪飞回那个如梦如幻的2021吧
-
-如果用一个词来形容202...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">01月17日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-38"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2021/12/09/%E7%90%86%E5%B7%A5%E8%B6%B3%E7%90%83%E9%98%9F/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：理工足球队">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">理工足球队</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">题外话 ：我突然想起我还有个博客
-To:广东理工职业学院跟我一起奋战过拼搏过的兄弟们
-随着裁判一声哨响 2021广东省省长杯青少年校园足球赛宣告结束 我的足球生涯也画上了完整但是不太完美的句号 就像高...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">12月09日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-39"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2021/01/17/%E7%8E%8B%E5%AE%B6%E5%8D%AB/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：记">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">记</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">2021年1月17日下午两点五十八分我去宿舍楼下的实训室看电影 不过这次 我没有点麻辣烫
-...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">01月17日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-40"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2020/12/27/%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：年度总结">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">年度总结</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">年度总结大体的大体  今年过得还是不错的 上半年的高三 中间的旅游和宅 下半年的带专生活 
-关于疫情 有句未能写入高考作文的话：时代的一粒灰 落到一个人头上就是一座山。这倒也并不无道理
-只是 那山头压...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">12月27日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-41"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2020/12/10/%E8%B5%9B%E5%8D%9A%E6%9C%8B%E5%85%8B2077/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：赛博朋克2077">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">赛博朋克2077</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">今天是2020.12.1
-
-今天赛博朋克出来了 我玩去了 让我们将夜之城燃烧殆尽吧！！！！！
-...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">12月10日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-42"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2020/12/07/%E6%B0%B4/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：水">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">水</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">今天是2020.12.7
-
-咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕咕...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">12月07日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-43"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2020/11/30/%E4%B9%B1%E4%B8%83%E5%85%AB%E7%B3%9F/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：圆玄之歌">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">圆玄之歌</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">清清巴江河畔微微崖山脚下圆中美丽校园照耀灿烂阳光
-123456789#include &amp;lt;stdio.h&amp;gt;int main ()&amp;#123;	float f,c;	f=64.0;	c=(5....</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">11月30日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-    <article class="apple-card p-10 flex flex-col justify-between reveal article-item
-      "
-      id="post-44"
-      data-category=""
-      data-categories=""
-      data-sticky="false">
-      <a href="/2020/11/30/%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/" class="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] rounded-2xl" aria-label="阅读文章：第一篇博客">
-      <div>
-        <span class="text-[#86868b] text-xs font-semibold uppercase tracking-widest">
-          文章
-        </span>
-        <h3 class="text-2xl md:text-3xl font-bold mt-4 mb-4 leading-tight tracking-tight">第一篇博客</h3>
-        <p class="text-[#1d1d1f]/70 text-[15px] leading-relaxed">说到底你还是条懒狗
-
-sa=dsadsa
-dsajjjsb
-sss
-sss
-
-dsa
-1.ssdada2.ss
-
-fdsfdsfds
-
-
-ss
-
-
-aaaa a
-
-
-🌱
-
-...</p>
-      </div>
-      <div class="mt-8 flex justify-between items-end">
-        <span class="text-[#86868b] text-xs font-medium">11月30日</span>
-        <span class="bg-gray-100 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">&#8599;</span>
-      </div>
-      </a>
-    </article>
-    
-  </div>
-
-</section>
-
-<!-- 数据统计 -->
-
-<section id="stats" class="py-32 px-6 bg-[#ffffff] border-t border-[#e8e8ed]/50">
-  <div class="max-w-5xl mx-auto">
-    <div class="flex flex-col md:flex-row items-center gap-16 md:gap-24">
-      <div class="w-full md:w-1/2 reveal">
-        <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6 leading-tight">持续输出，<br>构建知识图谱。</h2>
-        <p class="text-[#86868b] text-[17px] leading-relaxed mb-10">
-          清晰展现技术焦点的演进路径。底层架构与前沿设计的融合，始终是我探索的核心方向。
-        </p>
-        <div class="space-y-6">
-          <div class="flex items-center justify-between border-b border-[#f5f5f7] pb-6">
-            <span class="font-semibold text-[#1d1d1f] text-lg">累计发布文章</span>
-            <span class="text-3xl font-bold tracking-tighter">45 <span class="text-lg text-[#86868b] font-medium">篇</span></span>
-          </div>
-          <div class="flex items-center justify-between border-b border-[#f5f5f7] pb-6">
-            <span class="font-semibold text-[#1d1d1f] text-lg">沉淀代码与文字</span>
-            <span class="text-3xl font-bold tracking-tighter">12.5万</span>
-          </div>
+  </header>
+  
+    <div id="nd-default" >
+      
+        <div class="nd-stories">
+        
+          
+          <article class="nd-story nd-lead">
+            <a class="nd-story-link" href="/2023/07/12/5.30/" aria-label="实习随笔"></a>
+            <div class="nd-story-inner">
+            
+              <div class="nd-meta"><b>精选</b> · <a href="/categories/%E5%85%B6%E4%BB%96/">其他</a></div>
+            
+            <h3>实习随笔</h3>
+            
+            <div class="nd-foot"><time datetime="2023-07-12">2023.07.12</time><span aria-hidden="true">↗</span></div>
+            </div>
+          </article>
+        
+          <div class="nd-side">
+          <article class="nd-story nd-second">
+            <a class="nd-story-link" href="/2026/12/01/%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/2026%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/" aria-label="2026年度总结"></a>
+            <div class="nd-story-inner">
+            
+              <div class="nd-meta"><a href="/categories/%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/">年度总结</a></div>
+            
+            <h3>2026年度总结</h3>
+            
+            <div class="nd-foot"><time datetime="2026-12-01">2026.12.01</time><span aria-hidden="true">↗</span></div>
+            </div>
+          </article>
+        
+          
+          <article class="nd-story nd-latest">
+            <a class="nd-story-link" href="/2026/12/02/%E6%89%8B%E8%B0%95/%E9%85%92%E5%BA%97%E6%97%A5/" aria-label="酒店日"></a>
+            <div class="nd-story-inner">
+            
+              <div class="nd-meta"><b>最新</b> · <a href="/categories/Motu-Proprio/">Motu Proprio</a></div>
+            
+            <h3>酒店日</h3>
+            <p>愿此日之休憩，使劳顿得以舒缓，使心神复归宁静，并以安稳之身心迎向新的明日。</p>
+            <div class="nd-foot"><time datetime="2026-12-02">2026.12.02</time><span aria-hidden="true">↗</span></div>
+            </div>
+          </article>
+        
         </div>
-      </div>
-
-      <div class="w-full md:w-1/2 reveal delay-200">
-        <div class="apple-card p-8">
-          <h3 class="text-center font-semibold text-xs mb-8 uppercase tracking-widest text-[#86868b]">内容领域分布</h3>
-          <div class="chart-container">
-            <canvas id="topicsChart"></canvas>
-          </div>
         </div>
-      </div>
+      
     </div>
-  </div>
+  
+    <div id="nd-featured" hidden>
+      
+        <div class="nd-stories nd-single">
+        
+          
+          <article class="nd-story nd-lead">
+            <a class="nd-story-link" href="/2023/07/12/5.30/" aria-label="实习随笔"></a>
+            <div class="nd-story-inner">
+            
+              <div class="nd-meta"><b>精选</b> · <a href="/categories/%E5%85%B6%E4%BB%96/">其他</a></div>
+            
+            <h3>实习随笔</h3>
+            
+            <div class="nd-foot"><time datetime="2023-07-12">2023.07.12</time><span aria-hidden="true">↗</span></div>
+            </div>
+          </article>
+        
+        
+        </div>
+      
+    </div>
+  
 </section>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
-
-    // 每次刷新随机抽取 8–10 篇，并随机分配卡片尺寸
-    var articleArr = Array.from(document.querySelectorAll('.article-item'));
-    var featuredBtn = document.querySelector('[data-filter="featured"]');
-    var shuffled = articleArr.slice();
-    for (var i = shuffled.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var temp = shuffled[i]; shuffled[i] = shuffled[j]; shuffled[j] = temp;
-    }
-    var count = Math.min(shuffled.length, 8 + Math.floor(Math.random() * 3));
-    var selected = shuffled.slice(0, count);
-    var sizes = ['lg', 'md', 'sm'];
-    articleArr.forEach(function(el) {
-      var size = sizes[Math.floor(Math.random() * sizes.length)];
-      el.classList.add('card-' + size);
-      var heading = el.querySelector('h3');
-      if (heading && size === 'lg') heading.classList.add('md:text-4xl');
-      if (heading && size === 'sm') heading.classList.add('text-xl');
+  {
+    const featured = document.getElementById('nd-featured-toggle');
+    const defaultView = document.getElementById('nd-default');
+    const featuredView = document.getElementById('nd-featured');
+    featured.hidden = false;
+    featured.addEventListener('click', () => {
+      const active = featuredView.hidden;
+      featuredView.hidden = !active;
+      defaultView.hidden = active;
+      featured.setAttribute('aria-pressed', String(active));
     });
 
-    function renderArticles() {
-      var featured = featuredBtn.classList.contains('active');
-      articleArr.forEach(function(el) {
-        el.style.display = (featured ? el.getAttribute('data-sticky') === 'true' : selected.indexOf(el) !== -1) ? 'flex' : 'none';
-      });
-    }
-    featuredBtn.setAttribute('aria-pressed', 'false');
-    featuredBtn.addEventListener('click', function() {
-      featuredBtn.classList.toggle('active');
-      featuredBtn.setAttribute('aria-pressed', String(featuredBtn.classList.contains('active')));
-      renderArticles();
-    });
-    renderArticles();
 
-    // ═══════════════ 图表 ═══════════════
-    var ctx = document.getElementById('topicsChart');
-    if (ctx) {
-      var chartLabels = ["Git_Birthday","年度总结","Motu Proprio"];
-      var chartDataValues = [2,6,1];
-      var chartColors = ["#1d1d1f","#86868b","#d2d2d7","#f5f5f7","#a1a1a6","#e8e8ed","#636366","#48484a"];
-      var bgColors = chartLabels.map(function(_, i) { return chartColors[i % chartColors.length]; });
-
-      if (window.Chart) new Chart(ctx.getContext('2d'), {
-        type: 'doughnut',
-        data: {
-          labels: chartLabels,
-          datasets: [{ data: chartDataValues, backgroundColor: bgColors, borderWidth: 3, borderColor: '#ffffff', hoverOffset: 8 }]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false, cutout: '75%',
-          plugins: {
-            legend: { position: 'bottom', labels: { padding: 24, usePointStyle: true, pointStyle: 'circle',
-              font: { family: "'Inter', -apple-system, sans-serif", size: 13, weight: '500' }, color: '#1d1d1f' } },
-            tooltip: {
-              backgroundColor: 'rgba(29, 29, 31, 0.85)',
-              titleFont: { size: 14, family: "'Inter', sans-serif", weight: '600' },
-              bodyFont: { size: 14, family: "'Inter', sans-serif" },
-              padding: 14, cornerRadius: 12, displayColors: true, boxPadding: 6,
-              callbacks: { label: function(ctx2) { var t = ctx2.chart.data.datasets[0].data.reduce(function(a,b){return a+b;},0); var p = t>0?Math.round(ctx2.parsed/t*100):0; return ' ' + ctx2.parsed + ' 篇 (' + p + '%)'; } }
-            }
-          },
-          animation: { animateScale: true, animateRotate: true, duration: 2000, easing: 'easeOutQuart' }
-        }
-      });
-    }
-  });
+  }
 </script>
+
+<section id="stats" class="home-stats reveal">
+  <p class="home-eyebrow">ARCHIVE IN NUMBERS</p>
+  <h2>持续输出，<br>构建知识图谱。</h2>
+  <p class="home-stats-description">清晰展现技术焦点的演进路径。底层架构与前沿设计的融合，始终是我探索的核心方向。</p>
+  <dl class="home-numbers">
+    <div><dt>累计发布文章</dt><dd>45<span>篇</span></dd></div>
+    <div><dt>沉淀代码与文字</dt><dd>12.5万</dd></div>
+  </dl>
+  <a class="home-timeline" href="/archives/">浏览完整时间轴 <span aria-hidden="true">›</span></a>
+</section>
 
   </main>
 
-  <footer class="bg-[#fbfbfd] pt-20 pb-10 border-t border-[#e8e8ed] px-6 text-[13px] text-[#86868b]">
-  <div class="max-w-5xl mx-auto">
-    <div class="border-b border-[#d2d2d7] pb-10 mb-8 flex flex-col md:flex-row justify-between gap-10">
-      <div>
-        <h4 class="font-semibold text-[#1d1d1f] mb-4 text-sm tracking-wide">资源与订阅</h4>
-        <ul class="space-y-3">
-          
-            <li><a href="https://github.com" target="_blank" class="hover:text-[#1d1d1f] transition-colors">GitHub</a></li>
-          
-          
-          
-        </ul>
-      </div>
-      <div class="text-left md:text-right flex flex-col justify-end">
-        <p class="mb-2 font-medium text-[#1d1d1f]">Stay hungry. Stay foolish.</p>
-        <p>Designed in California style. Handcrafted with Code.</p>
-      </div>
-    </div>
-    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+  
+<footer class="home-footer">
+  <div class="home-footer-inner">
+    <div class="home-footer-copy">
       <p>Copyright &copy; 2026 Dragon. 保留所有权利</p>
-      <p>由 <a target="_blank" rel="noopener" href="https://hexo.io" class="hover:text-[#1d1d1f] transition-colors">Hexo</a> & <a target="_blank" rel="noopener" href="https://github.com" class="hover:text-[#1d1d1f] transition-colors">dragon-minimal</a></p>
+      <p>Stay hungry. Stay foolish.</p>
+      <p>Designed in California style. Handcrafted with Code.</p>
     </div>
+    <nav class="home-footer-links" aria-label="资源与订阅">
+      <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+      
+      
+      <a href="/about">关于</a>
+      <span>由 <a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a> &amp; <a target="_blank" rel="noopener" href="https://github.com">dragon-minimal</a></span>
+    </nav>
   </div>
 </footer>
+
 
 
   
 <script>
   (function() {
-    var threshold = 0.15;
+    var threshold = 0.12;
 
     function isInViewport(el) {
       var rect = el.getBoundingClientRect();
@@ -1773,6 +777,8 @@ aaaa a
         }
       });
 
+      if (!('IntersectionObserver' in window)) { revealEls.forEach(activate); return; }
+
       // 2) 视口外的元素用 IntersectionObserver 监听
       var observer = new IntersectionObserver(function(entries, obs) {
         entries.forEach(function(entry) {
@@ -1794,7 +800,7 @@ aaaa a
       });
 
       // 3) 安全兜底：2 秒后强制显示所有仍未激活的元素
-      setTimeout(function() {
+      if (!document.body.classList.contains('home-design')) setTimeout(function() {
         document.querySelectorAll('.reveal:not(.active)').forEach(function(el) {
           el.classList.add('active');
         });
@@ -1838,6 +844,42 @@ aaaa a
     })();
   </script>
   
+
+  <link rel="stylesheet" href="/css/spotlight.css">
+<dialog id="spotlight" aria-label="搜索文章" data-index="/search.json">
+  <div class="spotlight-header">
+    <span class="spotlight-icon" aria-hidden="true"></span>
+    <input id="spotlight-input" type="text" aria-label="搜索关键词" autocomplete="off" autofocus>
+    <button type="button" id="spotlight-close" class="spotlight-key" aria-label="关闭搜索">ESC</button>
+  </div>
+  <div id="spotlight-scope" hidden>
+    <div class="spotlight-segments" role="group" aria-label="搜索范围">
+      <button type="button" data-scope="article">当前文章</button><button type="button" data-scope="global">全站搜索</button>
+    </div>
+    <small><kbd class="spotlight-key">Tab</kbd> 切换范围</small>
+  </div>
+  <div id="spotlight-body">
+    <div id="spotlight-home">
+      <h2>快捷导航</h2>
+      <div class="spotlight-links"><a href="/archives/">全部文章</a><a href="/categories/">分类</a></div>
+      <h2>推荐关键词</h2>
+      <div id="spotlight-suggestions" class="spotlight-links"></div>
+      <h2>最近阅读</h2>
+      <ul id="spotlight-recent"></ul>
+    </div>
+    <p id="spotlight-status" role="status"></p>
+    <ul id="spotlight-results" aria-label="搜索结果"></ul>
+    <div id="spotlight-empty" hidden><strong>未找到匹配内容</strong><p>试试更短的关键词，或切换搜索范围。</p></div>
+  </div>
+  <footer class="spotlight-footer"><span><kbd class="spotlight-key">↑ ↓</kbd> 切换 <kbd class="spotlight-key">↵</kbd> 跳转并定位</span><span>Spotlight</span></footer>
+</dialog>
+<div id="spotlight-location" role="group" aria-label="搜索结果定位" hidden>
+  <span id="spotlight-position" aria-live="polite"></span>
+  <button type="button" data-step="-1" aria-label="上一处">↑</button>
+  <button type="button" data-step="1" aria-label="下一处">↓</button>
+  <button type="button" id="spotlight-clear" aria-label="清除高亮">×</button>
+</div>
+<script src="/js/spotlight.js" defer></script>
 
 </body>
 </html>
