@@ -12,6 +12,8 @@
 .home-design .home-hero .spotlight-entry:hover{box-shadow:var(--c-shadow-hover)}
 .home-scroll{position:absolute;inset-inline:0;bottom:36px;width:max-content;margin:auto;padding-left:.22em;color:var(--c-text-secondary);font-size:11px;letter-spacing:.22em;opacity:.72}
 .home-scroll:hover{opacity:1}
+.home-design .home-hero-title,.home-design .nd-heading h2,.home-design .nd-story h3{font-family:var(--font-editorial);font-weight:400;letter-spacing:-.02em}
+.home-design .nd-story p{text-wrap:pretty}
 .home-design .nd-wrap{--nd-line:#e2e2e7;--nd-panel:#f5f5f7;--nd-muted:#55555e;padding:112px 24px;color:var(--c-text)}
 .dark .home-design .nd-wrap{--nd-line:#353539;--nd-panel:var(--c-bg-alt);--nd-muted:#a4a4ad}
 .home-design .nd-heading{margin-bottom:36px;align-items:end}
