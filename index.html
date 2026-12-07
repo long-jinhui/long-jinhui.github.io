@@ -118,10 +118,10 @@
     .site-nav-profile {display:flex;align-items:center;gap:6px;white-space:nowrap}
     .site-nav a:hover {color:var(--c-text)}
     .site-nav-mobile {display:none}
-    .back-to-top{position:fixed;right:22px;bottom:26px;z-index:40;width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:var(--c-text);opacity:0;visibility:hidden;pointer-events:none;cursor:pointer;transition:opacity .4s var(--motion-ease),visibility .4s}
+    .back-to-top{position:fixed;right:22px;bottom:26px;z-index:40;width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:var(--c-text);opacity:0;visibility:hidden;pointer-events:none;cursor:pointer;transition:opacity .4s var(--motion-ease),visibility 0s linear .4s}
     @media(min-width:1280px){.back-to-top{right:clamp(22px,2.5vw,36px);bottom:34px}}
     .back-to-top[hidden]{display:none}
-    .back-to-top.is-visible{opacity:.88;visibility:visible;pointer-events:auto}
+    .back-to-top.is-visible{opacity:.88;visibility:visible;pointer-events:auto;transition-delay:0s}
     .back-to-top.is-visible:is(:hover,:focus-visible){opacity:1}
     .btt-face{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:var(--c-nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 22px var(--c-shadow-sm);pointer-events:none;transform:translateY(10px);transition:transform .45s var(--motion-ease),box-shadow .35s ease}
     .back-to-top.is-visible .btt-face{transform:none}
@@ -132,10 +132,6 @@
     .btt-progress{stroke:currentColor;stroke-width:1.2;stroke-linecap:round;transition:stroke-dashoffset .12s linear}
     .btt-arrow{position:relative;font-size:13px;line-height:1;transition:transform .35s var(--motion-ease)}
     .back-to-top:hover .btt-arrow{transform:translateY(-2px)}
-    @media(prefers-reduced-motion:reduce){
-      .back-to-top,.btt-face,.btt-arrow,.btt-progress{transition:none}
-      .back-to-top .btt-face,.back-to-top.is-visible:is(:hover,:focus-visible) .btt-face,.back-to-top:hover .btt-arrow{transform:none}
-    }
 
     .site-footer {background:var(--c-bg);border-color:var(--c-border);color:var(--c-text-secondary)}
     .page-title {font:400 clamp(36px,5vw,56px)/1.1 var(--font-editorial);letter-spacing:-.045em;color:var(--c-text)}
@@ -510,22 +506,9 @@
     <a href="/" class="site-nav-brand font-semibold text-lg" style="color:var(--c-text);">&#63743; Dragons</a>
     <div class="site-nav-menu">
       
-        <a href="/">概览</a>
-      
-        <a href="/archives">文章</a>
-      
     </div>
     <div class="site-nav-actions">
-      <details class="relative site-nav-mobile">
-        <summary class="list-none w-9 h-9 flex items-center justify-center cursor-pointer rounded-full hover:bg-black/5" aria-label="打开导航菜单">☰</summary>
-        <div class="absolute right-0 top-11 min-w-32 p-2 rounded-xl border shadow-lg" style="background:var(--c-bg-alt);border-color:var(--c-border);">
-          
-            <a href="/" class="block px-3 py-2 rounded-lg hover:bg-black/5">概览</a>
-          
-            <a href="/archives" class="block px-3 py-2 rounded-lg hover:bg-black/5">文章</a>
-          
-        </div>
-      </details>
+      
       <button type="button" id="spotlight-nav" class="spotlight-nav" aria-haspopup="dialog" aria-label="搜索文章" hidden><span class="spotlight-icon" aria-hidden="true"></span></button>
       <button type="button" id="theme-toggle" aria-label="切换纸色" title="切换纸色（IVORY / NOIR）">
         <span id="theme-icon" class="paper-tone-icon" aria-hidden="true">☾</span>
@@ -875,6 +858,7 @@
     </style>
   </noscript>
 
+  
   <link rel="stylesheet" href="/css/spotlight.css">
 <dialog id="spotlight" aria-label="搜索文章" data-index="/search.json">
   <div class="spotlight-header">

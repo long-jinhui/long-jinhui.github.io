@@ -118,10 +118,10 @@
     .site-nav-profile {display:flex;align-items:center;gap:6px;white-space:nowrap}
     .site-nav a:hover {color:var(--c-text)}
     .site-nav-mobile {display:none}
-    .back-to-top{position:fixed;right:22px;bottom:26px;z-index:40;width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:var(--c-text);opacity:0;visibility:hidden;pointer-events:none;cursor:pointer;transition:opacity .4s var(--motion-ease),visibility .4s}
+    .back-to-top{position:fixed;right:22px;bottom:26px;z-index:40;width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:var(--c-text);opacity:0;visibility:hidden;pointer-events:none;cursor:pointer;transition:opacity .4s var(--motion-ease),visibility 0s linear .4s}
     @media(min-width:1280px){.back-to-top{right:clamp(22px,2.5vw,36px);bottom:34px}}
     .back-to-top[hidden]{display:none}
-    .back-to-top.is-visible{opacity:.88;visibility:visible;pointer-events:auto}
+    .back-to-top.is-visible{opacity:.88;visibility:visible;pointer-events:auto;transition-delay:0s}
     .back-to-top.is-visible:is(:hover,:focus-visible){opacity:1}
     .btt-face{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:var(--c-nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 22px var(--c-shadow-sm);pointer-events:none;transform:translateY(10px);transition:transform .45s var(--motion-ease),box-shadow .35s ease}
     .back-to-top.is-visible .btt-face{transform:none}
@@ -132,10 +132,6 @@
     .btt-progress{stroke:currentColor;stroke-width:1.2;stroke-linecap:round;transition:stroke-dashoffset .12s linear}
     .btt-arrow{position:relative;font-size:13px;line-height:1;transition:transform .35s var(--motion-ease)}
     .back-to-top:hover .btt-arrow{transform:translateY(-2px)}
-    @media(prefers-reduced-motion:reduce){
-      .back-to-top,.btt-face,.btt-arrow,.btt-progress{transition:none}
-      .back-to-top .btt-face,.back-to-top.is-visible:is(:hover,:focus-visible) .btt-face,.back-to-top:hover .btt-arrow{transform:none}
-    }
 
     .site-footer {background:var(--c-bg);border-color:var(--c-border);color:var(--c-text-secondary)}
     .page-title {font:400 clamp(36px,5vw,56px)/1.1 var(--font-editorial);letter-spacing:-.045em;color:var(--c-text)}
@@ -510,22 +506,9 @@
     <a href="/" class="site-nav-brand font-semibold text-lg" style="color:var(--c-text);">&#63743; Dragons</a>
     <div class="site-nav-menu">
       
-        <a href="/">概览</a>
-      
-        <a href="/archives">文章</a>
-      
     </div>
     <div class="site-nav-actions">
-      <details class="relative site-nav-mobile">
-        <summary class="list-none w-9 h-9 flex items-center justify-center cursor-pointer rounded-full hover:bg-black/5" aria-label="打开导航菜单">☰</summary>
-        <div class="absolute right-0 top-11 min-w-32 p-2 rounded-xl border shadow-lg" style="background:var(--c-bg-alt);border-color:var(--c-border);">
-          
-            <a href="/" class="block px-3 py-2 rounded-lg hover:bg-black/5">概览</a>
-          
-            <a href="/archives" class="block px-3 py-2 rounded-lg hover:bg-black/5">文章</a>
-          
-        </div>
-      </details>
+      
       <button type="button" id="spotlight-nav" class="spotlight-nav" aria-haspopup="dialog" aria-label="搜索文章" hidden><span class="spotlight-icon" aria-hidden="true"></span></button>
       <button type="button" id="theme-toggle" aria-label="切换纸色" title="切换纸色（IVORY / NOIR）">
         <span id="theme-icon" class="paper-tone-icon" aria-hidden="true">☾</span>
@@ -907,6 +890,67 @@
     </style>
   </noscript>
 
+  
+    <button type="button" id="back-to-top" class="back-to-top" title="回到顶部" aria-label="回到顶部" hidden>
+  <span class="btt-face" aria-hidden="true">
+    <svg viewBox="0 0 42 42" aria-hidden="true" focusable="false">
+      <circle class="btt-track" cx="21" cy="21" r="19"></circle>
+      <circle class="btt-progress" cx="21" cy="21" r="19" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"></circle>
+    </svg>
+    <span class="btt-arrow">↑</span>
+  </span>
+</button>
+<script>
+  (() => {
+    const button = document.getElementById('back-to-top');
+    const ring = button.querySelector('.btt-progress');
+    let frame = 0;
+    let returnFrame = 0;
+    function update() {
+      frame = 0;
+      const top = window.scrollY;
+      const distance = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = distance > 0 ? Math.max(0, Math.min(1, top / distance)) : 0;
+      button.classList.toggle('is-visible', top > 240);
+      ring.style.strokeDashoffset = String(1 - ratio);
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    button.hidden = false;
+    function cancelReturn() {
+      cancelAnimationFrame(returnFrame);
+      returnFrame = 0;
+    }
+
+    button.addEventListener('click', () => {
+      cancelReturn();
+      const start = window.scrollY;
+      const duration = parseFloat(getComputedStyle(button).getPropertyValue('--motion-hover'));
+      if (!(duration > 0)) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        return;
+      }
+      const started = performance.now();
+      function step(now) {
+        const progress = Math.min(1, Math.max(0, (now - started) / duration));
+        const eased = progress * progress * (3 - 2 * progress);
+        window.scrollTo({ top: start * (1 - eased), behavior: 'instant' });
+        returnFrame = progress < 1 ? requestAnimationFrame(step) : 0;
+      }
+      returnFrame = requestAnimationFrame(step);
+    });
+    for (const event of ['wheel', 'touchstart', 'keydown']) {
+      window.addEventListener(event, cancelReturn, { passive: true });
+    }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
+    update();
+  })();
+</script>
+
+  
   <link rel="stylesheet" href="/css/spotlight.css">
 <dialog id="spotlight" aria-label="搜索文章" data-index="/search.json">
   <div class="spotlight-header">
