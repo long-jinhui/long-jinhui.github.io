@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>摄影选集 1 | Dragon</title>
+  <!-- 防闪烁：在任何 CSS/内容渲染前应用 dark 类 -->
+  <script>
+    (function() {
+      document.documentElement.classList.add('js');
+      var s = null;
+      try { s = localStorage.getItem('theme-preference'); } catch (e) {}
+      if (s === 'dark' || (!s && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {}
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+<link rel="stylesheet" href="/css/photos.css">
+
+  <style>
+    /* ══════════════════════════════════════
+        CSS 变量 — 亮色 / 暗色双主题
+       ══════════════════════════════════════ */
+
+    :root {
+      --motion-hover:       900ms;
+      --motion-reveal:      1100ms;
+      --motion-ease:        cubic-bezier(0.16, 1, 0.3, 1);
+      --font-editorial:     "Cormorant Garamond", "Noto Serif SC", Georgia, "Songti SC", SimSun, serif;
+      --c-bg:               #f7f5f0;
+      --c-bg-alt:           #fdfcfa;
+      --c-text:             #111;
+      --c-text-secondary:   #69645d;
+      --c-border:           #dbd7cf;
+      --c-border-strong:    #9b958a;
+      --c-border-light:     rgba(0,0,0,0.06);
+      --c-code-bg:          #f5f5f7;
+      --c-table-header:     #f5f5f7;
+      --c-hover-row:        #eeebe5;
+      --c-blockquote-border:#d2d2d7;
+      --c-link:             #0066cc;
+      --c-link-underline:   rgba(0,102,204,0.3);
+      --c-shadow-sm:        rgba(0,0,0,0.04);
+      --c-shadow-md:        rgba(0,0,0,0.08);
+      --c-nav-bg:           rgba(247,245,240,.84);
+      --c-nav-text:         #424038;
+      --c-filter-active-bg: #eeebe5;
+      --c-scrollbar-thumb:  #c6c0b6;
+      --c-scrollbar-track:  #f7f5f0;
+      --c-toc-link:         #86868b;
+      --c-toc-active:       #1d1d1f;
+      --c-toc-active-bg:    rgba(0,0,0,0.04);
+      --c-btn-bg:           #1d1d1f;
+      --c-btn-text:         #ffffff;
+      --c-pre-bg:           #1d1d1f;
+      --c-pre-text:         #f5f5f7;
+    }
+    .dark {
+      --c-bg:               #080809;
+      --c-bg-alt:           #16161a;
+      --c-text:             #e8e4dc;
+      --c-text-secondary:   #a39b8f;
+      --c-border:           #282726;
+      --c-border-strong:    #69645d;
+      --c-border-light:     rgba(255,255,255,0.08);
+      --c-code-bg:          #2c2c2e;
+      --c-table-header:     #2c2c2e;
+      --c-hover-row:        #191819;
+      --c-blockquote-border:#48484a;
+      --c-link:             #64a0ff;
+      --c-link-underline:   rgba(100,160,255,0.3);
+      --c-shadow-sm:        rgba(0,0,0,0.2);
+      --c-shadow-md:        rgba(0,0,0,0.4);
+      --c-nav-bg:           rgba(8,8,9,.78);
+      --c-nav-text:         #c5bfb4;
+      --c-filter-active-bg: #252428;
+      --c-scrollbar-thumb:  #494642;
+      --c-scrollbar-track:  #080809;
+      --c-toc-link:         #98989d;
+      --c-toc-active:       #f5f5f7;
+      --c-toc-active-bg:    rgba(255,255,255,0.06);
+      --c-btn-bg:           #f5f5f7;
+      --c-btn-text:         #1d1d1f;
+      --c-pre-bg:           #2c2c2e;
+      --c-pre-text:         #f5f5f7;
+    }
+
+    /* ═══════════ 基础 ═══════════ */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--c-bg);
+      color: var(--c-text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    ::-webkit-scrollbar { width: 12px; }
+    ::-webkit-scrollbar-track { background: var(--c-scrollbar-track); }
+    ::-webkit-scrollbar-thumb { background-color: var(--c-scrollbar-thumb); border-radius: 20px; border: 3px solid var(--c-scrollbar-track); }
+
+    .site-nav {background:var(--c-nav-bg);border-color:var(--c-border);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+    .site-nav-inner {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;max-width:72rem;height:56px;margin:auto;padding-inline:24px;color:var(--c-nav-text)}
+    .site-nav-brand {justify-self:start;color:var(--c-text)}
+    .site-nav-menu {display:flex;align-items:center;gap:clamp(20px,4vw,40px);white-space:nowrap}
+    .site-nav-actions {justify-self:end;display:flex;align-items:center;gap:8px}
+    .site-nav-profile {display:flex;align-items:center;gap:6px;white-space:nowrap}
+    .site-nav a:hover {color:var(--c-text)}
+    .site-nav-mobile {display:none}
+    .back-to-top{position:fixed;right:22px;bottom:26px;z-index:40;width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:var(--c-text);opacity:0;visibility:hidden;pointer-events:none;cursor:pointer;transition:opacity .4s var(--motion-ease),visibility 0s linear .4s}
+    @media(min-width:1280px){.back-to-top{right:clamp(22px,2.5vw,36px);bottom:34px}}
+    .back-to-top[hidden]{display:none}
+    .back-to-top.is-visible{opacity:.88;visibility:visible;pointer-events:auto;transition-delay:0s}
+    .back-to-top.is-visible:is(:hover,:focus-visible){opacity:1}
+    .btt-face{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:var(--c-nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 22px var(--c-shadow-sm);pointer-events:none;transform:translateY(10px);transition:transform .45s var(--motion-ease),box-shadow .35s ease}
+    .back-to-top.is-visible .btt-face{transform:none}
+    .back-to-top.is-visible:is(:hover,:focus-visible) .btt-face{transform:translateY(-2px);box-shadow:0 10px 28px var(--c-shadow-md)}
+    .back-to-top svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+    .back-to-top circle{fill:none}
+    .btt-track{stroke:var(--c-border);stroke-width:1}
+    .btt-progress{stroke:currentColor;stroke-width:1.2;stroke-linecap:round;transition:stroke-dashoffset .12s linear}
+    .btt-arrow{position:relative;font-size:13px;line-height:1;transition:transform .35s var(--motion-ease)}
+    .back-to-top:hover .btt-arrow{transform:translateY(-2px)}
+
+    .site-footer {background:var(--c-bg);border-color:var(--c-border);color:var(--c-text-secondary)}
+    .page-title {font:400 clamp(36px,5vw,56px)/1.1 var(--font-editorial);letter-spacing:-.045em;color:var(--c-text)}
+    @media (min-width:761px) {.site-nav-inner{padding-inline:32px}}
+    @media (max-width:760px) {
+      .site-nav-inner {grid-template-columns:minmax(0,1fr) auto;padding-inline:18px}
+      .site-nav-menu {display:none}
+      .site-nav-mobile {display:block}
+      .site-nav-profile span {display:none}
+    }
+
+    /* ═══════════ 滚动动画 ═══════════ */
+    .js .reveal { opacity: 0; transform: translateY(var(--reveal-offset, 40px)); transition: opacity var(--motion-reveal) var(--motion-ease), transform var(--motion-reveal) var(--motion-ease); }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    noscript .reveal,
+    .reveal.force-visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion:reduce) {.js .reveal{opacity:1;transform:none;transition:none}}
+
+    /* ═══════════ 卡片 ═══════════ */
+    .apple-card {
+      background-color: var(--c-bg-alt);
+      border-radius: 28px;
+      box-shadow: 0 4px 24px var(--c-shadow-sm);
+      transition: transform var(--motion-hover) var(--motion-ease), box-shadow var(--motion-hover) ease;
+    }
+    .apple-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 32px var(--c-shadow-md);
+    }
+
+    /* ═══════════ 按钮 ═══════════ */
+    .btn-primary {
+      background-color: var(--c-btn-bg);
+      color: var(--c-btn-text);
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .btn-primary:hover { opacity: 0.8; transform: scale(1.05); }
+
+    /* ═══════════ 暗色模式切换按钮 ═══════════ */
+    #theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;height:36px;padding:0 13px;border:1px solid var(--c-border);border-radius:999px;background:var(--c-bg-alt);color:var(--c-text);cursor:pointer;transition:background-color .25s,border-color .25s}
+    #theme-toggle:hover{border-color:var(--c-border-strong);background:var(--c-hover-row)}
+    #theme-toggle:focus-visible{outline:2px solid var(--c-border-strong);outline-offset:2px}
+    .paper-tone-icon{font-size:15px;line-height:1}
+    .paper-tone-label{font-size:10px;font-weight:500;letter-spacing:.18em}
+    @media(max-width:640px){.paper-tone-label{display:none}#theme-toggle{min-width:36px;padding:0 8px}}
+
+    /* ═══════════ 筛选按钮 ═══════════ */
+    .filter-btn {
+      color: var(--c-text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 6px 16px;
+      border-radius: 999px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .filter-btn.active { color: var(--c-text); background-color: var(--c-filter-active-bg); }
+
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 400px;
+    }
+
+    /* ══════════════════════════════════════
+        文章正文 — 完整暗色适配
+       ══════════════════════════════════════ */
+    @media(max-width:767px){
+      .back-to-top{width:38px;height:38px;right:max(16px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom))}
+      .btt-arrow{font-size:12px}
+      .article-content p{font-size:16px;line-height:2.05;margin-bottom:1.55rem}
+      .article-content > p:first-of-type::first-letter{font-size:3.1rem;line-height:1;padding-right:.15em}
+      .article-content h2{font-size:1.35rem;margin-top:2.5rem}
+      .article-content blockquote{font-size:1.1rem;padding-block:1.2rem;margin-block:2rem}
+      .article-content blockquote p{font-size:inherit}
+    }
+    .post-return-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-bottom:18px;margin-bottom:28px;border-bottom:1px solid var(--c-border);color:var(--c-text-secondary);font-size:12px;letter-spacing:.1em}
+    .post-return-bar a{display:inline-flex;align-items:center;gap:8px;color:inherit;transition:color var(--motion-hover) var(--motion-ease)}
+    .post-return-bar a:hover,.post-return-bar a:focus-visible{color:var(--c-text)}
+    .post-return-bar a:focus-visible{outline:2px solid var(--c-border-strong);outline-offset:4px}
+
+    .article-content {
+      font-size: 17px;
+      line-height: 1.85;
+      color: var(--c-text);
+    }
+    .article-content h2, .article-content h3, .article-content h4,
+    .article-content h5, .article-content h6 {
+      color: var(--c-text);
+    }
+    .article-content h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 3rem 0 1rem;
+      letter-spacing: -0.02em;
+    }
+    .article-content h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 2rem 0 0.75rem;
+    }
+    .article-content h4 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 1.8rem 0 0.6rem;
+    }
+    .article-content p { margin-bottom: 1.6rem; }
+    .article-content strong { font-weight: 600; color: var(--c-text); }
+    .article-content a {
+      color: var(--c-link);
+      text-decoration: none;
+      border-bottom: 1px solid var(--c-link-underline);
+      transition: border-color 0.2s;
+    }
+    .article-content a:hover { border-color: var(--c-link); }
+    .article-content :not(pre) > code {
+      background: var(--c-code-bg);
+      color: var(--c-text);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.88em;
+      font-family: "SF Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+    }
+    .article-content pre {
+      background: var(--c-pre-bg);
+      color: var(--c-pre-text);
+      padding: 1.5rem 1.75rem;
+      border-radius: 16px;
+      overflow-x: auto;
+      margin: 2rem 0;
+      font-size: 14px;
+      line-height: 1.7;
+      font-family: "SF Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+    }
+    .article-content pre code { background: transparent; padding: 0; font-size: inherit; color: inherit; }
+    .article-content blockquote {
+      border-left: 4px solid var(--c-blockquote-border);
+      padding: 0.5rem 0 0.5rem 1.5rem;
+      color: var(--c-text-secondary);
+      font-style: italic;
+      margin: 2rem 0;
+    }
+    .article-content ul, .article-content ol { margin: 1.2rem 0; padding-left: 1.5rem; }
+    .article-content li { margin-bottom: 0.5rem; }
+    .article-content ul li::marker { color: var(--c-text-secondary); }
+    .article-content img { max-width: 100%; border-radius: 16px; margin: 2rem 0; }
+    .article-content hr { border: none; border-top: 1px solid var(--c-border); margin: 3rem 0; }
+
+    /* ── 表格 ── */
+    .article-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .article-content thead {
+      border-bottom: 2px solid var(--c-text);
+    }
+    .article-content th {
+      text-align: left;
+      padding: 12px 16px;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--c-text);
+      background: var(--c-table-header);
+      white-space: nowrap;
+    }
+    .article-content td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--c-border);
+      vertical-align: top;
+      color: var(--c-text);
+    }
+    .article-content tbody tr:hover {
+      background: var(--c-hover-row);
+    }
+    .article-content tbody tr:last-child td {
+      border-bottom: 2px solid var(--c-text);
+    }
+    .article-content .table-wrapper {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 2rem 0;
+      border-radius: 12px;
+      border: 1px solid var(--c-border);
+    }
+    .article-content .table-wrapper table { margin: 0; min-width: 600px; }
+    .article-content .table-wrapper thead th { background: transparent; }
+    .article-content .table-wrapper tbody tr:last-child td { border-bottom: none; }
+
+    /* ═══════════ 其他 ═══════════ */
+    .author-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, #1d1d1f, #86868b);
+      color: #fff; font-weight: 700; font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .page-cover {
+      width: 100%; height: 35vh; overflow: hidden;
+      background-size: cover; background-position: center center;
+    }
+    .card-lg  { min-height: 500px; }
+    .card-md  { min-height: 380px; }
+    .card-sm  { min-height: 260px; }
+    #article-grid { grid-auto-flow: dense; }
+    @media (min-width: 768px) {
+      .card-lg { grid-column: span 2; }
+    }
+
+    /* ══════════════════════════════════════
+        大纲 (TOC) — 层级分明 + 暗色适配
+       ══════════════════════════════════════ */
+    .toc-nav { font-size: 13px; line-height: 1.6; }
+
+    /* 根列表 & 嵌套列表 */
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    /* 子列表缩进 — 体现层级 */
+    .toc-list .toc-list,
+    .toc-child {
+      padding-left: 16px;
+      margin: 2px 0 4px;
+      border-left: 1px solid var(--c-border);
+      margin-left: 6px;
+    }
+
+    .toc-item {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 5px 0 5px 14px;
+      color: var(--c-toc-link);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      margin-left: -1px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-radius: 0 6px 6px 0;
+    }
+    .toc-link:hover {
+      color: var(--c-toc-active);
+      border-left-color: var(--c-blockquote-border);
+    }
+
+    /* 当前激活章节 — 强突出 */
+    .toc-item.active > .toc-link {
+      color: var(--c-toc-active);
+      border-left-color: var(--c-toc-active);
+      font-weight: 600;
+      background: var(--c-toc-active-bg);
+    }
+
+    /* 层级字号递减 */
+    .toc-level-2 > .toc-link { font-weight: 500; font-size: 13px; }
+    .toc-level-3 > .toc-link { font-size: 12px; }
+    .toc-level-4 > .toc-link { font-size: 11px; }
+    .toc-level-5 > .toc-link { font-size: 11px; opacity: 0.8; }
+
+    /* 子级 TOC 内的缩进（当没有嵌套 ol 时） */
+    .toc-level-3 > .toc-link { padding-left: 24px; }
+    .toc-level-4 > .toc-link { padding-left: 34px; }
+    .toc-level-5 > .toc-link { padding-left: 44px; }
+
+    /* 移动端大纲 */
+    #toc-mobile { background: var(--c-bg-alt); border-color: var(--c-border); }
+    #toc-mobile summary::-webkit-details-marker { display: none; }
+    #toc-mobile summary::marker { display: none; content: ''; }
+    #toc-mobile summary { color: var(--c-text); }
+    #toc-mobile summary:hover { background: var(--c-code-bg); }
+    #toc-mobile .toc-nav { border-color: var(--c-border); }
+    #toc-mobile .toc-link { padding: 3px 0 3px 14px; }
+    #toc-mobile .toc-level-3 > .toc-link { padding-left: 24px; }
+    #toc-mobile .toc-level-4 > .toc-link { padding-left: 34px; }
+
+    /* 侧边栏大纲 */
+    #toc-sidebar .toc-nav {
+      max-height: calc(100vh - 160px);
+      overflow-y: auto;
+    }
+    #toc-sidebar .toc-nav::-webkit-scrollbar { width: 4px; }
+    #toc-sidebar .toc-nav::-webkit-scrollbar-thumb {
+      background: var(--c-scrollbar-thumb);
+      border-radius: 4px;
+    }
+
+    /* ══════════════════════════════════════
+       暗色模式下 Tailwind 硬编码颜色的覆盖
+       ══════════════════════════════════════ */
+    /* 导航栏 hover */
+    .dark nav a.hover\:text-black:hover { color: var(--c-text) !important; }
+
+    /* Hero / 首页文字 */
+    .dark .text-\[\#1d1d1f\] { color: var(--c-text) !important; }
+    .dark .text-\[\#1d1d1f\]\/70,
+    .dark .text-\[\#1d1d1f\]\/80,
+    .dark .text-\[\#1d1d1f\]\/90 { color: var(--c-text-secondary) !important; }
+    .dark .text-\[\#86868b\] { color: var(--c-text-secondary) !important; }
+    .dark .text-\[\#0066cc\] { color: var(--c-link) !important; }
+
+    /* 卡片 */
+    .dark .bg-white { background-color: var(--c-bg-alt) !important; }
+    .dark .bg-\[\#ffffff\] { background-color: var(--c-bg-alt) !important; }
+    .dark .bg-\[\#fbfbfd\] { background-color: var(--c-bg) !important; }
+    .dark .bg-\[\#f5f5f7\] { background-color: var(--c-code-bg) !important; }
+    .dark .bg-\[\#1d1d1f\].text-white,
+    .dark .bg-\[\#1d1d1f\] .text-white { background-color: var(--c-bg-alt) !important; }
+
+    /* 边框 */
+    .dark .border-\[\#e8e8ed\]\/50,
+    .dark .border-\[\#e8e8ed\] { border-color: var(--c-border) !important; }
+    .dark .border-\[\#f5f5f7\] { border-color: var(--c-border) !important; }
+    .dark .border-\[\#d2d2d7\] { border-color: var(--c-blockquote-border) !important; }
+    .dark .border-gray-100 { border-color: var(--c-border) !important; }
+
+    /* 阴影 */
+    .dark .shadow-sm { box-shadow: 0 1px 2px var(--c-shadow-sm) !important; }
+
+    /* 筛选按钮容器 */
+    .dark .bg-white.p-1.rounded-full.inline-flex.shadow-sm.border {
+      background-color: var(--c-bg-alt) !important;
+      border-color: var(--c-border) !important;
+    }
+
+    /* hover 文字色 */
+    .dark .hover\:text-black:hover { color: var(--c-text) !important; }
+    .dark .hover\:bg-\[\#e8e8ed\]:hover { background-color: var(--c-filter-active-bg) !important; }
+    .dark .hover\:text-\[\#1d1d1f\]:hover { color: var(--c-text) !important; }
+
+    /* text-white/70 等半透明文字（精选卡片用） */
+    .dark .text-white\/50 { color: var(--c-text-secondary) !important; }
+    .dark .text-white\/70 { color: var(--c-text) !important; opacity: 0.7; }
+    .dark .bg-white\/10 { background-color: rgba(255,255,255,0.08) !important; }
+
+    /* 页脚 */
+    .dark footer .text-\[\#1d1d1f\] { color: var(--c-text) !important; }
+    .dark footer .text-\[\#86868b\] { color: var(--c-text-secondary) !important; }
+    .dark footer .border-\[\#d2d2d7\] { border-color: var(--c-blockquote-border) !important; }
+    .dark footer .hover\:text-\[\#1d1d1f\]:hover { color: var(--c-text) !important; }
+
+    /* 大纲目录标题 */
+    .dark .text-\[\#86868b\].text-xs.font-semibold.uppercase.tracking-widest,
+    .dark #toc-sidebar h4 { color: var(--c-text-secondary) !important; }
+
+  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Noto+Serif+SC:wght@400;500&amp;display=swap">
+<meta name="generator" content="Hexo 5.2.0"></head>
+
+<body class="relative">
+
+  <nav class="fixed top-0 site-nav w-full z-50 border-b">
+  <div class="site-nav-inner text-xs tracking-wide font-medium">
+    <a href="/" class="site-nav-brand font-semibold text-lg" style="color:var(--c-text);">DRAGON</a>
+    <div class="site-nav-menu">
+      
+        <a href="/archives/">归档</a>
+      
+        <a href="/photos/">照片墙</a>
+      
+    </div>
+    <div class="site-nav-actions">
+      
+      <details class="relative site-nav-mobile">
+        <summary class="list-none w-9 h-9 flex items-center justify-center cursor-pointer rounded-full hover:bg-black/5" aria-label="打开导航菜单">☰</summary>
+        <div class="absolute right-0 top-11 min-w-32 p-2 rounded-xl border shadow-lg" style="background:var(--c-bg-alt);border-color:var(--c-border);">
+          
+            <a href="/archives/" class="block px-3 py-2 rounded-lg hover:bg-black/5">归档</a>
+          
+            <a href="/photos/" class="block px-3 py-2 rounded-lg hover:bg-black/5">照片墙</a>
+          
+        </div>
+      </details>
+      
+      <button type="button" id="spotlight-nav" class="spotlight-nav" aria-haspopup="dialog" aria-label="搜索文章" hidden><span class="spotlight-icon" aria-hidden="true"></span></button>
+      <button type="button" id="theme-toggle" aria-label="切换纸色" title="切换纸色（IVORY / NOIR）">
+        <span id="theme-icon" class="paper-tone-icon" aria-hidden="true">☾</span>
+        <span id="theme-text" class="paper-tone-label" aria-hidden="true">NOIR</span>
+      </button>
+      
+        <a href="/about" class="site-nav-profile group">
+          <img src="/images/avatar.png" class="w-7 h-7 rounded-full object-cover ring-2 ring-transparent group-hover:ring-[#d2d2d7] transition-all" alt="avatar">
+          <span class="text-[10px] leading-none">Dragon</span>
+        </a>
+      
+    </div>
+  </div>
+</nav>
+
+
+  <!-- 暗色模式切换 -->
+  <script>
+  (function() {
+    var html = document.documentElement;
+    var toggle = document.getElementById('theme-toggle');
+    var KEY = 'theme-preference';
+    if (!toggle) return;
+
+    function syncPaperTone() {
+      var dark = html.classList.contains('dark');
+      document.getElementById('theme-icon').textContent = dark ? '☀' : '☾';
+      document.getElementById('theme-text').textContent = dark ? 'IVORY' : 'NOIR';
+      toggle.setAttribute('aria-label', dark ? '切换纸色到 IVORY 浅色' : '切换纸色到 NOIR 深色');
+    }
+    syncPaperTone();
+
+    toggle.addEventListener('click', function() {
+      var isDark = html.classList.contains('dark');
+      if (isDark) {
+        html.classList.remove('dark');
+        try { localStorage.setItem(KEY, 'light'); } catch (e) {}
+      } else {
+        html.classList.add('dark');
+        try { localStorage.setItem(KEY, 'dark'); } catch (e) {}
+      }
+      syncPaperTone();
+    });
+
+    // 系统主题变化时跟随（仅当用户未曾手动设置时）
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+        var saved = null;
+        try { saved = localStorage.getItem(KEY); } catch (e) {}
+        if (!saved) {
+          if (e.matches) html.classList.add('dark');
+          else html.classList.remove('dark');
+          syncPaperTone();
+        }
+      });
+    }
+  })();
+  </script>
+
+  <main style="margin-top: 56px;">
+    <section class="photo-journal" aria-label="摄影选集 1">
+  <a href="/photos/#album-1">← 返回年度画册</a>
+  <div class="journal-album album-grid">
+    
+      
+<figure class="journal-photo">
+  <a class="journal-image" data-preview-src="https://images.unsplash.com/photo-1737449577411-24ed573217df?ixid=M3wxMTU5NTY1fDB8MXxhbGx8fHx8fHx8fHwxNzk2OTcyMzQ2fA&amp;ixlib=rb-4.1.0" data-unsplash-preview data-original-src="https://images.unsplash.com/photo-1737449577411-24ed573217df?ixid=M3wxMTU5NTY1fDB8MXxhbGx8fHx8fHx8fHwxNzk2OTcyMzQ2fA&amp;ixlib=rb-4.1.0&amp;q=100" target="_blank" rel="noopener" href="https://images.unsplash.com/photo-1737449577411-24ed573217df?ixid=M3wxMTU5NTY1fDB8MXxhbGx8fHx8fHx8fHwxNzk2OTcyMzQ2fA&amp;ixlib=rb-4.1.0&amp;q=100" aria-label="查看照片：Fly bird">
+    <img src="https://images.unsplash.com/photo-1737449577411-24ed573217df?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wxMTU5NTY1fDB8MXxhbGx8fHx8fHx8fHwxNzk2OTcyMzQ2fA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=1080" alt="Fly bird" loading="eager" decoding="async" width="6000" height="4000">
+  </a>
+  
+  
+    <template class="journal-source">
+      
+      <p class="journal-photo-description">Fly bird</p>
+      
+        <dl class="journal-photo-details">
+          <dt>地点</dt><dd>Maoming, Guangdong Province, China</dd><dt>发布日期</dt><dd>2025-01-21</dd><dt>相机</dt><dd>NIKON CORPORATION · NIKON D5300</dd>
+        </dl>
+      
+      
+        <p class="journal-credit"><a target="_blank" rel="noopener" href="https://unsplash.com/@blackdragons9527?utm_source=node_photo_wall&amp;utm_medium=referral">BD Stephen</a><a target="_blank" rel="noopener" href="https://unsplash.com/?utm_source=node_photo_wall&amp;utm_medium=referral">Unsplash</a></p>
+      
+    </template>
+  
+</figure>
+
+    
+      
+<figure class="journal-photo">
+  <a class="journal-image" data-preview-src="/photos/111.jpg" data-original-src="/photos/111.jpg" href="/photos/111.jpg" aria-label="查看照片：摄影选集 1 · 第 2 张">
+    <img src="/photos/111.jpg" alt="摄影选集 1 · 第 2 张" loading="lazy" decoding="async">
+  </a>
+  
+  
+    <template class="journal-source">
+      <h2 class="journal-photo-title">哆啦b梦</h2>
+      <p class="journal-photo-description">收皮啦 | 你老母</p>
+      
+        <dl class="journal-photo-details">
+          <dt>拍摄时间</dt><dd>2026-11</dd><dt>地点</dt><dd>上海 · 车墩</dd><dt>拍摄者</dt><dd>梁家辉</dd>
+        </dl>
+      
+      
+    </template>
+  
+</figure>
+
+    
+      
+<figure class="journal-photo">
+  <a class="journal-image" data-preview-src="https://images.unsplash.com/photo-1737448573777-c763a8eee256?ixid=M3wxMTU5NTY1fDB8MXxhbGx8fHx8fHx8fHwxNzk2OTcyMzQ2fA&amp;ixlib=rb-4.1.0" data-unsplash-preview data-original-src="https://images.unsplash.com/photo-1737448573777-c763a8eee256?ixid=M3wxMTU5NTY1fDB8MXxhbGx8fHx8fHx8fHwxNzk2OTcyMzQ2fA&amp;ixlib=rb-4.1.0&amp;q=100" target="_blank" rel="noopener" href="https://images.unsplash.com/photo-1737448573777-c763a8eee256?ixid=M3wxMTU5NTY1fDB8MXxhbGx8fHx8fHx8fHwxNzk2OTcyMzQ2fA&amp;ixlib=rb-4.1.0&amp;q=100" aria-label="查看照片：White egrets fighting">
+    <img src="https://images.unsplash.com/photo-1737448573777-c763a8eee256?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wxMTU5NTY1fDB8MXxhbGx8fHx8fHx8fHwxNzk2OTcyMzQ2fA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=400" alt="White egrets fighting" loading="lazy" decoding="async" width="3681" height="4908">
+  </a>
+  
+  
+    <template class="journal-source">
+      
+      <p class="journal-photo-description">White egrets fighting</p>
+      
+        <dl class="journal-photo-details">
+          <dt>地点</dt><dd>Maoming, Guangdong Province, China</dd><dt>发布日期</dt><dd>2025-01-21</dd>
+        </dl>
+      
+      
+        <p class="journal-credit"><a target="_blank" rel="noopener" href="https://unsplash.com/@blackdragons9527?utm_source=node_photo_wall&amp;utm_medium=referral">BD Stephen</a><a target="_blank" rel="noopener" href="https://unsplash.com/?utm_source=node_photo_wall&amp;utm_medium=referral">Unsplash</a></p>
+      
+    </template>
+  
+</figure>
+
+    
+      
+<figure class="journal-photo">
+  <a class="journal-image" data-preview-src="https://images.unsplash.com/photo-1737447854150-70639b444ca2?ixid=M3wxMTU5NTY1fDB8MXxhbGx8fHx8fHx8fHwxNzk2OTcyMzQ3fA&amp;ixlib=rb-4.1.0" data-unsplash-preview data-original-src="https://images.unsplash.com/photo-1737447854150-70639b444ca2?ixid=M3wxMTU5NTY1fDB8MXxhbGx8fHx8fHx8fHwxNzk2OTcyMzQ3fA&amp;ixlib=rb-4.1.0&amp;q=100" target="_blank" rel="noopener" href="https://images.unsplash.com/photo-1737447854150-70639b444ca2?ixid=M3wxMTU5NTY1fDB8MXxhbGx8fHx8fHx8fHwxNzk2OTcyMzQ3fA&amp;ixlib=rb-4.1.0&amp;q=100" aria-label="查看照片：A flying white egret.">
+    <img src="https://images.unsplash.com/photo-1737447854150-70639b444ca2?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wxMTU5NTY1fDB8MXxhbGx8fHx8fHx8fHwxNzk2OTcyMzQ3fA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=400" alt="A flying white egret." loading="lazy" decoding="async" width="6016" height="4016">
+  </a>
+  
+  
+    <template class="journal-source">
+      
+      <p class="journal-photo-description">A flying white egret.</p>
+      
+        <dl class="journal-photo-details">
+          <dt>地点</dt><dd>Maoming, Guangdong Province, China</dd><dt>发布日期</dt><dd>2025-01-21</dd>
+        </dl>
+      
+      
+        <p class="journal-credit"><a target="_blank" rel="noopener" href="https://unsplash.com/@blackdragons9527?utm_source=node_photo_wall&amp;utm_medium=referral">BD Stephen</a><a target="_blank" rel="noopener" href="https://unsplash.com/?utm_source=node_photo_wall&amp;utm_medium=referral">Unsplash</a></p>
+      
+    </template>
+  
+</figure>
+
+    
+  </div>
+  <dialog class="journal-viewer" aria-label="照片预览">
+  <div class="journal-toolbar">
+    <span data-counter aria-live="polite"></span>
+    <button type="button" data-prev aria-label="上一张">←</button>
+    <button type="button" data-next aria-label="下一张">→</button>
+    <button type="button" data-back hidden>返回详情</button>
+    <button type="button" data-close autofocus>关闭</button>
+  </div>
+  <div class="journal-viewer-body">
+    <button class="journal-zoom" type="button" aria-label="查看原图">
+      <img class="journal-full" alt="">
+    </button>
+    <aside class="journal-viewer-details" data-credit aria-label="照片详情" hidden></aside>
+  </div>
+  <nav class="journal-viewer-index" aria-label="相册照片" hidden></nav>
+</dialog>
+
+</section>
+<script defer src="/js/photos.js"></script>
+
+  </main>
+
+  
+<footer class="site-footer pt-20 pb-10 border-t px-6 text-[13px]">
+  <div class="max-w-5xl mx-auto">
+    <div class="border-b border-[#d2d2d7] pb-10 mb-8 flex flex-col md:flex-row justify-between gap-10">
+      <div>
+        <h4 class="font-semibold text-[#1d1d1f] mb-4 text-sm tracking-wide">资源与订阅</h4>
+        <ul class="space-y-3">
+          
+            <li><a href="https://github.com" target="_blank" class="hover:text-[#1d1d1f] transition-colors">GitHub</a></li>
+          
+          
+          
+        </ul>
+      </div>
+      <div class="text-left md:text-right flex flex-col justify-end">
+        <p class="mb-2 font-medium text-[#1d1d1f]">Stay hungry. Stay foolish.</p>
+        <p>Designed in California style. Handcrafted with Code.</p>
+      </div>
+    </div>
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+      <p>Copyright &copy; 2026 Dragon. 保留所有权利</p>
+      <p>由 <a target="_blank" rel="noopener" href="https://hexo.io" class="hover:text-[#1d1d1f] transition-colors">Hexo</a> & <a target="_blank" rel="noopener" href="https://github.com" class="hover:text-[#1d1d1f] transition-colors">dragon-minimal</a></p>
+    </div>
+  </div>
+</footer>
+
+
+
+
+  
+<script>
+  (function() {
+    var threshold = 0.15;
+
+    function isInViewport(el) {
+      var rect = el.getBoundingClientRect();
+      var windowHeight = window.innerHeight || document.documentElement.clientHeight;
+      // 元素的 visible 高度
+      var visibleHeight = Math.max(0, Math.min(rect.bottom, windowHeight) - Math.max(rect.top, 0));
+      var elementHeight = rect.height || 1;
+      return (visibleHeight / elementHeight) >= threshold;
+    }
+
+    function activate(el) {
+      if (!el.classList.contains('active')) {
+        el.classList.add('active');
+      }
+    }
+
+    function init() {
+      var revealEls = document.querySelectorAll('.reveal');
+      if (!revealEls.length) return;
+
+      // 1) 立即激活已在视口内的元素
+      revealEls.forEach(function(el) {
+        if (isInViewport(el)) {
+          activate(el);
+        }
+      });
+
+      if (!('IntersectionObserver' in window)) { revealEls.forEach(activate); return; }
+
+      // 2) 视口外的元素用 IntersectionObserver 监听
+      var observer = new IntersectionObserver(function(entries, obs) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            activate(entry.target);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {
+        root: null,
+        rootMargin: '0px',
+        threshold: threshold
+      });
+
+      revealEls.forEach(function(el) {
+        if (!el.classList.contains('active')) {
+          observer.observe(el);
+        }
+      });
+
+      // 3) 安全兜底：2 秒后强制显示所有仍未激活的元素
+      if (!document.body.classList.contains('home-design')) setTimeout(function() {
+        document.querySelectorAll('.reveal:not(.active)').forEach(function(el) {
+          el.classList.add('active');
+        });
+      }, 2000);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+
+
+
+  <noscript>
+    <style>
+      .reveal { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
+
+  
+    <button type="button" id="back-to-top" class="back-to-top" title="回到顶部" aria-label="回到顶部" hidden>
+  <span class="btt-face" aria-hidden="true">
+    <svg viewBox="0 0 42 42" aria-hidden="true" focusable="false">
+      <circle class="btt-track" cx="21" cy="21" r="19"></circle>
+      <circle class="btt-progress" cx="21" cy="21" r="19" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"></circle>
+    </svg>
+    <span class="btt-arrow">↑</span>
+  </span>
+</button>
+<script>
+  (() => {
+    const button = document.getElementById('back-to-top');
+    const ring = button.querySelector('.btt-progress');
+    let frame = 0;
+    let returnFrame = 0;
+    function update() {
+      frame = 0;
+      const top = window.scrollY;
+      const distance = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = distance > 0 ? Math.max(0, Math.min(1, top / distance)) : 0;
+      button.classList.toggle('is-visible', top > 240);
+      ring.style.strokeDashoffset = String(1 - ratio);
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    button.hidden = false;
+    function cancelReturn() {
+      cancelAnimationFrame(returnFrame);
+      returnFrame = 0;
+    }
+
+    button.addEventListener('click', () => {
+      cancelReturn();
+      const start = window.scrollY;
+      const duration = parseFloat(getComputedStyle(button).getPropertyValue('--motion-hover'));
+      if (!(duration > 0)) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        return;
+      }
+      const started = performance.now();
+      function step(now) {
+        const progress = Math.min(1, Math.max(0, (now - started) / duration));
+        const eased = progress * progress * (3 - 2 * progress);
+        window.scrollTo({ top: start * (1 - eased), behavior: 'instant' });
+        returnFrame = progress < 1 ? requestAnimationFrame(step) : 0;
+      }
+      returnFrame = requestAnimationFrame(step);
+    });
+    for (const event of ['wheel', 'touchstart', 'keydown']) {
+      window.addEventListener(event, cancelReturn, { passive: true });
+    }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
+    update();
+  })();
+</script>
+
+  
+  <link rel="stylesheet" href="/css/spotlight.css">
+<dialog id="spotlight" aria-label="搜索文章" data-index="/search.json">
+  <div class="spotlight-header">
+    <span class="spotlight-icon" aria-hidden="true"></span>
+    <input id="spotlight-input" type="text" aria-label="搜索关键词" autocomplete="off" autofocus>
+    <button type="button" id="spotlight-close" class="spotlight-key" aria-label="关闭搜索">ESC</button>
+  </div>
+  <div id="spotlight-scope" hidden>
+    <div class="spotlight-segments" role="group" aria-label="搜索范围">
+      <button type="button" data-scope="article">当前文章</button><button type="button" data-scope="global">全站搜索</button>
+    </div>
+    <small><kbd class="spotlight-key">Tab</kbd> 切换范围</small>
+  </div>
+  <div id="spotlight-body">
+    <div id="spotlight-home">
+      <h2>快捷导航</h2>
+      <div class="spotlight-links"><a href="/archives/">全部文章</a></div>
+      <h2>推荐关键词</h2>
+      <div id="spotlight-suggestions" class="spotlight-links"></div>
+      <h2>最近阅读</h2>
+      <ul id="spotlight-recent"></ul>
+    </div>
+    <p id="spotlight-status" role="status"></p>
+    <ul id="spotlight-results" aria-label="搜索结果"></ul>
+    <div id="spotlight-empty" hidden><strong>未找到匹配内容</strong><p>试试更短的关键词，或切换搜索范围。</p></div>
+  </div>
+  <footer class="spotlight-footer"><span><kbd class="spotlight-key">↑ ↓</kbd> 切换 <kbd class="spotlight-key">↵</kbd> 跳转并定位</span><span>Spotlight</span></footer>
+</dialog>
+<div id="spotlight-location" role="group" aria-label="搜索结果定位" hidden>
+  <span id="spotlight-position" aria-live="polite"></span>
+  <button type="button" data-step="-1" aria-label="上一处">↑</button>
+  <button type="button" data-step="1" aria-label="下一处">↓</button>
+  <button type="button" id="spotlight-clear" aria-label="清除高亮">×</button>
+</div>
+<script src="/js/spotlight.js" defer></script>
+
+  
+</body>
+</html>

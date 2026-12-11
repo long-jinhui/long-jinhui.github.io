@@ -29,6 +29,7 @@
   
 <link rel="stylesheet" href="/css/style.css">
 
+  
   <style>
     /* ══════════════════════════════════════
         CSS 变量 — 亮色 / 暗色双主题
@@ -506,8 +507,23 @@
     <a href="/" class="site-nav-brand font-semibold text-lg" style="color:var(--c-text);">DRAGON</a>
     <div class="site-nav-menu">
       
+        <a href="/archives/">归档</a>
+      
+        <a href="/photos/">照片墙</a>
+      
     </div>
     <div class="site-nav-actions">
+      
+      <details class="relative site-nav-mobile">
+        <summary class="list-none w-9 h-9 flex items-center justify-center cursor-pointer rounded-full hover:bg-black/5" aria-label="打开导航菜单">☰</summary>
+        <div class="absolute right-0 top-11 min-w-32 p-2 rounded-xl border shadow-lg" style="background:var(--c-bg-alt);border-color:var(--c-border);">
+          
+            <a href="/archives/" class="block px-3 py-2 rounded-lg hover:bg-black/5">归档</a>
+          
+            <a href="/photos/" class="block px-3 py-2 rounded-lg hover:bg-black/5">照片墙</a>
+          
+        </div>
+      </details>
       
       <button type="button" id="spotlight-nav" class="spotlight-nav" aria-haspopup="dialog" aria-label="搜索文章" hidden><span class="spotlight-icon" aria-hidden="true"></span></button>
       <button type="button" id="theme-toggle" aria-label="切换纸色" title="切换纸色（IVORY / NOIR）">
