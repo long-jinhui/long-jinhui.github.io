@@ -140,6 +140,34 @@
 .annual-lead h3 {font-size:clamp(32px,4vw,52px)}
 .annual-lead .journal-image {width:100%;max-height:360px;aspect-ratio:16/10}
 .annual-entry:not(.annual-lead) .journal-image {aspect-ratio:2/1}
-.album-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.album-grid .journal-image {aspect-ratio:4/3}
-@media(max-width:700px){.annual-lead{display:block}.annual-list{gap:18px 12px}.album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+/* 详情页压缩顶部留白，沿用年度画册标题字体，长标题和地点可自然折行。 */
+.album-detail {padding-top:clamp(28px,3.5vw,48px)}
+.album-heading {overflow-wrap:anywhere}
+.album-heading > a {font-size:14px;color:var(--c-text-secondary)}
+.album-heading > a:hover {color:var(--c-text)}
+.album-heading-line {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;margin-top:20px}
+.album-heading h1 {margin:0;font:400 clamp(30px,3.5vw,46px)/1.25 var(--font-editorial)}
+.album-heading .journal-kicker {margin:0;text-transform:none}
+.album-heading .journal-description {margin:10px 0 0;max-width:60ch;white-space:pre-line}
+@media(max-width:700px){.album-heading-line{flex-direction:column}}
+/* 相册按列排列，每张照片按原图比例撑开高度，避免竖图被裁切或跨列。 */
+.album-grid {display:block;column-count:3;column-gap:18px;--photo-gap:18px}
+.album-grid .journal-photo {break-inside:avoid;margin-bottom:var(--photo-gap)}
+.album-grid .journal-image {position:relative;aspect-ratio:auto}
+.album-grid .journal-image img {height:auto;object-fit:contain}
+.album-grid .journal-image.is-unavailable {aspect-ratio:4/3}
+/* 悬停只显示文字，不缩放照片，不占网格空间或拦截大图点击。 */
+.album-grid .journal-image:hover img {transform:none}
+.journal-overlay {
+  position:absolute;inset:auto 0 0;padding:36px 16px 14px;
+  background:linear-gradient(transparent,rgba(0,0,0,.74));color:#fff;
+  pointer-events:none;opacity:0;font-size:14px;line-height:1.4;
+}
+.journal-overlay span,.journal-overlay small {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.journal-overlay span {font-weight:500}
+.journal-overlay small {font-size:12px;opacity:.85;margin-top:2px}
+@media(prefers-reduced-motion:no-preference){.journal-overlay {transition:opacity .2s var(--motion-ease)}}
+@media(hover:hover){.journal-image:hover .journal-overlay {opacity:1}}
+.journal-image:focus-visible .journal-overlay {opacity:1}
+.journal-image.is-unavailable .journal-overlay {display:none}
+@media(max-width:700px){.annual-lead{display:block}.annual-list{gap:18px 12px}.album-grid{column-count:2;column-gap:10px;--photo-gap:10px}}
